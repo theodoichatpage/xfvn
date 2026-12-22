@@ -13,3 +13,22 @@
 .product-sampler__rendered-text{overflow-wrap:anywhere}
 @media (max-width:720px){.xfvn-glyph-render{font-size:clamp(5rem,45vw,15rem)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;scroll-behavior:auto!important}}
+
+.xfvn-downloads{margin-top:1rem;gap:.65rem}
+.xfvn-footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.25rem}
+.xfvn-footer nav{display:flex;flex-wrap:wrap;gap:1rem}
+.xfvn-dialog{max-width:min(92vw,44rem);max-height:90vh;padding:1.5rem;border:0;border-radius:1rem;background:#f7f7f7;color:#111;overflow:auto}
+.xfvn-dialog::backdrop{background:#0008}
+.xfvn-dialog form{display:flex;justify-content:end;margin-bottom:1rem}
+.xfvn-dialog label,.xfvn-dialog input{display:block;width:100%;margin:.65rem 0}
+.xfvn-dialog input{padding:.55rem .75rem;border:1px solid #aaa;border-radius:.45rem}
+.xfvn-dialog ul{padding-left:1.2rem}
+.xfvn-dialog li{margin:.45rem 0}
+.xfvn-card-body img{display:block;width:100%;height:auto;border-radius:.5rem}
+.xfvn-pairing-specimen{font-size:clamp(2.5rem,8vw,6rem);margin-top:.75rem;overflow-wrap:anywhere}
+@media(max-width:720px){.xfvn-footer{align-items:start}.xfvn-footer nav{gap:.6rem}}
+
+@font-face{font-family:"neue-montreal-semibold";src:url("/migra-assets/neue-montreal-display.woff2") format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"editorial-new-light";src:url("/migra-assets/editorial-new.woff2") format("woff2");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"pangram-sans-rounded-medium";src:url("/migra-assets/pangram-sans-rounded.ttf") format("truetype");font-weight:1 1000;font-display:swap}
+@font-face{font-family:"pangram-sans-medium";src:url("/migra-assets/pangram-sans.ttf") format("truetype");font-weight:1 1000;font-display:swap}

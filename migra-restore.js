@@ -119,8 +119,3 @@ if(menus.length){
  dialog.addEventListener('close',()=>menus.forEach(menu=>menu.setAttribute('aria-expanded','false')));
 }
 
-for(const button of document.querySelectorAll('header button')) {
- const label=button.textContent.trim();
- if(label==='Try for Free')button.addEventListener('click',()=>location.href='https://pangrampangram.com/products/migra');
- if(label==='Buy Now')button.addEventListener('click',()=>document.querySelector('#buy')?.scrollIntoView({behavior:'smooth'}));
-}
