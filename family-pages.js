@@ -85,41 +85,124 @@ function renderHome(families) {
       loadFace(family, face).then((font) => {
         document.fonts.add(font);
         target.style.setProperty("--rendered-font-family", '"' + font.family + '"');
-      }).catch(() => {});
+      }).catch(() => {}).finally(() => target.classList.add("p-custom-font--isLoaded"));
     }
   }, {rootMargin: "180px"});
   document.querySelectorAll("[data-card-font]").forEach((card) => observer.observe(card));
   const products = $("#library-products");
   const cards = [...products.children];
   const sort = $("#library-sort");
+  const sortPanel = $("#library-sort-panel");
+  const sortOptions = [...sortPanel.querySelectorAll("[data-sort]")];
+  const toggle = $("#library-filters-toggle");
+  const panel = $("#library-filters-panel");
+  const fields = [...panel.querySelectorAll("input[name='filter.p.tag']")];
+  const active = $("#library-active");
   const prev = $("#library-prev");
   const next = $("#library-next");
   const pageSize = 16;
-  const pages = Math.ceil(cards.length / pageSize);
-  let page = Math.min(pages, Math.max(1, Math.floor(Number(new URLSearchParams(location.search).get("page"))) || 1));
-  function showPage(scroll = false) {
-    const items = sort.value === "recent" ? cards : [...cards].sort((a, b) =>
-      a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent) * (sort.value === "desc" ? -1 : 1));
+  const validTags = new Set(fields.map(input => input.value));
+  const validSort = new Set(sortOptions.map(button => button.dataset.sort));
+  const tags = new Map(cards.map(card => [card, JSON.parse(card.dataset.filterTags)]));
+  let page, selected, order;
+  function fromUrl() {
+    const params = new URLSearchParams(location.search);
+    page = Math.max(1, Math.floor(Number(params.get("page"))) || 1);
+    selected = new Set(params.getAll("filter.p.tag").filter(tag => validTags.has(tag)));
+    order = validSort.has(params.get("sort_by")) ? params.get("sort_by") : "manual";
+  }
+  function syncFilters() {
+    for (const input of fields) input.checked = selected.has(input.value);
+  }
+  function showActive() {
+    active.hidden = !selected.size;
+    active.replaceChildren();
+    if (!selected.size) return;
+    const label = document.createElement("span");
+    label.className = "u-small";
+    label.textContent = "Filtered by:";
+    active.append(label);
+    for (const tag of selected) {
+      const remove = document.createElement("button");
+      remove.type = "button";
+      remove.className = "button button--small button--secondary-outline";
+      remove.textContent = tag + " ×";
+      remove.setAttribute("aria-label", "Remove " + tag);
+      remove.addEventListener("click", () => { selected.delete(tag); page = 1; showPage(true); });
+      active.append(remove);
+    }
+  }
+  function showPage(updateUrl = false, scroll = false) {
+    const pool = cards.filter(card => !selected.size || tags.get(card).some(tag => selected.has(tag)));
+    const items = order === "manual" ? pool : [...pool].sort((a, b) => order === "best-selling"
+      ? Number(a.dataset.popularRank) - Number(b.dataset.popularRank)
+      : a.dataset.sortName.localeCompare(b.dataset.sortName) * (order === "title-descending" ? -1 : 1));
+    const pages = Math.max(1, Math.ceil(items.length / pageSize));
+    page = Math.min(page, pages);
     const start = (page - 1) * pageSize;
-    items.forEach((item, index) => {
-      item.hidden = index < start || index >= start + pageSize;
-      products.append(item);
-    });
-    $("#library-count").textContent = "Showing " + Math.min(pageSize, cards.length - start) + " of " + cards.length + " fonts";
+    const visible = items.slice(start, start + pageSize);
+    for (const item of cards) item.hidden = true;
+    for (const item of visible) { item.hidden = false; products.append(item); }
+    $("#library-count").textContent = "Showing " + visible.length + " of " + cards.length + " fonts";
     $("#library-page").textContent = "Page " + page + " of " + pages;
     prev.hidden = page === 1;
     next.hidden = page === pages;
-    if (scroll) {
+    const option = sortOptions.find(button => button.dataset.sort === order);
+    sort.firstChild.textContent = (order === "manual" ? "Recent first" : option.textContent.trim()) + " ";
+    for (const button of sortOptions) button.classList.toggle("collection__filters-option--active", button === option);
+    showActive();
+    if (updateUrl) {
       const url = new URL(location.href);
       if (page === 1) url.searchParams.delete("page");
       else url.searchParams.set("page", page);
+      url.searchParams.delete("filter.p.tag");
+      for (const tag of selected) url.searchParams.append("filter.p.tag", tag);
+      url.searchParams.delete("sort_by");
+      if (order !== "manual") url.searchParams.set("sort_by", order);
       history.replaceState(null, "", url);
-      $("#library").scrollIntoView({block: "start"});
     }
+    if (scroll) $("#library").scrollIntoView({block: "start"});
   }
-  prev.addEventListener("click", () => { page--; showPage(true); });
-  next.addEventListener("click", () => { page++; showPage(true); });
-  sort.addEventListener("change", () => { page = 1; showPage(true); });
+  const popovers = [[toggle, panel], [sort, sortPanel]];
+  function close(button, content) {
+    content.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+  }
+  for (const [button, content] of popovers) {
+    button.addEventListener("click", () => {
+      if (!content.hidden) { close(button, content); return; }
+      for (const [other, section] of popovers) close(other, section);
+      if (content === panel) syncFilters();
+      content.hidden = false;
+      button.setAttribute("aria-expanded", "true");
+    });
+    document.addEventListener("pointerdown", (event) => {
+      if (!content.hidden && !content.contains(event.target) && !button.contains(event.target)) close(button, content);
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !content.hidden) { close(button, content); button.focus(); }
+    });
+  }
+  panel.addEventListener("submit", (event) => {
+    event.preventDefault();
+    selected = new Set(fields.filter(input => input.checked).map(input => input.value));
+    page = 1;
+    close(toggle, panel);
+    toggle.focus();
+    showPage(true);
+  });
+  sortPanel.addEventListener("click", (event) => {
+    const option = event.target.closest("[data-sort]");
+    if (!option) return;
+    order = option.dataset.sort;
+    page = 1;
+    close(sort, sortPanel);
+    sort.focus();
+    showPage(true);
+  });
+  prev.addEventListener("click", () => { page--; showPage(true, true); });
+  next.addEventListener("click", () => { page++; showPage(true, true); });
+  addEventListener("popstate", () => { fromUrl(); showPage(); });
   const views = [$("#card-view"), $("#list-view")];
   for (const [index, tab] of views.entries()) {
     tab.addEventListener("click", () => {
@@ -137,6 +220,7 @@ function renderHome(families) {
       views[1 - index].focus();
     });
   }
+  fromUrl();
   showPage();
   const banner = $("[data-banner-parallax]");
   if (banner && !matchMedia("(prefers-reduced-motion: reduce)").matches) {

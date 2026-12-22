@@ -3,6 +3,12 @@
 .collection__products .card-product__content {--rendered-font-family:"Neue Montreal"}
 .collection__products .card-product__check {cursor:pointer}
 .collection__products li[hidden],.pagination button[hidden] {display:none!important}
+.collection__filters {position:relative}
+.collection__filter-panel--filters {width:min(500px,calc(100vw - 2 * var(--gutter, 16px)));text-align:left}
+.collection__filter-panel[hidden],.collection__filter-clear[hidden] {display:none!important}
+.collection__filter-list input[type=checkbox] {display:block;position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.collection__filter-list input:focus-visible + label {outline:2px solid currentColor;outline-offset:2px}
+.collection__filter-list input[type=checkbox]:checked + label {background:hsl(var(--color-foreground));color:hsl(var(--color-background))}
 .collection__products.xfvn-list-view {grid-template-columns:1fr}
 .xfvn-list-view .card-product a {display:grid;grid-template-columns:minmax(12rem,1fr) 3fr;align-items:center;gap:var(--space-s)}
 .xfvn-list-view .card-product__aa,.xfvn-list-view .card-product__content-hover {display:none}
@@ -18,5 +24,5 @@
 #sample-status {min-height:1em;margin:.5rem 0}
 .xfvn-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page-header__buttons button:disabled {cursor:not-allowed;opacity:.45}
-@media(max-width:767px){.collection__products.xfvn-list-view{grid-template-columns:repeat(2,minmax(0,1fr))}.xfvn-list-view .card-product a{display:flex;align-items:stretch}.xfvn-sampler-controls{flex-wrap:wrap}.pagination button{padding:0;border:0;background:transparent;color:inherit}}
+@media(max-width:767px){.collection__products.xfvn-list-view{grid-template-columns:repeat(2,minmax(0,1fr))}.xfvn-list-view .card-product a{display:flex;align-items:stretch}.xfvn-sampler-controls{flex-wrap:wrap}.pagination button{padding:0;border:0;background:transparent;color:inherit}.collection__filter-panel--filters{width:min(500px,100%)}}
 @media(prefers-reduced-motion:reduce){.image-banner__media img[data-banner-parallax]{transform:none}}
