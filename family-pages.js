@@ -403,6 +403,34 @@ function setupFamily(key, family) {
   const initial = family.previewStyles ? styles.findIndex(face => face.name === "Regular") : family.trial[0].index;
   selector.value = String(Math.max(0, initial));
   selector.addEventListener("change", render);
+  const specimenObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      specimenObserver.unobserve(entry.target);
+      entry.target.dispatchEvent(new Event("change"));
+    }
+  }, {rootMargin:"180px"});
+  for (const control of document.querySelectorAll("[data-specimen-style]")) {
+    const text = control.closest(".xfvn-extra-sampler").querySelector("[data-specimen-text]");
+    control.value = selector.value;
+    let request;
+    control.addEventListener("change", async () => {
+      request?.abort();
+      const current = new AbortController();
+      request = current;
+      const face = styles[Number(control.value)];
+      try {
+        const font = await loadFace(family, face, current.signal);
+        if (current.signal.aborted) return;
+        document.fonts.add(font);
+        text.style.fontFamily = '"' + font.family + '"';
+        text.style.fontVariationSettings = fontSettings(face.coordinates);
+      } catch {
+        if (!current.signal.aborted) text.style.fontFamily = "";
+      }
+    });
+    specimenObserver.observe(control);
+  }
   for (const [id, apply] of [
     ["size", (value) => { sample.style.fontSize = value + "px"; }],
     ["leading", (value) => { sample.style.lineHeight = value / 10; }],

@@ -1,12 +1,14 @@
-.xfvn-library-header {padding:.55rem 0;background:hsl(var(--color-background));position:sticky;top:0;z-index:20}
+.xfvn-library-header {padding:.45rem 0;background:rgb(235 235 235 / .72);backdrop-filter:blur(14px);position:sticky;top:0;z-index:20}
 .xfvn-header-brand a {display:inline-block}
 .xfvn-library-header .xfvn-header-logo {background:transparent;border-radius:0;mix-blend-mode:multiply}
 .xfvn-header-primary,.xfvn-header-tools {display:flex;align-items:center;gap:var(--space-xs)}
+.xfvn-header-right {display:flex;align-items:center;justify-content:flex-end;gap:1rem;margin-left:auto}
 .xfvn-header-tools {margin-left:auto;gap:var(--space-3xs)}
 .xfvn-header-primary {margin-left:clamp(2rem,7vw,8rem)}
 .xfvn-library-header button.link,.xfvn-header-dialog [data-header-section] {border:0;background:none;padding:0;cursor:pointer}
-.xfvn-header-tools svg {width:20px;height:20px}
-.xfvn-header-tools button:last-child svg {width:28px;height:28px}
+.xfvn-header-tools button.link {display:grid;place-items:center;min-width:0;width:26px;height:32px;border-radius:0;box-shadow:none}
+.xfvn-header-tools svg {display:block;width:19px;height:19px}
+.xfvn-header-tools button:last-child svg {width:30px;height:30px}
 .xfvn-header-dialog {width:min(32rem,calc(100% - 2rem));max-height:85vh;border:0;border-radius:var(--radius,1rem);padding:1.5rem;background:hsl(var(--color-background));color:hsl(var(--color-foreground))}
 .xfvn-header-dialog::backdrop {background:#0006}
 .xfvn-header-dialog form {display:flex;justify-content:flex-end}
@@ -15,7 +17,9 @@
 @media(max-width:767px){.xfvn-header-primary{display:none}}
 .xfvn-header-brand,.xfvn-header-actions {display:flex;align-items:center;gap:var(--space-3xs);white-space:nowrap}
 .xfvn-header-family {display:inline-block;padding:.45rem 1.5rem;border-radius:999px;background:#fff;max-width:16rem;overflow:hidden;text-overflow:ellipsis}
-[data-view=family] .xfvn-header-primary {margin-inline:auto}
+[data-view=family] .xfvn-library-header .header__inner {display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:.75rem}
+[data-view=family] .xfvn-header-primary {margin:0;gap:clamp(.7rem,1.25vw,1.5rem);white-space:nowrap}
+[data-view=family] .xfvn-header-right {grid-column:3}
 [data-view=family] .xfvn-header-primary [aria-current] {color:#ff3000}
 [data-view=family] [id] {scroll-margin-top:5rem}
 .xfvn-family-section > h2,.xfvn-section-heading h2 {font-size:clamp(1.2rem,2vw,1.5rem);margin:0}
@@ -47,7 +51,13 @@
 .xfvn-project img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .xfvn-project div {padding:1rem}
 .xfvn-project h3,.xfvn-project p {margin:0;overflow-wrap:anywhere}
-@media(max-width:1120px){[data-view=family] .xfvn-header-primary{display:none}}
+.xfvn-extra-sampler {margin-top:var(--space-s,1rem)}
+.xfvn-extra-text {padding:var(--space-m,1.5rem);font-size:clamp(1.3rem,3vw,2.5rem);line-height:1.25;overflow-wrap:anywhere}
+@media(max-width:1190px){
+  [data-view=family] .xfvn-library-header .header__inner{grid-template-columns:minmax(0,1fr) auto}
+  [data-view=family] .xfvn-header-primary{display:none}
+  [data-view=family] .xfvn-header-right{grid-column:2}
+}
 @media(max-width:767px){
   [data-view=family] .xfvn-header-actions{display:none}
   .xfvn-header-family{max-width:8rem;padding-inline:.65rem;font-size:.85rem}
