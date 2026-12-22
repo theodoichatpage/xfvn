@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="Thử chữ, khám phá glyph và tính năng OpenType tại XFVN.">
+<title>XFVN — Xưởng Chữ Việt Nam</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon-180.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<header class="top"><a class="brand" href="#home"><img src="/icon-192.png" width="38" height="38" alt="">XFVN</a><nav aria-label="Điều hướng"><a href="#tester">Thử chữ</a><a href="#glyphs">Glyph</a><a href="#features">OpenType</a><a href="#languages">Ngôn ngữ</a></nav><label class="button load">Mở font<input id="upload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple></label></header>
+<main id="home">
+<section class="hero"><div class="hero-meta"><span>Xưởng Chữ Việt Nam</span><span id="font-name">Chữ mẫu hệ thống</span></div><h1 class="sample" id="hero-text">Dáng chữ<br>Việt.</h1><div class="hero-foot"><p id="font-status" role="status">Mở file font để thử trực tiếp trong trình duyệt.</p><a class="button" href="#tester">Thử chữ ↓</a></div></section>
+<section id="tester"><div class="section-head"><h2>Thử chữ</h2><button type="button" id="reset">Đặt lại</button></div>
+<div class="controls"><label>Kiểu chữ<select id="style"></select></label><label>Cỡ chữ <output id="size-out"></output><input id="size" type="range" min="18" max="180" value="92"></label><label>Giãn dòng <output id="leading-out"></output><input id="leading" type="range" min=".8" max="2" step=".05" value="1.05"></label><label>Khoảng chữ <output id="tracking-out"></output><input id="tracking" type="range" min="-.1" max=".2" step=".005" value="0"></label><label>Canh chữ<select id="align"><option value="start">Trái</option><option value="center">Giữa</option><option value="end">Phải</option></select></label><button type="button" id="invert" aria-pressed="false">Đảo màu</button></div>
+<div class="axes" id="axes" hidden></div><textarea class="sample" id="specimen" rows="3" aria-label="Nhập văn bản thử">Đường về quê hương
+qua những mùa hoa.</textarea><div class="styles" id="styles" aria-label="Các kiểu chữ"></div></section>
+<section id="glyphs"><div class="section-head"><h2>Bảng glyph</h2><label>Tìm ký tự hoặc Unicode <input id="glyph-search" type="search" placeholder="Ỡ hoặc U+1EE0"></label></div><div class="glyph-layout"><div class="glyph-preview"><span class="sample" id="large-glyph">Đ</span><p id="glyph-code">U+0110</p><button type="button" id="use-glyph">Thêm vào mẫu thử</button></div><div><div id="glyph-grid" class="glyph-grid"></div><p id="glyph-count" role="status"></p><button id="more" type="button">Xem thêm</button></div></div></section>
+<section id="features"><div class="section-head"><h2>OpenType</h2><p id="feature-status">Mở một TTF hoặc OTF để kiểm kê tính năng thực tế.</p></div><div class="feature-grid" id="feature-grid"></div></section>
+<section id="languages"><div class="section-head"><h2>Mẫu đa ngôn ngữ</h2><label>Ngôn ngữ <select id="language"></select></label></div><div id="language-sample" class="sample reading"></div><p id="language-report" role="status"></p></section>
+</main><footer><a href="#home" class="brand">XFVN</a><a href="#home">Về đầu trang ↑</a></footer>
+</body></html>
