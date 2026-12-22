@@ -10,10 +10,35 @@
 <link rel="stylesheet" href="/family-pages.css">
 <script type="module" src="/family-pages.js"></script>
 </head><body class="template-product dom-loaded pagefont-ready" data-view="index">
-<header class="xfvn-library-header"><div class="u-wrapper p-cluster">
-<a class="header__product-home p-card p-card--round link" href="/" aria-label="XFVN"><img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt=""></a>
-<nav aria-label="Điều hướng"><a class="link" href="/">All fonts</a></nav>
+<header class="xfvn-library-header"><div class="header__inner u-wrapper">
+<div class="xfvn-header-brand"><a class="link" href="/" aria-label="XFVN"><img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt=""></a></div>
+<nav class="xfvn-header-primary" aria-label="Điều hướng"><a class="header__nav_link link" href="/">All fonts</a><button class="header__nav_link link" type="button" data-header-section="Font starter pack">Font starter pack</button><a class="header__nav_link link" href="/font-in-use">Font in use</a><button class="header__nav_link link" type="button" data-header-section="Academy">Academy</button><button class="header__nav_link link" type="button" data-header-section="Support">Support</button></nav>
+
+<nav class="xfvn-header-tools" aria-label="Công cụ"><button type="button" class="header__nav_link link" data-header-section="Search" aria-label="Search" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="8.5" cy="5.5" r="5" stroke="currentColor"></circle>
+  <line x1="5.33448" y1="8.87165" x2="0.334483" y2="13.3716" stroke="currentColor"></line>
+</svg></button><button type="button" class="header__nav_link link" data-header-section="Cart" aria-label="Cart" aria-haspopup="dialog"><svg width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="4.5" width="13" height="12" rx="1.5" stroke="currentColor"></rect>
+  	<path d="M10 4.5C10 3.57174 9.68393 2.6815 9.12132 2.02513C8.55871 1.36875 7.79565 1 7 1C6.20435 1 5.44129 1.36875 4.87868 2.02513C4.31607 2.6815 4 3.57174 4 4.5L7 4.5H10Z" stroke="currentColor"></path>
+  
+</svg></button><button type="button" class="header__nav_link link" data-header-section="Account" aria-label="Account" aria-haspopup="dialog"><svg width="14" height="16" viewBox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <mask id="stroke0_4895_1602" fill="white">
+    <path d="M0 14C0 10.134 3.13401 7 7 7C10.866 7 14 10.134 14 14V16H0V14Z"></path>
+  </mask>
+  <path d="M14 16V14C14 10.134 10.866 7 7 7C3.13401 7 0 10.134 0 14V16H14Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_4895_1602)"></path>
+  <mask id="stroke1_4895_1602" fill="white">
+    <path d="M3 4C3 1.79086 4.79086 0 7 0C9.20914 0 11 1.79086 11 4C11 6.20914 9.20914 8 7 8C4.79086 8 3 6.20914 3 4Z"></path>
+  </mask>
+  <path d="M7 8C4.79086 8 3 6.20914 3 4C3 1.79086 4.79086 0 7 0C9.20914 0 11 1.79086 11 4C11 6.20914 9.20914 8 7 8Z" stroke-width="2" stroke="currentColor" mask="url(#stroke1_4895_1602)"></path>
+</svg></button><button type="button" class="header__nav_link link" data-header-section="Menu" aria-label="Menu" aria-haspopup="dialog"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+              </svg></button></nav>
 </div></header>
+<dialog class="xfvn-header-dialog" aria-labelledby="xfvn-header-dialog-title">
+<form method="dialog"><button type="submit" class="button button--secondary-outline">Đóng</button></form>
+<h2 id="xfvn-header-dialog-title"></h2><div id="xfvn-header-dialog-content"></div>
+</dialog>
+<template data-header-panel="Font starter pack"><p>Các bản thử có trong từng family. <a href="/">Xem danh sách font</a>.</p></template><template data-header-panel="Font in use"><p>Chưa có bài giới thiệu trên XFVN.</p></template><template data-header-panel="Academy"><p>Chưa có bài viết trên XFVN.</p></template><template data-header-panel="Support"><p>Chưa có thông tin liên hệ trên XFVN.</p></template><template data-header-panel="Cart"><p>Giỏ hàng đang trống.</p></template><template data-header-panel="Account"><p>XFVN chưa mở tính năng tài khoản.</p></template>
 <main id="MainContent" class="content-for-layout"><section class="shopify-section section page-header"><div class="section-margin"><div class="u-wrapper">
 <div class="page-header__container">
 <div class="page-header__left-section"><h1 class="page-header__title u-loading">All fonts</h1>
@@ -63,7 +88,7 @@
 <ul id="library-products" class="collection__products p-grid p-grid--4col" role="list"><li class="grid__item u-appear visible" data-filter-tags="[&quot;Sans Serif&quot;, &quot;Variable&quot;, &quot;Expressive&quot;, &quot;Geometric&quot;, &quot;Italics&quot;]" data-sort-name="Stylo" data-popular-rank="61">
 <div class="card-product"><a href="/fonts/stylo" class="full-unstyled-link p-card p-stack">
 <div class="card-product__header"><div class="card-product__header-left"><h2 class="h4 card__title">XFVN Stylo</h2>
-<div class="card-product__description">6 styles</div></div></div>
+<div class="card-product__description">22 styles</div></div></div>
 <div class="p-custom-font card-product__content" data-card-font="stylo">
 <div class="card-product__content-default"><div class="card-product__aa p-custom-font__text">
 <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" aria-hidden="true"><text y="100%">Aa</text></svg></div>

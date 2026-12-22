@@ -15,9 +15,24 @@ async function readMember(url, member, signal) {
   return bytes;
 }
 
+const webPreviews = new Map();
+
 async function loadFace(family, face, signal) {
+  if (face.src) {
+    if (!webPreviews.has(face.src)) {
+      const font = new FontFace("XFVN-" + face.id, 'url("' + face.src + '")');
+      webPreviews.set(face.src, font.load().catch(error => {
+        webPreviews.delete(face.src);
+        throw error;
+      }));
+    }
+    return webPreviews.get(face.src);
+  }
   return new FontFace("XFVN-" + face.id, await readMember(family.url, face, signal)).load();
 }
+
+const fontSettings = (coordinates = {}) => Object.entries(coordinates)
+  .map(([tag, value]) => '"' + tag + '" ' + value).join(", ");
 
 function storedZip(files) {
   const parts = [], directory = [];
@@ -73,7 +88,7 @@ function downloadZip(zip, filename) {
   setTimeout(() => URL.revokeObjectURL(href), 1000);
 }
 
-function renderHome(families) {
+function observeSpecimens(families) {
   const observer = new IntersectionObserver((entries) => {
     for (const {isIntersecting, target} of entries) {
       if (!isIntersecting) continue;
@@ -89,6 +104,9 @@ function renderHome(families) {
     }
   }, {rootMargin: "180px"});
   document.querySelectorAll("[data-card-font]").forEach((card) => observer.observe(card));
+}
+
+function renderHome(families) {
   const products = $("#library-products");
   const cards = [...products.children];
   const sort = $("#library-sort");
@@ -249,30 +267,141 @@ function setupFamily(key, family) {
   const status = $("#sample-status");
   const trialStatus = $("#trial-status");
   const trial = $("#trial-download");
+  const styles = family.previewStyles || family.styles;
   let controller, active;
+  const glyphButtons = $("#glyph-buttons");
+  const glyphPreview = $("#glyph-preview");
+  const featureSample = $("#feature-sample");
+  const tabLinks = [...document.querySelectorAll(".xfvn-header-primary a[href^='#']")];
+  const sectionObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      for (const link of tabLinks) {
+        if (link.hash === "#" + entry.target.id) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      }
+    }
+  }, {rootMargin: "-16% 0px -64% 0px"});
+  tabLinks.forEach(link => sectionObserver.observe(document.getElementById(link.hash.slice(1))));
+  $("[data-start-trial]").addEventListener("click", () => trial.click());
+  document.querySelectorAll("[data-style-index]").forEach(button => {
+    button.addEventListener("click", () => {
+      selector.value = button.dataset.styleIndex;
+      void render();
+    });
+  });
+  const styleObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const button = entry.target;
+      styleObserver.unobserve(button);
+      const face = styles[Number(button.dataset.styleIndex)];
+      loadFace(family, face).then(font => {
+        document.fonts.add(font);
+        const name = button.querySelector("span");
+        name.style.fontFamily = '"' + font.family + '"';
+        name.style.fontVariationSettings = fontSettings(face.coordinates);
+      }).catch(() => {});
+    }
+  }, {rootMargin: "100px"});
+  document.querySelectorAll("[data-style-index]").forEach(button => styleObserver.observe(button));
+  function showProfile(profile, cssFamily, coordinates) {
+    glyphPreview.style.fontFamily = glyphButtons.style.fontFamily = featureSample.style.fontFamily = cssFamily;
+    glyphPreview.style.fontVariationSettings = glyphButtons.style.fontVariationSettings =
+      featureSample.style.fontVariationSettings = fontSettings(coordinates);
+    const chars = profile.ranges.flatMap(([start, end]) =>
+      Array.from({length: end - start + 1}, (_, i) => start + i));
+    const showGlyph = (code) => {
+      glyphPreview.textContent = String.fromCodePoint(code);
+      $("#glyph-code").textContent = "Glyphs View · U+" + code.toString(16).toUpperCase().padStart(4, "0");
+    };
+    $("#glyph-count").textContent = chars.length.toLocaleString();
+    glyphButtons.replaceChildren();
+    glyphPreview.textContent = "";
+    $("#glyph-code").textContent = "Glyphs View";
+    if (chars.length) showGlyph(chars.includes(65) ? 65 : chars[0]);
+    let cursor = 0;
+    function nextGlyphs() {
+      more.remove();
+      for (const code of chars.slice(cursor, cursor + 120)) {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.textContent = String.fromCodePoint(code).trim() || "␣";
+        button.title = "U+" + code.toString(16).toUpperCase().padStart(4, "0");
+        button.setAttribute("aria-label", button.title);
+        button.addEventListener("click", () => showGlyph(code));
+        glyphButtons.append(button);
+      }
+      cursor += 120;
+      if (cursor < chars.length) glyphButtons.append(more);
+    }
+    const more = document.createElement("button");
+    more.type = "button";
+    more.textContent = "See more glyphs";
+    more.className = "xfvn-more-glyphs";
+    more.addEventListener("click", nextGlyphs);
+    nextGlyphs();
+    const features = $("#feature-options");
+    features.replaceChildren();
+    featureSample.style.fontFeatureSettings = "";
+    if (!profile.features.length) features.textContent = "Bản mẫu này không có tính năng OpenType để bật tắt.";
+    for (const tag of profile.features) {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "checkbox";
+      input.value = tag;
+      label.append(input, " " + tag);
+      features.append(label);
+    }
+    features.onchange = () => {
+      featureSample.style.fontFeatureSettings = [...features.querySelectorAll("input:checked")]
+        .map(input => '"' + input.value + '" 1').join(", ");
+    };
+    const variable = $("#variable-controls");
+    variable.replaceChildren();
+    sample.style.fontVariationSettings = specimen.style.fontVariationSettings = fontSettings(coordinates);
+    if (!profile.axes.length) variable.textContent = "Kiểu chữ đang chọn dùng bản mẫu tĩnh.";
+    for (const [tag, min, value, max] of profile.axes) {
+      const label = document.createElement("label");
+      const slider = document.createElement("input");
+      Object.assign(slider, {type:"range", min, max, value:coordinates?.[tag] ?? value, step:"any", name:tag});
+      label.append(tag + " ", slider);
+      variable.append(label);
+    }
+    variable.oninput = () => {
+      const settings = fontSettings(Object.fromEntries([...variable.querySelectorAll("input")]
+        .map(input => [input.name, Number(input.value)])));
+      sample.style.fontVariationSettings = specimen.style.fontVariationSettings = settings;
+    };
+  }
   async function render() {
     controller?.abort();
     const request = new AbortController();
     controller = request;
-    const face = family.styles[Number(selector.value)];
+    const face = styles[Number(selector.value)];
     status.textContent = "Đang tải " + face.name + "…";
     try {
       const font = await loadFace(family, face, request.signal);
       if (request.signal.aborted) return;
       document.fonts.add(font);
-      if (active) document.fonts.delete(active);
+      if (active && !family.previewStyles) document.fonts.delete(active);
       active = font;
       const cssFamily = '"' + font.family + '", Georgia, serif';
       sample.style.fontFamily = cssFamily;
       specimen.style.fontFamily = cssFamily;
       specimen.style.setProperty("--rendered-font-family", '"' + font.family + '"');
       $("#family-title").style.fontFamily = cssFamily;
+      showProfile(family.profiles[face.profile], cssFamily, face.coordinates);
+      for (const button of document.querySelectorAll("[data-style-index]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.styleIndex === selector.value));
+      }
       status.textContent = face.name;
     } catch {
       if (!request.signal.aborted) status.textContent = "Chưa mở được kiểu chữ này.";
     }
   }
-  selector.value = String(family.trial[0].index);
+  const initial = family.previewStyles ? styles.findIndex(face => face.name === "Regular") : family.trial[0].index;
+  selector.value = String(Math.max(0, initial));
   selector.addEventListener("change", render);
   for (const [id, apply] of [
     ["size", (value) => { sample.style.fontSize = value + "px"; }],
@@ -310,13 +439,100 @@ function setupFamily(key, family) {
   void render();
 }
 
+function setupHeader(families) {
+  const dialog = $(".xfvn-header-dialog");
+  const title = $("#xfvn-header-dialog-title");
+  const content = $("#xfvn-header-dialog-content");
+  function openSection(section) {
+    title.textContent = section;
+    content.replaceChildren();
+    if (section === "Menu") {
+      const nav = $(".xfvn-header-primary").cloneNode(true);
+      nav.classList.remove("xfvn-header-primary");
+      if (document.body.dataset.view === "family") {
+        const all = document.createElement("a");
+        all.href = "/";
+        all.textContent = "All fonts";
+        nav.prepend(all);
+      }
+      nav.addEventListener("click", event => {
+        if (event.target.closest("a")) dialog.close();
+      });
+      content.append(nav);
+    } else if (section === "Search") {
+      const search = document.createElement("input");
+      search.type = "search";
+      search.placeholder = "Tìm family";
+      search.setAttribute("aria-label", "Tìm family");
+      const list = document.createElement("nav");
+      function showResults() {
+        const query = search.value.trim().toLocaleLowerCase();
+        list.replaceChildren();
+        for (const [key, family] of Object.entries(families).filter(([, font]) =>
+          (font.name + " " + font.sortName).toLocaleLowerCase().includes(query)).slice(0, 12)) {
+          const link = document.createElement("a");
+          link.href = "/fonts/" + key;
+          link.textContent = family.name;
+          list.append(link);
+        }
+        if (!list.children.length) list.textContent = "Không tìm thấy family.";
+      }
+      search.addEventListener("input", showResults);
+      content.append(search, list);
+      showResults();
+      if (!dialog.open) dialog.showModal();
+      search.focus();
+      return;
+    } else {
+      const panel = document.querySelector("template[data-header-panel='" + section + "']");
+      if (panel) content.append(panel.content.cloneNode(true));
+    }
+    if (!dialog.open) dialog.showModal();
+  }
+  document.addEventListener("click", event => {
+    const button = event.target.closest("[data-header-section]");
+    if (button) openSection(button.dataset.headerSection);
+  });
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) dialog.close();
+  });
+  for (const link of document.querySelectorAll("[data-project-image]")) {
+    link.addEventListener("click", event => {
+      event.preventDefault();
+      title.textContent = link.querySelector("h3").textContent;
+      const photo = document.createElement("img");
+      photo.src = link.dataset.projectImage;
+      photo.alt = title.textContent;
+      content.replaceChildren(photo, link.querySelector("p").cloneNode(true));
+      dialog.showModal();
+    });
+  }
+  const projectFont = $("#project-font");
+  const projectCategory = $("#project-category");
+  if (projectFont) {
+    const cards = [...document.querySelectorAll("[data-project-tags]")];
+    const filter = () => {
+      const selected = [projectFont.value, projectCategory.value].filter(Boolean);
+      for (const card of cards) {
+        const tags = JSON.parse(card.dataset.projectTags);
+        card.hidden = !selected.every(tag => tags.includes(tag));
+      }
+      $("#project-count").textContent = cards.filter(card => !card.hidden).length + " projects";
+    };
+    projectFont.addEventListener("change", filter);
+    projectCategory.addEventListener("change", filter);
+  }
+}
+
 try {
   const response = await fetch("/family-pages.json");
   if (!response.ok) throw Error("HTTP " + response.status);
   const families = await response.json();
   const family = $("[data-family-key]");
-  if (!family) renderHome(families);
-  else setupFamily(family.dataset.familyKey, families[family.dataset.familyKey]);
+  setupHeader(families);
+  observeSpecimens(families);
+  if (family) setupFamily(family.dataset.familyKey, families[family.dataset.familyKey]);
+  else if ($("#library-products")) renderHome(families);
 } catch {
   const status = $("#sample-status");
   if (status) status.textContent = "Chưa mở được mẫu chữ. Vui lòng tải lại trang.";
