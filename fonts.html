@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Thư viện Pangram Free-to-Try trên XFVN. Thử từng kiểu chữ và tải gói font gốc.">
+  <title>Thư viện font — XFVN</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <link rel="stylesheet" href="/migra-assets/index-CctmfXm7.css">
+  <link rel="stylesheet" href="/migra-assets/main.css">
+  <link rel="stylesheet" href="/migra-restore.css">
+  <link rel="stylesheet" href="/trial-library.css">
+  <script src="/trial-library.js" type="module"></script>
+</head>
+<body class="template-product dom-loaded pagefont-ready">
+  <header class="trial-header">
+    <div class="u-wrapper p-cluster p-cluster--space-between">
+      <a class="header__product-home p-card p-card--round link" href="/" aria-label="Trang chủ XFVN"><img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt=""></a>
+      <nav class="p-cluster" aria-label="Điều hướng"><a class="link" href="/">Migra</a><a class="link" href="/fonts" aria-current="page">Thư viện font</a></nav>
+    </div>
+  </header>
+  <main id="MainContent" class="content-for-layout">
+    <div class="section-margin page-header"><div class="u-wrapper">
+      <div class="page-header__container">
+        <div class="page-header__left-section">
+          <h1 class="page-header__title h1">Thư viện font</h1>
+          <p class="page-header__description">Pangram Pangram Foundry · Free-to-Try</p>
+        </div>
+      </div>
+    </div></div>
+    <div class="section-margin product-styles"><div class="u-wrapper">
+    <div class="product-styles__container product-styles__container--balanced p-switcher trial-catalog">
+      <section class="directory" aria-labelledby="directory-heading">
+        <h2 id="directory-heading">Tìm family</h2>
+        <div class="search">
+          <input type="search" id="library-search" aria-labelledby="directory-heading" autocomplete="off" placeholder="Ví dụ: Migra, Neue Montreal">
+          <output id="search-count" aria-live="polite"></output>
+        </div>
+        <ul id="pack-list" class="product-styles__list" role="list"></ul>
+      </section>
+      <section id="tester" class="tester product-sampler p-card" aria-labelledby="pack-name">
+        <div class="tester-heading">
+          <div><h2 id="pack-name">Pangram Free-to-Try</h2><p id="pack-info"></p></div>
+          <a class="button button--primary button--large" id="pack-download" hidden>Tải gói ZIP</a>
+        </div>
+        <div class="controls">
+          <label>Family<select class="select--white select--small" id="family-choice" disabled></select></label>
+          <label>Kiểu chữ<select class="select--white select--small" id="style-choice" disabled></select></label>
+          <label class="size-control">Cỡ chữ <output id="size-value">72 px</output>
+            <input type="range" id="specimen-size" min="18" max="140" value="72" aria-label="Cỡ chữ">
+          </label>
+        </div>
+        <label class="screen-reader" for="sample">Nhập chữ để thử</label>
+        <textarea id="sample" rows="4" spellcheck="false" placeholder="Nhập chữ để thử">Dáng chữ Việt
+Aa Bb Cc · 0123456789</textarea>
+        <p id="status" role="status">Đang mở thư viện…</p>
+      </section>
+    </div></div></div>
+  </main>
+</body>
+</html>
