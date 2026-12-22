@@ -2,9 +2,21 @@
 .xfvn-library-header .p-cluster {gap:1rem}
 .collection__products .card-product__content {--rendered-font-family:"Neue Montreal"}
 .collection__products .card-product__check {cursor:pointer}
+.collection__products li[hidden],.pagination button[hidden] {display:none!important}
+.collection__products.xfvn-list-view {grid-template-columns:1fr}
+.xfvn-list-view .card-product a {display:grid;grid-template-columns:minmax(12rem,1fr) 3fr;align-items:center;gap:var(--space-s)}
+.xfvn-list-view .card-product__aa,.xfvn-list-view .card-product__content-hover {display:none}
+.xfvn-list-view .card-product__content {min-height:auto}
+.image-banner__heading[data-card-font] {--rendered-font-family:"Neue Montreal";--rendered-font-weight:700}
+.image-banner__media img[data-banner-parallax] {--parallax-progress:.33}
+.xfvn-migra-cover {display:block;width:100%;height:auto}
+.xfvn-sampler-controls {gap:.55rem}
+.xfvn-sampler-controls input[type=range] {width:5rem;min-width:0}
+.xfvn-sampler-controls input[type=number] {width:3.25rem;min-width:0}
 #family-specimens {padding:1.5rem 0 .7rem;font-size:clamp(2.2rem,6vw,6rem);overflow-wrap:anywhere}
-#family-sample {box-sizing:border-box;width:100%;min-height:3.5em;margin-top:1rem;padding:.5rem;border:0;background:transparent;color:inherit;font-family:Georgia,serif;font-size:72px;line-height:1.1;resize:vertical}
+#family-sample {box-sizing:border-box;width:100%;min-height:3.5em;margin-top:1rem;padding:.5rem;border:0;background:transparent;color:inherit;font-family:Georgia,serif;--samplerFontSizeDesktop:72px;--samplerFontSizeMobile:46px;line-height:1.1;resize:vertical}
 #sample-status {min-height:1em;margin:.5rem 0}
 .xfvn-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page-header__buttons button:disabled {cursor:not-allowed;opacity:.45}
-@media(max-width:640px){#family-sample{font-size:46px}.product-sampler__top-bar input[type=range]{max-width:8rem}}
+@media(max-width:767px){.collection__products.xfvn-list-view{grid-template-columns:repeat(2,minmax(0,1fr))}.xfvn-list-view .card-product a{display:flex;align-items:stretch}.xfvn-sampler-controls{flex-wrap:wrap}.pagination button{padding:0;border:0;background:transparent;color:inherit}}
+@media(prefers-reduced-motion:reduce){.image-banner__media img[data-banner-parallax]{transform:none}}

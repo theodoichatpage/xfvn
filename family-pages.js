@@ -79,7 +79,9 @@ function renderHome(families) {
       if (!isIntersecting) continue;
       observer.unobserve(target);
       const family = families[target.dataset.cardFont];
-      const face = family.styles[family.trial[0].index];
+      const preferred = target.dataset.previewWeight;
+      const face = (preferred && family.styles.find((style) => style.name.toLowerCase() === preferred))
+        || family.styles[family.trial[0].index];
       loadFace(family, face).then((font) => {
         document.fonts.add(font);
         target.style.setProperty("--rendered-font-family", '"' + font.family + '"');
@@ -87,6 +89,73 @@ function renderHome(families) {
     }
   }, {rootMargin: "180px"});
   document.querySelectorAll("[data-card-font]").forEach((card) => observer.observe(card));
+  const products = $("#library-products");
+  const cards = [...products.children];
+  const sort = $("#library-sort");
+  const prev = $("#library-prev");
+  const next = $("#library-next");
+  const pageSize = 16;
+  const pages = Math.ceil(cards.length / pageSize);
+  let page = Math.min(pages, Math.max(1, Math.floor(Number(new URLSearchParams(location.search).get("page"))) || 1));
+  function showPage(scroll = false) {
+    const items = sort.value === "recent" ? cards : [...cards].sort((a, b) =>
+      a.querySelector("h2").textContent.localeCompare(b.querySelector("h2").textContent) * (sort.value === "desc" ? -1 : 1));
+    const start = (page - 1) * pageSize;
+    items.forEach((item, index) => {
+      item.hidden = index < start || index >= start + pageSize;
+      products.append(item);
+    });
+    $("#library-count").textContent = "Showing " + Math.min(pageSize, cards.length - start) + " of " + cards.length + " fonts";
+    $("#library-page").textContent = "Page " + page + " of " + pages;
+    prev.hidden = page === 1;
+    next.hidden = page === pages;
+    if (scroll) {
+      const url = new URL(location.href);
+      if (page === 1) url.searchParams.delete("page");
+      else url.searchParams.set("page", page);
+      history.replaceState(null, "", url);
+      $("#library").scrollIntoView({block: "start"});
+    }
+  }
+  prev.addEventListener("click", () => { page--; showPage(true); });
+  next.addEventListener("click", () => { page++; showPage(true); });
+  sort.addEventListener("change", () => { page = 1; showPage(true); });
+  const views = [$("#card-view"), $("#list-view")];
+  for (const [index, tab] of views.entries()) {
+    tab.addEventListener("click", () => {
+      products.classList.toggle("xfvn-list-view", index === 1);
+      views.forEach((item, i) => {
+        item.classList.toggle("selected", i === index);
+        item.setAttribute("aria-selected", String(i === index));
+        item.tabIndex = i === index ? 0 : -1;
+      });
+    });
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+      event.preventDefault();
+      views[1 - index].click();
+      views[1 - index].focus();
+    });
+  }
+  showPage();
+  const banner = $("[data-banner-parallax]");
+  if (banner && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let queued = false;
+    function frame() {
+      const box = banner.parentElement.getBoundingClientRect();
+      const position = (innerHeight - box.top) / (innerHeight + box.height);
+      banner.style.setProperty("--parallax-progress", Math.max(0, Math.min(1, position)));
+      queued = false;
+    }
+    function update() {
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(frame);
+    }
+    addEventListener("scroll", update, {passive: true});
+    addEventListener("resize", update);
+    update();
+  }
 }
 
 function setupFamily(key, family) {
@@ -121,10 +190,22 @@ function setupFamily(key, family) {
   }
   selector.value = String(family.trial[0].index);
   selector.addEventListener("change", render);
-  $("#sample-size").addEventListener("input", (event) => {
-    sample.style.fontSize = event.target.value + "px";
-    $("#size-output").value = event.target.value + " px";
-  });
+  for (const [id, apply] of [
+    ["size", (value) => { sample.style.fontSize = value + "px"; }],
+    ["leading", (value) => { sample.style.lineHeight = value / 10; }],
+    ["spacing", (value) => { sample.style.letterSpacing = value / 1000 + "em"; }],
+  ]) {
+    const slider = $("#sample-" + id);
+    const field = $("#" + id + "-output");
+    if (id === "size" && matchMedia("(max-width: 640px)").matches) slider.value = field.value = 46;
+    const update = (input) => {
+      const value = Math.max(Number(slider.min), Math.min(Number(slider.max), Number(input.value)));
+      slider.value = field.value = value;
+      apply(value);
+    };
+    slider.addEventListener("input", () => update(slider));
+    field.addEventListener("change", () => update(field));
+  }
   trial.addEventListener("click", async () => {
     trial.disabled = true;
     trialStatus.textContent = "Đang chuẩn bị file mẫu…";

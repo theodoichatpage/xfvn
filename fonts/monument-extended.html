@@ -15,7 +15,7 @@
 <nav aria-label="Điều hướng"><a class="link" href="/">All fonts</a></nav>
 </div></header>
 <main id="MainContent" class="content-for-layout"><section class="shopify-section section page-header" data-family-key="monument-extended"><div class="section-margin"><div class="u-wrapper"><div class="page-header__container">
-<div class="page-header__left-section"><h1 class="page-header__title h1" id="family-title">PP Monument Extended</h1><p class="page-header__description">6 styles</p></div>
+<div class="page-header__left-section"><h1 class="page-header__title page-header__title--product u-font" id="family-title">PP Monument Extended</h1><p class="page-header__description">6 styles</p></div>
 <div class="page-header__right-section"><div class="page-header__buttons p-cluster">
 <button id="trial-download" type="button" class="button button--large button--secondary-outline">Thử chữ</button><button class="button button--large button--primary" type="button" disabled title="Bộ Family đầy đủ chưa công bố">Tải font</button>
 </div><p id="trial-status" class="page-header__product-try" role="status">Tải 2 file mẫu</p></div>
@@ -27,11 +27,15 @@
 <div class="badge badge--red badge--large product-sampler__title">PP Monument Extended</div>
 <label><span class="xfvn-visually-hidden">Kiểu chữ</span><select id="style-choice" class="peer select--white select--small"><option value="0">Regular Italic</option><option value="1">Light</option><option value="2">Light Italic</option><option value="3">Regular</option><option value="4">Black</option><option value="5">Black Italic</option></select></label>
 </div>
-<label>Cỡ chữ <output id="size-output">72 px</output><input id="sample-size" type="range" min="18" max="180" value="72"></label>
+<div class="p-cluster xfvn-sampler-controls">
+<label class="pill-range">Size <input id="sample-size" type="range" min="18" max="180" value="72"><input id="size-output" type="number" min="18" max="180" value="72" aria-label="Size"></label>
+<label class="pill-range">Leading <input id="sample-leading" type="range" min="5" max="20" value="11"><input id="leading-output" type="number" min="5" max="20" value="11" aria-label="Leading"></label>
+<label class="pill-range">Spacing <input id="sample-spacing" type="range" min="-50" max="100" value="0"><input id="spacing-output" type="number" min="-50" max="100" value="0" aria-label="Spacing"></label>
+</div>
 </div>
 <div id="family-specimens" class="p-custom-font" aria-label="Mẫu chữ"><span class="p-custom-font__text">Aa Bb Cc · 0123456789</span></div>
 <label class="xfvn-visually-hidden" for="family-sample">Nhập chữ để thử</label>
-<textarea id="family-sample" spellcheck="false">The quick brown fox jumps over the lazy dog.</textarea>
+<div class="product-sampler__rendered"><textarea id="family-sample" class="product-sampler__rendered-text u-font" spellcheck="false">The quick brown fox jumps over the lazy dog.</textarea></div>
 <p id="sample-status" role="status"></p>
 </div></div></div></section></main>
 </body></html>

@@ -14,9 +14,36 @@
 <a class="header__product-home p-card p-card--round link" href="/" aria-label="XFVN"><img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt=""></a>
 <nav aria-label="Điều hướng"><a class="link" href="/">All fonts</a></nav>
 </div></header>
-<main id="MainContent" class="content-for-layout"><section class="shopify-section section product-pairings"><div class="section-margin"><div class="u-wrapper">
-<div class="section__section-header p-cluster p-cluster--space-between"><h1 class="h4">Our font library</h1><span>87 fonts</span></div>
-<ul class="collection__products p-grid p-grid--4col" role="list"><li class="grid__item u-appear visible">
+<main id="MainContent" class="content-for-layout"><section class="shopify-section section page-header"><div class="section-margin"><div class="u-wrapper">
+<div class="page-header__container">
+<div class="page-header__left-section"><h1 class="page-header__title u-loading">All fonts</h1>
+<p class="page-header__description u-loading u-delay-1">Browse our full lineup of fonts—versatile workhorses, iconic showstoppers, and everything in between.</p></div>
+<div class="page-header__right-section"><span class="page-header__bigtext u-loading u-delay-2 u-hide-mobile">All the glyphs<br>All the details</span></div>
+</div></div></div></section>
+<section class="shopify-section section image-banner"><div class="section-margin u-appear visible"><div class="u-wrapper">
+<div class="image-banner__banner image-banner--small p-card p-card--inverted p-card--overflow">
+<div class="image-banner__media"><div class="p-parallax">
+<img src="/migra-assets/stylo-banner.jpg" alt="" width="2160" height="1500" fetchpriority="high" data-banner-parallax>
+</div></div>
+<div class="image-banner__badge"><div class="badge badge--red">New</div></div>
+<div class="image-banner__content"><div class="image-banner__box">
+<h2 class="image-banner__heading inline-richtext p-custom-font--isLoaded" data-card-font="stylo" data-preview-weight="super" style="--heading-size-desktop:10cqi;--heading-size-mobile:16cqi"><span class="p-custom-font__text">Stylo</span></h2>
+<div class="image-banner__text rte image-banner__text--body"><p>Inspired by a single line.</p></div>
+<div class="image-banner__buttons image-banner__buttons--multiple">
+<a href="/fonts/stylo" class="button button--tertiary image-banner__primary-link">Explore font</a>
+<a href="/fonts/stylo#trial-download" class="button button--secondary-outline">Try for Free</a>
+</div></div></div>
+</div></div></div></section>
+<div class="shopify-section section"><div class="collection collection--spacing section-margin" id="library"><div class="u-wrapper">
+<div class="section__section-header p-grid p-grid--2col-mobile p-grid--4col u-appear visible">
+<h2 class="h6">Our font library</h2><div class="collection__stats u-small" id="library-count">Showing 16 of 87 fonts</div>
+<div role="tablist" aria-label="Font view" class="u-hide-mobile">
+<button type="button" role="tab" class="button button--small-padding selected" id="card-view" aria-selected="true" aria-controls="library-products"><svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><rect width="7" height="6" rx="1" fill="currentColor"/><rect x="9" width="7" height="6" rx="1" fill="currentColor"/><rect y="8" width="7" height="6" rx="1" fill="currentColor"/><rect x="9" y="8" width="7" height="6" rx="1" fill="currentColor"/></svg> Card view</button>
+<button type="button" role="tab" class="button button--small-padding" id="list-view" tabindex="-1" aria-selected="false" aria-controls="library-products"><svg width="16" height="14" viewBox="0 0 16 14" aria-hidden="true"><rect width="16" height="5" rx="1" fill="currentColor"/><rect y="9" width="16" height="5" rx="1" fill="currentColor"/></svg> List view</button>
+</div>
+<div class="u-right collection__filters-sort"><label class="xfvn-visually-hidden" for="library-sort">Sort</label><select class="select--small" id="library-sort"><option value="recent">Recent first</option><option value="asc">Alphabetical A-Z</option><option value="desc">Alphabetical Z-A</option></select></div>
+</div>
+<ul id="library-products" class="collection__products p-grid p-grid--4col" role="list"><li class="grid__item u-appear visible">
 <div class="card-product"><a href="/fonts/stylo" class="full-unstyled-link p-card p-stack">
 <div class="card-product__header"><div class="card-product__header-left"><h2 class="h4 card__title">PP Stylo</h2>
 <div class="card-product__description">6 styles</div></div></div>
@@ -973,5 +1000,10 @@
 <div class="card-product__content-hover"><div class="card-product__pangram"><span class="p-custom-font__text">The quick brown fox jumps over the lazy dog.</span></div>
 <span class="card-product__check button button--secondary-inverted button--full-width">Check it out</span></div></div>
 </a></div></li></ul>
-</div></div></section></main>
+<nav class="pagination u-appear visible" aria-label="Pagination"><ul class="pagination__list list-unstyled" role="list">
+<li><button type="button" class="button button--large button--secondary-outline" id="library-prev" hidden><span class="u-hide-mobile">← Previous page</span><span class="u-hide-desktop">← Prev</span></button></li>
+<li class="u-strong u-small" id="library-page" aria-live="polite">Page 1 of 6</li>
+<li><button type="button" class="button button--large button--primary" id="library-next"><span class="u-hide-mobile">Next page →</span><span class="u-hide-desktop">Next →</span></button></li>
+</ul></nav>
+</div></div></div></main>
 </body></html>
