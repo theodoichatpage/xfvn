@@ -1,0 +1,15 @@
+@font-face{font-family:"Neue Montreal";src:url("/migra-assets/neue-montreal.woff2") format("woff2");font-weight:1 999;font-display:swap}
+@font-face{font-family:migra;src:url("/migra-assets/migra-variable.ttf") format("truetype");font-weight:100 1000;font-style:normal;font-display:swap}
+@font-face{font-family:migra;src:url("/migra-assets/migra-italic-variable.ttf") format("truetype");font-weight:100 1000;font-style:italic;font-display:swap}
+:root{--pagefont-family:"migra";--pagefont-weight:360;--pagefont-style:normal;--pagefont-variableProperties:normal;--pagefont-sizeAdjust:none}
+.xfvn-header-logo{display:block;width:34px;height:34px;object-fit:contain;background:white}
+.product-styles__item,.product-glyphs__picker-item{cursor:pointer}
+.product-styles__item[aria-selected=true]{outline:1px solid currentColor}
+.xfvn-glyph-render{display:grid;place-items:center;width:100%;aspect-ratio:1;overflow:hidden;font-size:clamp(6rem,31vw,26rem);line-height:1;font-family:migra,serif}
+.xfvn-glyph-render span{position:relative;z-index:1}
+.product-glyphs__glyph-figure{position:relative;min-width:0;margin:0}
+.product-glyphs__glyph-figure:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 23%,currentColor 23% 23.2%,transparent 23.2% 42%,currentColor 42% 42.2%,transparent 42.2% 69%,currentColor 69% 69.2%,transparent 69.2%);opacity:.2}
+.product-variable-tester__text{font-family:migra,serif}
+.product-sampler__rendered-text{overflow-wrap:anywhere}
+@media (max-width:720px){.xfvn-glyph-render{font-size:clamp(5rem,45vw,15rem)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001s!important;scroll-behavior:auto!important}}

@@ -1,0 +1,403 @@
+#itoris_dynamicproductoptions .form-list .field, .itoris_dynamicproductoptions .form-list .field {
+	width: 270px;
+}
+.dpo-container {width:100%; margin-bottom:20px; clear:both;}
+.dpo-hidden {display:none !important}
+.submitting:before, .dpo-loading:before {content:''; display:inline-block; position:static; width:43px; height:11px; margin-right:5px; background:url(../images/loading.gif) no-repeat center center transparent;}
+.submitting, .dpo-loading {opacity:0.5; pointer-events:none !important;}
+.validation-advice {
+    margin: 5px 0 0;
+    color: #df280a;
+    font-size: 13px;
+    clear:both;
+}
+
+#itoris_dynamicproductoptions .form-list input.default-message,
+#itoris_dynamicproductoptions .form-list textarea.default-message,
+.itoris_dynamicproductoptions .form-list input.default-message,
+.itoris_dynamicproductoptions .form-list textarea.default-message {
+	font-style: italic;
+	color: #a4a4a4;
+}
+#itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field,
+.itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field {
+	width: 97%;
+}
+#itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control,
+.itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control {
+	width: auto;
+}
+#itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control input,
+#itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control textarea,
+.itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control input,
+.itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control textarea {
+	width: 100%;
+}
+#itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control input[type="checkbox"],
+#itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control input[type="radio"],
+.itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control input[type="checkbox"],
+.itoris_dynamicproductoptions .form-list.option-fields-cols-1 .field .control input[type="radio"] {
+	width: auto;
+}
+#itoris_dynamicproductoptions .form-list .field .control input.datetime-picker,
+.itoris_dynamicproductoptions .form-list .field .control input.datetime-picker {
+	width: 150px;
+}
+#itoris_dynamicproductoptions .form-list.option-fields-cols-2 .field .time-picker,
+.itoris_dynamicproductoptions .form-list.option-fields-cols-2 .field .time-picker {
+	display: block;
+	margin-top: 2px;
+}
+#itoris_dynamicproductoptions .form-list input[type="radio"],
+#itoris_dynamicproductoptions .form-list input[type="checkbox"],
+.itoris_dynamicproductoptions .form-list input[type="radio"],
+.itoris_dynamicproductoptions .form-list input[type="checkbox"] {
+	float: left;
+	width: auto;
+    min-height:0;
+    margin: 5px 7px 0 0;
+}
+#itoris_dynamicproductoptions .form-list .options-list span.label,
+.itoris_dynamicproductoptions .form-list .options-list span.label {
+	display: block;
+	margin-left: 18px;
+}
+#itoris_dynamicproductoptions .form-list .options-list li,
+.itoris_dynamicproductoptions .form-list .options-list li {
+	float: left;
+	margin-right: 20px;
+}
+#itoris_dynamicproductoptions_popup, .itoris_dynamicproductoptions_popup {
+	position: absolute;
+	top: 75px;
+	left: 50%;
+	z-index: 3001;
+	/*overflow: hidden;*/
+	background-color: #ffffff;
+	border: 3px solid #000000;
+	border-radius: 3px;
+	text-align: left;
+    max-width:95%;
+    min-width:300px;
+}
+#itoris_dynamicproductoptions_popup .fieldset:first-child, .itoris_dynamicproductoptions_popup .fieldset:first-child {
+	margin-top: 5px;
+}
+#itoris_dynamicproductoptions_popup .fieldset-section:first-child, .itoris_dynamicproductoptions_popup .fieldset-section:first-child {
+	margin-top: 24px;
+}
+#itoris_dynamicproductoptions_popup .fieldset:last-child, .itoris_dynamicproductoptions_popup .fieldset:last-child {
+	margin-bottom: 10px;
+}
+#itoris_dynamicproductoptions_popup .popup-title, .itoris_dynamicproductoptions_popup .popup-title {
+	margin: 5px 0 0 5px;
+}
+#itoris_dynamicproductoptions_popup_mask {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100%;
+	background-color: #000000;
+	opacity: 0.7;
+	z-index: 3000;
+}
+#itoris_dynamicproductoptions_popup .product-options-bottom .add-to-box, .itoris_dynamicproductoptions_popup .product-options-bottom .add-to-box {
+	display:inline-block;
+	margin: 0 15px 0 0;
+}
+#itoris_dynamicproductoptions_popup.cart-update #itoris_dynamicproductoptions_popup_button_cancel {margin:0 10px 0 5px}
+#itoris_dynamicproductoptions_popup .product-options-bottom .add-to-box .or, .itoris_dynamicproductoptions_popup .product-options-bottom .add-to-box .or {
+	float: none;
+}
+#itoris_dynamicproductoptions_popup_price {
+	padding-right: 10px;
+}
+#itoris_dynamicproductoptions_button_edit {
+	margin-top: 5px;
+}
+#itoris_dynamicproductoptions .itoris-dynamicoptions-list-images li,
+.itoris_dynamicproductoptions .itoris-dynamicoptions-list-images li {
+	clear: none;
+	width: auto;
+	float: left;
+}
+#itoris_dynamicproductoptions_popup #itoris_dynamicproductoptions {padding:10px;}
+#itoris_dynamicproductoptions_popup label[for="qty"] {display:inline-block;}
+#itoris_dynamicproductoptions_popup, .itoris_dynamicproductoptions_popup {border: 6px solid #000000; border-radius:13px;}
+#itoris_dynamicproductoptions_popup .popup-title, .itoris_dynamicproductoptions_popup .popup-title {text-align:center; font-weight:bold;}
+#itoris_dynamicproductoptions .fieldset, .itoris_dynamicproductoptions .fieldset, #product-options-wrapper .fieldset.fieldset-section {padding:0px; border-radius:5px;}
+#itoris_dynamicproductoptions_popup #itoris_dynamicproductoptions .fieldset {margin:35px 10px 5px 10px;}
+#itoris_dynamicproductoptions_popup .swatch-opt {display: block !important; margin:10px 10px;}
+body .swatch-option-tooltip {z-index:3002;}
+#itoris_dynamicproductoptions .fieldset table, .itoris_dynamicproductoptions .fieldset table {margin:10px 20px;}
+#itoris_dynamicproductoptions .fieldset table td, .itoris_dynamicproductoptions .fieldset table td {padding:0px 0px 5px 0px;}
+.itoris_dynamicproductoptions .fieldset table td {border: none;}
+#itoris_dynamicproductoptions input[type=text], #itoris_dynamicproductoptions input[type=password],
+.itoris_dynamicproductoptions input[type=text], .itoris_dynamicproductoptions input[type=password] {border:1px solid #88888; width:97%;}
+#itoris_dynamicoptions_qty {width:60px; text-align:center;}
+#itoris_dynamicproductoptions select, .itoris_dynamicproductoptions select {border:1px solid #88888; border-radius: 3px; width:97%;}
+#itoris_dynamicproductoptions textarea, .itoris_dynamicproductoptions textarea {border:1px solid #88888; border-radius: 3px; padding:3px; font-size:12px; width:97%;}
+#itoris_dynamicproductoptions select.multiselect, .itoris_dynamicproductoptions select.multiselect {height:auto;}
+#itoris_dynamicproductoptions select option, .itoris_dynamicproductoptions select option {border:none;}
+#itoris_dynamicproductoptions .no-margin, .itoris_dynamicproductoptions .no-margin {font-size:12px; line-height:14px; color:#666666; font-style:italic; clear:both; margin:5px 0 0;}
+#itoris_dynamicproductoptions .fieldset .legend, .itoris_dynamicproductoptions .fieldset .legend {background:#f5f5f5; width:auto; border:1px solid #888888; border-bottom:1px solid #f5f5f5; border-top-left-radius:5px; border-top-right-radius:5px; font-size:14px; line-height:28px; color:#666666; margin: -29px 0px 0px 10px; padding:0px 15px;}
+#itoris_dynamicproductoptions .fieldset-section h2.legend, .itoris_dynamicproductoptions .fieldset-section h2.legend {float:left;}
+#itoris_dynamicproductoptions h2.legend.ihidden {display:none;}
+#itoris_dynamicproductoptions > h2 {margin:20px 0;}
+#itoris_dynamicproductoptions .options-list input.radio, #itoris_dynamicproductoptions .options-list input.checkbox,
+.itoris_dynamicproductoptions .options-list input.radio, .itoris_dynamicproductoptions .options-list input.checkbox {padding:0;}
+#itoris_dynamicproductoptions .options-list label, .itoris_dynamicproductoptions .options-list label {font-size:12px; line-height:18px; padding:0;width: auto; color:#333;}
+/*#itoris_dynamicproductoptions .form-list .options-list li{margin-right:20px !important;}*/
+#itoris_dynamicproductoptions_popup .product-options-bottom, .itoris_dynamicproductoptions_popup .product-options-bottom {border-top:1px solid #aaaaaa; background:#dddddd; padding:5px 10px; text-align:right; white-space:nowrap;}
+#itoris_dynamicproductoptions_popup_button_cancel, #itoris_dynamicproductoptions_popup_button_cancel span,
+#itoris_dynamicproductoptions_popup_button_apply, #itoris_dynamicproductoptions_popup_button_apply span,
+button.itoris_dynamicproductoptions_popup_button_cancel, button.itoris_dynamicproductoptions_popup_button_cancel span,
+button.itoris_dynamicproductoptions_popup_button_apply, button.itoris_dynamicproductoptions_popup_button_apply span,
+#itoris_dynamicoptions_add_to_cart, #itoris_dynamicoptions_add_to_cart span,
+.itoris_dynamicoptions_add_to_cart, .itoris_dynamicoptions_add_to_cart span {background:none; border:none; padding:0; margin:0; height:32px;text-transform: none;font-weight: normal;}
+#itoris_dynamicproductoptions_popup_button_apply span span, button.itoris_dynamicproductoptions_popup_button_apply span span,
+#itoris_dynamicoptions_add_to_cart span span, .itoris_dynamicoptions_add_to_cart span span {
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#0567a3', endColorstr='#03395a'); /* IE6-9 */
+	background: -webkit-gradient(linear, left top, left bottom, from(#0567a3), to(#03395a));
+	background: -moz-linear-gradient(top,  #0567a3,  #03395a); /* firefox 3.6+ */
+	background: -o-linear-gradient(top,  #0567a3,  #03395a); /* Opera 11.10+ */
+	background: -ms-linear-gradient(top,  #0567a3,  #03395a); /* IE10+ */
+	color:#ffffff; border:none; border-radius:3px; padding:0px 15px; font-size:14px; line-height:32px;
+}
+#itoris_dynamicproductoptions_popup_button_cancel span span, button.itoris_dynamicproductoptions_popup_button_cancel span span {
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#FF4E4E', endColorstr='#CE2929'); /* IE6-9 */
+	background: -webkit-gradient(linear, left top, left bottom, from(#FF4E4E), to(#CE2929));
+	background: -moz-linear-gradient(top,  #FF4E4E,  #CE2929); /* firefox 3.6+ */
+	background: -o-linear-gradient(top,  #FF4E4E,  #CE2929); /* Opera 11.10+ */
+	background: -ms-linear-gradient(top,  #FF4E4E,  #CE2929); /* IE10+ */
+	color:#ffffff; border:none; border-radius:3px; padding:0px 15px; font-size:14px; line-height:32px;
+}
+#itoris_dynamicproductoptions_popup_button_cancel {float:left; margin:5px;}
+#itoris_dynamicproductoptions_popup_price * {margin:0; padding:0; display:inline-block;}
+#itoris_dynamicproductoptions_popup_price .price {line-height:22px; font-size:16px; color:#BC6600;}
+#itoris_dynamicproductoptions_popup_price .old-price, #itoris_dynamicproductoptions_popup_price .price__sale {display:none;}
+#itoris_dynamicproductoptions .form-list .field-disabled:not(.dpo_swatch) {pointer-events: none;}
+#itoris_dynamicproductoptions .form-list .field-disabled:not(.dpo_swatch) label, .itoris_dynamicproductoptions .form-list .field-disabled:not(.dpo_swatch) label {color: #aaaaaa;}
+#itoris_dynamicproductoptions .form-list .field-disabled input, #itoris_dynamicproductoptions .form-list .field-disabled textarea,
+#itoris_dynamicproductoptions .form-list .field-disabled select,
+.itoris_dynamicproductoptions .form-list .field-disabled input, .itoris_dynamicproductoptions .form-list .field-disabled textarea,
+.itoris_dynamicproductoptions .form-list .field-disabled select {background-color: #eeeeee;border-color: #dddddd;color:#aaaaaa;}
+#itoris_dynamicproductoptions .form-list .field-disabled .control img, .itoris_dynamicproductoptions .form-list .field-disabled .control img {display: none;}
+#itoris_dynamicproductoptions .form-list .date-trig-icon, .itoris_dynamicproductoptions .form-list .date-trig-icon {margin-left: 5px;margin-right:5px;cursor: pointer;}
+.calendar {z-index: 15000;}
+
+#itoris_dynamicproductoptions table.form-list,
+#itoris_dynamicproductoptions table.form-list div.field,
+#itoris_dynamicproductoptions table.form-list div.field div,
+.itoris_dynamicproductoptions table.form-list,
+.itoris_dynamicproductoptions table.form-list div.field,
+.itoris_dynamicproductoptions table.form-list div.field div{width:100%}
+#itoris_dynamicproductoptions table.form-list div.field div.date-ceil, .itoris_dynamicproductoptions table.form-list div.field div.date-ceil {width: 165px;}
+#itoris_dynamicproductoptions table.form-list div.field div.date-ceil-picker, .itoris_dynamicproductoptions table.form-list div.field div.date-ceil-picker {width: 195px;}
+#itoris_dynamicproductoptions table.form-list div.field div.date-ceil select, .itoris_dynamicproductoptions table.form-list div.field div.date-ceil select {margin-bottom: 3px;}
+
+#itoris_dynamicproductoptions table.form-list, .itoris_dynamicproductoptions table.form-list {border-spacing:10px; margin:0 !important;border-collapse: separate;}
+#itoris_dynamicproductoptions_popup #itoris_dynamicproductoptions table.form-list:only-child {margin-top:0 !important;}
+#itoris_dynamicproductoptions_popup_close_icon, .itoris_dynamicproductoptions_popup_close_icon {width: 38px;height: 38px;background: url(images/close.png) center no-repeat;right:-2px;top:-4px;cursor: pointer;position: absolute;}
+
+#itoris_dynamicproductoptions .delete-file-icon, .itoris_dynamicproductoptions .delete-file-icon {width: 14px !important; height: 14px !important; background: url(images/icon-delete.gif) center no-repeat;cursor: pointer;display: inline-block;margin-left:5px;}
+
+#itoris_dynamicproductoptions_configuration {clear: both;}
+#itoris_dynamicproductoptions_configuration ul {list-style: none;}
+#itoris_dynamicproductoptions_configuration strong, .itoris_dynamicproductoptions_configuration strong {vertical-align: top;}
+#itoris_dynamicproductoptions_configuration .dynamicoptions-radio-checkbox-values, .itoris_dynamicproductoptions_configuration .dynamicoptions-radio-checkbox-values {display: inline-block;}
+#itoris_dynamicproductoptions_configuration .dynamicoptions-radio-checkbox-values img, .itoris_dynamicproductoptions_configuration .dynamicoptions-radio-checkbox-values img {display: block;margin-bottom: 3px;}
+
+#itoris_dynamicproductoptions_add_to_cart_configure.configure-button-update-page {float:none;margin-bottom: 10px;}
+#itoris_dynamicproductoptions_add_to_cart_configure {clear:both;border-bottom:none;}
+
+#product-options-wrapper .fieldset {border:none;}
+#itoris_dynamicproductoptions_popup ul.option-fields-cols-1, .itoris_dynamicproductoptions_popup ul.option-fields-cols-1 {margin:10px;}
+
+#itoris_dynamicproductoptions textarea, .itoris_dynamicproductoptions textarea {resize: none;}
+#itoris_dynamicproductoptions .options-list.mage-error, .itoris_dynamicproductoptions .options-list.mage-error {border-width: 0 !important;padding: 0;}
+
+
+.itoris-dynamicoptions-thumbnail-image{display:block;}
+
+#itoris_dynamicproductoptions_popup .add-to-cart {display:inline-block;margin-left: 5px;}
+#itoris_dynamicproductoptions_popup button span span {display: block;}
+#itoris_dynamicproductoptions_popup_button_apply {margin-left:5px;}
+
+#itoris_dynamicproductoptions .control .note, .itoris_dynamicproductoptions .control .note {font-size: 11px; padding:0; border:none;}
+#itoris_dynamicproductoptions .control .note strong {margin-left:3px}
+#itoris_dynamicproductoptions textarea, .itoris_dynamicproductoptions textarea {border: 1px solid #C0C0C0;}
+
+#itoris_dynamicproductoptions .form-list .field .control .input-text.option-qty, .itoris_dynamicproductoptions .form-list .field .control .input-text.option-qty {width: 80px;text-align: center; margin: 3px 0px 3px 5px; padding:4px;}
+
+#itoris_dynamicproductoptions table.form-list {border-spacing: 0px !important;}
+#itoris_dynamicproductoptions tr.fields td, .itoris_slider_group  .itoris_dynamicproductoptions tr.fields td {padding:0px !important; border:none; vertical-align:top;}
+#itoris_dynamicproductoptions tr.fields td div.field, #itoris_dynamicproductoptions li.fields div.field, .itoris_slider_group  .itoris_dynamicproductoptions div.field {margin:5px; float:left;}
+#itoris_dynamicproductoptions tr.fields td div.field .choice, #itoris_dynamicproductoptions li.fields div.field .choice, .itoris_slider_group  .itoris_dynamicproductoptions div.field .choice {width:auto;}
+#itoris_dynamicproductoptions tr.fields td div.field.empty, .itoris_slider_group .itoris_dynamicproductoptions div.field.empty {display:none;}
+#itoris_dynamicproductoptions .field:not(.dpo_swatch) > label {display:inline-block;}
+#itoris_dynamicproductoptions input[type="file"] {padding:0; border:none;}
+
+.option-qty-comment {font-size:10px;}
+#itoris_dynamicproductoptions label.required em {display:none;}
+#itoris_dynamicproductoptions label.required:after{content:'*'; color:red; margin-left:5px;}
+#itoris_dynamicproductoptions .field > div > label.label {display:none;}
+
+#itoris_dynamicproductoptions ul.form-list {list-style:none; padding: 0px; margin: 0px 0px 0px 10px; display:table; width:100%;}
+
+#itoris_dynamicproductoptions table.form-list div.field div.itoris-dynamicoptions-thumbnail-color,
+.itoris_slider_group .itoris_dynamicproductoptions .choice .itoris-dynamicoptions-thumbnail-color,
+.itoris-dynamicoptions-thumbnail-color {width:75px; height:75px;}
+.dpo_swatch .itoris-dynamicoptions-thumbnail-image {height:75px;}
+.dpo_swatch_custom_html > label.label {display:none !important}
+.itoris-dynamicoptions-swatch_html {background:#fff;}
+
+.itoris-dynamicoptions-list-images > div.dpo_swatch {position:relative}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > img, .itoris-dynamicoptions-list-images > div.dpo_swatch > .itoris-dynamicoptions-thumbnail-color, .itoris-dynamicoptions-list-images > div.dpo_swatch > .itoris-dynamicoptions-swatch_html {border:3px solid transparent; padding:1px; cursor:pointer; border-radius:5px; position:relative;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > .itoris-dynamicoptions-swatch_html {border:1px solid #ccc;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > input:checked ~ img, .itoris-dynamicoptions-list-images > div.dpo_swatch > input:checked ~ .itoris-dynamicoptions-thumbnail-color, .itoris-dynamicoptions-list-images > div.dpo_swatch > input:checked ~ .itoris-dynamicoptions-swatch_html {border:3px solid red; -webkit-box-shadow: inset 0px 0px 0px 1.5px #ffffff; -moz-box-shadow: inset 0px 0px 0px 1.5px #ffffff; box-shadow: inset 0px 0px 0px 1.5px #ffffff;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > input:checked ~ .itoris-dynamicoptions-thumbnail-color:after{content:''; position:absolute; left:0; top:0; right:0; bottom:0;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > input {visibility:hidden; position:absolute; z-index:-1;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > label, .dpo_tooltip_icon .dpo_tooltip_body {display:none;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch:hover > label, .dpo_tooltip_icon:hover .dpo_tooltip_body {display:block; position:absolute; z-index:2000; left:3px; margin-bottom:5px; bottom:100%; background:#fffefe; border:1px solid #aaa; padding:5px 15px !important; border-radius:3px; white-space:nowrap; box-shadow: 0px 0px 5px 0px rgba(0,0,0,0.5);}
+.itoris-dynamicoptions-list-images > div.dpo_swatch:hover > label:before, .itoris-dynamicoptions-list-images > div.dpo_swatch:hover > label:after, .dpo_tooltip_icon:hover .dpo_tooltip_body:before, .dpo_tooltip_icon:hover .dpo_tooltip_body:after {top: 100%; left: 15px; border: solid transparent; content: " "; height: 0; width: 0; position: absolute; pointer-events: none;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch:hover > label:after, .dpo_tooltip_icon:hover .dpo_tooltip_body:after { border-color: rgba(255, 255, 255, 0); border-top-color: #fff; border-width: 5px; margin-left: -5px;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch:hover > label:before, .dpo_tooltip_icon:hover .dpo_tooltip_body:before { border-color: rgba(204, 204, 204, 0); border-top-color: #ccc; border-width: 6px; margin-left: -6px;}
+.itoris-dynamicoptions-list-images > div.dpo_swatch > .itoris-dynamicoptions-thumbnail-color.dpo-choice-none {border:1px solid #ccc; padding:3px;}
+.dpo-choice-none:before, .dpo-choice-none:after {position: absolute; content: ''; background: #ccc; display: block; width: 100%; height: 1px; -webkit-transform: rotate(-45deg); transform: rotate(-45deg); left: 0; right: 0; top: 0; bottom: 0; margin: auto; }
+.dpo-choice-none:after {-webkit-transform: rotate(45deg); transform: rotate(45deg); }
+
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > input {visibility: hidden; position: absolute; z-index: -1;}
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > label {border:2px solid #ccc; position:relative; border-radius:5px; background:#fff; padding:7px 15px; margin:2px; display:inline-block; cursor:pointer;}
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > label:hover {background:#fafafa;}
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > input:checked ~ label {border:2px solid red;}
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > label .dpo_tooltip_icon { position: absolute; left:0; top:0; right:0; bottom:0; margin:0;}
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > label .dpo_tooltip_icon:after {display:none}
+#itoris_dynamicproductoptions .options-list .dpo_swatch_text > label .dpo_tooltip_icon .dpo_tooltip_body {margin-bottom:8px;}
+.dpo_tooltip_icon:hover:before{content:' '; position:absolute; left:-100%; right:-100%; top:-20px; height:40px; }
+.dpo_swatch > label span:first-child:after {content:''; position:absolute; left:-50px; right:-50px; top:100%; height:20px;}
+
+#itoris_dynamicproductoptions .mage-error {clear:both}
+.bundle-options-container .product-options-wrapper #itoris_dynamicproductoptions .field.choice input {float:none}
+.bundle-options-container .product-options-wrapper #itoris_dynamicproductoptions .field.choice .label {display:inline-block; margin-left:5px;}
+.bundle-options-container .product-options-wrapper #itoris_dynamicproductoptions .field.choice .price-notice {float:none}
+.bundle-options-container .product-options-wrapper #itoris_dynamicproductoptions .itoris-dynamicoptions-list-images > div.field.choice.dpo_swatch > label {display:none}
+.bundle-options-container .product-options-wrapper #itoris_dynamicproductoptions .itoris-dynamicoptions-list-images > div.field.choice.dpo_swatch:hover > label {display:block}
+
+@media only screen and (max-width: 490px) {
+    #itoris_dynamicproductoptions_popup tr.fields td:not(.dpo_dd_list_label), #itoris_dynamicproductoptions_popup:not(.cart-update) .add-to-cart {display:block;}
+    #itoris_dynamicproductoptions_popup {max-width:95% !important;}
+}
+@media only screen and (max-width: 800px) {
+    #itoris_dynamicproductoptions tr.fields > td:not(.dpo_dd_list_label) {display:block;}
+}
+
+.dpo_tooltip_icon {margin-left:5px; cursor:pointer; position:relative; top:-2px; display:inline-block;}
+.dpo_tooltip_icon:after {content:'i'; display:inline-block; font-size:14px; line-height:16px; width:16px; height:16px; font-family:"Times New Roman", Times, serif; font-style:italic; font-weight:bold; text-align:center; border-radius:8px; background:#1979c3; color:#fff; text-indent: -1px;}
+#itoris_dynamicproductoptions .fieldset .dpo_tooltip_icon .dpo_tooltip_body {font-size:12px; width:400px; left:-200px; text-align:left;}
+.dpo_tooltip_icon:hover .dpo_tooltip_body {white-space: normal;}
+.dpo_tooltip_icon:hover .dpo_tooltip_body:before, .dpo_tooltip_icon:hover .dpo_tooltip_body:after {left:50%; margin-left:-12px;}
+.dpo_tooltip_body p {margin:3px 0;}
+select.open-dd {box-shadow: 0px 0px 4px 1px rgb(10, 74, 139, 0.8);}
+.dpo_dd_mask {position:absolute; left:0; right:0; top:0; bottom:0; background:transparent; display:block;}
+.dpo_dd_list_outer {background:#fff; position:absolute; z-index:2; top:100%; border:1px solid #ccc; box-shadow: 0px 0px 4px 0px rgba(0,0,0,0.4); margin-top:1px;}
+.dpo_dd_list {position:relative; overflow-x:hidden; overflow-y:auto; max-height:300px}
+#itoris_dynamicproductoptions table.dpo_dd_list_inner {margin:0px; width:100%;}
+.dpo_dd_list_value {cursor:pointer; position:relative;}
+.dpo_dd_list_value:not(.disabled):hover {background:#e1efff;}
+.dpo_dd_list_value.disabled {opacity:0.3; pointer-events:none;}
+.dpo_dd_list_value_selected, .dpo_dd_list_value_selected:hover {background:#f5f5f5;}
+.dpo_dd_list_value_selected {font-weight:bold;}
+select[multiple="multiple"] + .dpo_dd_mask {display:none !important;}
+#itoris_dynamicproductoptions div.dpo_dd_list .dpo_dd_list_preview {text-align:center; vertical-align:middle; width:90px; height:60px;}
+#itoris_dynamicproductoptions div.dpo_dd_list .dpo_dd_list_preview img {display:inline-block; max-width:75px; max-height:50px; border-radius:5px;}
+#itoris_dynamicproductoptions .form-list div.field .dpo_dd_list_preview div {display:inline-block; width:50px; height:50px; border-radius:5px; border:1px solid #ddd; position:relative; background:#fff;}
+#itoris_dynamicproductoptions div.dpo_dd_list .dpo_dd_list_label {text-align:left; vertical-align:middle; padding:0 0 0 5px;}
+#itoris_dynamicproductoptions .fieldset .form-list div.field .dpo_dd_search {width:calc(100% - 20px); margin:5px 10px; padding: 3px 10px; border:1px solid #ddd; font-size: 14px; background: url('data:image/svg+xml;utf8,<svg focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 26 30"><path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"></path></svg>') no-repeat right 4px transparent;}
+#itoris_dynamicproductoptions div.dpo_dd_list .nothing-found {margin: 20px 0; text-align:center;}
+.datepicker {background:url("../images/datepicker.svg") no-repeat #fff right center; cursor:pointer;}
+#itoris_dynamicproductoptions .price-notice {margin-left:5px;}
+#itoris_dynamicproductoptions .price-compare {margin-left:5px; text-decoration: line-through;}
+#itoris_dynamicproductoptions_popup.cart-update .or, #itoris_dynamicproductoptions_popup.cart-update #itoris_dynamicoptions_qty, #itoris_dynamicproductoptions_popup.cart-update [for="qty"], #itoris_dynamicproductoptions_popup.cart-update #itoris_dynamicproductoptions_popup_button_apply {display:none}
+.datepicker-container {z-index:4000 !important;}
+.dpo-slider-outer {border:1px solid #bbb; border-radius:5px; height:12px; position:relative; margin:10px 0 20px;}
+.dpo-slider.ui-slider-horizontal.ui-widget-content {position:absolute; top:0; bottom:0; left:-1px; right:30px; width:auto !important; white-space:nowrap; border:none; background:none; height:auto;}
+.dpo-slider-progress {position:absolute; left:0; top:0; bottom:0; width:0; background:red; border-radius:5px 0 0 5px;}
+.dpo-slider.ui-slider-horizontal .ui-slider-handle {border:1px solid #bbb; font-weight:bold; border-radius:5px; background:#f5f5f5; font-size:14px; line-height:30px; padding:0 10px; position:absolute; top:-11px; width:auto; cursor:pointer; height:auto;}
+.dpo-slider.ui-slider-horizontal .ui-slider-handle .price-notice {font-weight:normal}
+.dpo-slider.ui-slider-horizontal .ui-slider-handle:hover {background:#eee;}
+.dpo-slider.ui-slider-horizontal .ui-slider-handle:focus {background:#007fff; border:1px solid #007fff; color:#fff;}
+
+.dpo_remove_file {color:#cc0000; font-size:24px; margin-left:8px; cursor:pointer;}
+.dpo_remove_file:hover {color:#ff0000;}
+#itoris_dynamicproductoptions .stock_availability {font-size:12px;}
+#itoris_dynamicproductoptions .stock_availability span {font-weight:bold;}
+
+#itoris_dynamicproductoptions input[type="text"], #itoris_dynamicproductoptions select, #itoris_dynamicproductoptions textarea {padding:8px; border:1px solid #ccc; margin-bottom:0;}
+#itoris_dynamicproductoptions img {max-width:100%}
+
+#itoris_dynamicproductoptions table {background:none; table-layout: auto}
+#itoris_dynamicproductoptions td:after {border:none;}
+#itoris_dynamicproductoptions .fields > td > .field {display:block;}
+
+/* Some adjustments for the Dawn theme */
+#itoris_dynamicproductoptions_popup button {box-shadow: none; min-height:auto; min-width:auto}
+#itoris_dynamicproductoptions div:empty, #itoris_dynamicproductoptions span:empty, #itoris_dynamicproductoptions_popup div:empty {display:initial}
+.itoris-dynamicoptions-thumbnail-color {display:inline-block !important;}
+#itoris_dynamicproductoptions .field:before, #itoris_dynamicproductoptions .field:after {display:none}
+/*#itoris_dynamicproductoptions .field {display:block}*/
+.has_dpo_options #product-form-installment {display:none}
+
+/* Accordion form style */
+body.dpo_accordion_active .dpo-container {height:auto !important; overflow:visible !important;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .legend {font-size:14px; line-height:42px; text-transform:uppercase; font-weight:bold; cursor:pointer; color:#888; border-top:1px solid #ccc; border-bottom:none; margin:0;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .legend.dpo-open {color:#000; border-top:1px solid #ccc; border-bottom:none;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .legend:not(.dpo-open) + .fieldset-section {position:relative; overflow:hidden; height:0;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .fieldset-section.ihidden {display:none; height:0;}
+body.dpo_accordion_active #itoris_dynamicproductoptions table.form-list {border:none; margin:20px 0 !important;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .fieldset-section:after {content:''; display:block; clear:both;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .dpo-next-step {background:#000; color:#fff; margin-bottom:10px; float:right; cursor:pointer; border:none; font-size:12px; height:auto; padding:10px 20px;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .dpo-next-step:hover {background:#333}
+body.dpo_accordion_active #itoris_dynamicproductoptions .control {position:relative;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .legend.dpo-passed {color:#000 !important;}
+body.dpo_accordion_active #itoris_dynamicproductoptions .legend.dpo-has-error {color:#d63c3c !important;}
+body.dpo_accordion_active:not(.dpo_multi_page_active) #itoris_dynamicproductoptions .legend:after {content:''; float:right; width:9px; height:9px; border-right:1px solid #333; border-bottom:1px solid #333; transform:rotate(-45deg); transition:transform 0.2s ease; margin:17px 15px 0 0;}
+body.dpo_accordion_active:not(.dpo_multi_page_active) #itoris_dynamicproductoptions .legend.dpo-open:after {transform:rotate(45deg);}
+
+/* Tabs form style - desktop layout; below 801px it falls back to the accordion styles above */
+@media (min-width:801px) {
+    body.dpo_tabs_active #itoris_dynamicproductoptions {display:flex; flex-wrap:wrap; row-gap:8px;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions .legend {width:auto; margin:0 6px 0 0; padding:0 22px; line-height:38px; color:#888; background:#f7f7f7; border:1px solid #e3e3e3; border-radius:20px;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions .legend:hover {color:#000; background:#efefef;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions .legend.dpo-open {color:#000; background:#fff; border:1px solid #000;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions .legend:after {display:none;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions .fieldset-section {width:100%; order:1;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions > .fieldset {width:100%; order:2;}
+    body.dpo_tabs_active #itoris_dynamicproductoptions .dpo-next-step {display:none;}
+}
+
+/* Multi-Page form style */
+body.dpo_multi_page_active #itoris_dynamicproductoptions .legend {cursor:default; pointer-events:none; border:none; text-transform:none; font-size:18px; line-height:40px; color:#000; text-align:center;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .legend.dpo-has-error {color:#000 !important;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .legend:not(.dpo-open) {display:none;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .legend.dpo-open {border:none;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-prev-step {background:#fff; color:#000; border:1px solid #000; margin-bottom:10px; float:left; cursor:pointer; font-size:12px; height:auto; padding:10px 20px;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-prev-step:hover {background:#f5f5f5}
+
+/* Multi-Page progress bar */
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress {display:flex; align-items:flex-start; flex-wrap:nowrap; overflow-x:auto; scroll-behavior:smooth; scrollbar-width:none; -ms-overflow-style:none; margin:0 0 30px;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress::-webkit-scrollbar {display:none;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step {position:relative; flex:1 0 auto; min-width:70px; display:flex; flex-direction:column; align-items:center;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-unlocked {cursor:pointer;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-unlocked:hover .dpo-progress-dot {border-color:#000; color:#000;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step:before, body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step:after {content:''; position:absolute; top:13px; height:2px; background:#ccc; width:50%;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step:before {left:0;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step:after {right:0;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step:first-child:before, body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step:last-child:after {display:none;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-dot {position:relative; z-index:1; width:28px; height:28px; box-sizing:border-box; border-radius:50%; background:#fff; border:2px solid #ccc; color:#999; font-size:12px; line-height:24px; text-align:center;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-label {margin-top:8px; font-size:11px; line-height:1.3; text-align:center; color:#333;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-done .dpo-progress-dot, body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-active .dpo-progress-dot {border-color:#000;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-done .dpo-progress-dot {background:#000; color:#fff;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-active .dpo-progress-dot {color:#000; font-weight:bold;}
+body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-done:after, body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-done:before, body.dpo_multi_page_active #itoris_dynamicproductoptions .dpo-progress-step.dpo-progress-active:before {background:#000;}

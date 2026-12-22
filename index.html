@@ -1,27 +1,5056 @@
 <!doctype html>
-<html lang="vi">
-<head>
+<html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#ffffff">
-<meta name="description" content="Thử chữ, khám phá glyph và tính năng OpenType tại XFVN.">
-<title>XFVN — Xưởng Chữ Việt Nam</title>
+<title>Migra — XFVN</title>
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="apple-touch-icon" href="/icon-180.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/style.css">
-<script src="/app.js" type="module"></script>
-</head>
-<body>
-<header class="top"><a class="brand" href="#home"><img src="/icon-192.png" width="38" height="38" alt="">XFVN</a><nav aria-label="Điều hướng"><a href="#tester">Thử chữ</a><a href="#glyphs">Glyph</a><a href="#features">OpenType</a><a href="#languages">Ngôn ngữ</a></nav><label class="button load">Mở font<input id="upload" type="file" accept=".ttf,.otf,.woff,.woff2" multiple></label></header>
-<main id="home">
-<section class="hero"><div class="hero-meta"><span>Xưởng Chữ Việt Nam</span><span id="font-name">Chữ mẫu hệ thống</span></div><h1 class="sample" id="hero-text">Dáng chữ<br>Việt.</h1><div class="hero-foot"><p id="font-status" role="status">Mở file font để thử trực tiếp trong trình duyệt.</p><a class="button" href="#tester">Thử chữ ↓</a></div></section>
-<section id="tester"><div class="section-head"><h2>Thử chữ</h2><button type="button" id="reset">Đặt lại</button></div>
-<div class="controls"><label>Kiểu chữ<select id="style"></select></label><label>Cỡ chữ <output id="size-out"></output><input id="size" type="range" min="18" max="180" value="92"></label><label>Giãn dòng <output id="leading-out"></output><input id="leading" type="range" min=".8" max="2" step=".05" value="1.05"></label><label>Khoảng chữ <output id="tracking-out"></output><input id="tracking" type="range" min="-.1" max=".2" step=".005" value="0"></label><label>Canh chữ<select id="align"><option value="start">Trái</option><option value="center">Giữa</option><option value="end">Phải</option></select></label><button type="button" id="invert" aria-pressed="false">Đảo màu</button></div>
-<div class="axes" id="axes" hidden></div><textarea class="sample" id="specimen" rows="3" aria-label="Nhập văn bản thử">Đường về quê hương
-qua những mùa hoa.</textarea><div class="styles" id="styles" aria-label="Các kiểu chữ"></div></section>
-<section id="glyphs"><div class="section-head"><h2>Bảng glyph</h2><label>Tìm ký tự hoặc Unicode <input id="glyph-search" type="search" placeholder="Ỡ hoặc U+1EE0"></label></div><div class="glyph-layout"><div class="glyph-preview"><span class="sample" id="large-glyph">Đ</span><p id="glyph-code">U+0110</p><button type="button" id="use-glyph">Thêm vào mẫu thử</button></div><div><div id="glyph-grid" class="glyph-grid"></div><p id="glyph-count" role="status"></p><button id="more" type="button">Xem thêm</button></div></div></section>
-<section id="features"><div class="section-head"><h2>OpenType</h2><p id="feature-status">Mở một TTF hoặc OTF để kiểm kê tính năng thực tế.</p></div><div class="feature-grid" id="feature-grid"></div></section>
-<section id="languages"><div class="section-head"><h2>Mẫu đa ngôn ngữ</h2><label>Ngôn ngữ <select id="language"></select></label></div><div id="language-sample" class="sample reading"></div><p id="language-report" role="status"></p></section>
-</main><footer><a href="#home" class="brand">XFVN</a><a href="#home">Về đầu trang ↑</a></footer>
-</body></html>
+<link rel="stylesheet" href="/migra-assets/index-CctmfXm7.css">
+<link rel="stylesheet" href="/migra-assets/main.css">
+<link rel="stylesheet" href="/migra-restore.css">
+<script src="/migra-restore.js" defer></script>
+</head><body class="template-product dom-loaded pagefont-ready"><header class="header is-fixed">
+  <div class="header--top header__inner u-wrapper"><div class="header__heading h6"><a href="/" class="header__heading-link link focus-inset ">
+      <img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt="XFVN">
+    </a></div><nav class="header__primary-nav">
+      <ul class="header__nav" role="list">
+        
+<li class="header__nav_item  u-delay-1">
+            <a class="header__nav_link link" href="https://pangrampangram.com/collections/fonts">
+              <span class="">All fonts</span>
+            </a>
+          </li><li class="header__nav_item  u-delay-2">
+            <a class="header__nav_link link" href="https://pangrampangram.com/products/fsp">
+              <span class="">Font starter pack</span>
+            </a>
+          </li><li class="header__nav_item  u-delay-3">
+            <a class="header__nav_link link" href="https://pangrampangram.com/blogs/font-in-use">
+              <span class="">Font in use</span>
+            </a>
+          </li><li class="header__nav_item  u-delay-4">
+            <a class="header__nav_link link" href="https://pangrampangram.com/blogs/journal">
+              <span class="">Academy</span>
+            </a>
+          </li><li class="header__nav_item  u-delay-5">
+            <a class="header__nav_link link" href="https://pangrampangram.com/pages/contact-us">
+              <span class="">Support</span>
+            </a>
+          </li></ul>
+    </nav>
+    <nav class="header__secondary-nav">
+      <ul class="header__nav" role="list">
+        <li class="header__nav_item header__nav_item--search  u-delay-6">
+          <a href="https://pangrampangram.com/search" class="header__nav_link link">
+            <svg width="14" height="14" viewbox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="8.5" cy="5.5" r="5" stroke="currentColor"></circle>
+  <line x1="5.33448" y1="8.87165" x2="0.334483" y2="13.3716" stroke="currentColor"></line>
+</svg>
+
+          </a>
+        </li>
+        <li class="header__nav_item header__nav_item--cart  u-delay-7">
+          <a href="https://pangrampangram.com/cart" class="header__nav_link link">
+            
+<svg width="14" height="17" viewbox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="4.5" width="13" height="12" rx="1.5" stroke="currentColor"></rect>
+  	<path d="M10 4.5C10 3.57174 9.68393 2.6815 9.12132 2.02513C8.55871 1.36875 7.79565 1 7 1C6.20435 1 5.44129 1.36875 4.87868 2.02513C4.31607 2.6815 4 3.57174 4 4.5L7 4.5H10Z" stroke="currentColor"></path>
+  
+</svg>
+
+          </a>
+        </li>
+        
+          <li class="header__nav_item header__nav_item--account  u-delay-8">
+            <a href="https://pangrampangram.com/account" class="header__nav_link link">
+              <svg width="14" height="16" viewbox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <mask id="stroke0_4895_1602" fill="white">
+    <path d="M0 14C0 10.134 3.13401 7 7 7C10.866 7 14 10.134 14 14V16H0V14Z"></path>
+  </mask>
+  <path d="M14 16V14C14 10.134 10.866 7 7 7C3.13401 7 0 10.134 0 14V16H14Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_4895_1602)"></path>
+  <mask id="stroke1_4895_1602" fill="white">
+    <path d="M3 4C3 1.79086 4.79086 0 7 0C9.20914 0 11 1.79086 11 4C11 6.20914 9.20914 8 7 8C4.79086 8 3 6.20914 3 4Z"></path>
+  </mask>
+  <path d="M7 8C4.79086 8 3 6.20914 3 4C3 1.79086 4.79086 0 7 0C9.20914 0 11 1.79086 11 4C11 6.20914 9.20914 8 7 8Z" stroke-width="2" stroke="currentColor" mask="url(#stroke1_4895_1602)"></path>
+</svg>
+
+            </a>
+          </li>
+        
+        <li class="header__nav_item  u-delay-8">
+          <span class="u-ib">
+            <button class="header__nav_burger link" aria-expanded="false">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+              </svg>
+            </button>
+          </span>
+        </li>
+      </ul>
+    </nav>
+  </div>
+
+  <div class="header--sticky is-fixed">
+    <div class="header__inner u-wrapper ">
+      <div class="header__heading header__heading--desktop h6">
+        <a href="/" class="header__heading-link link focus-inset">
+          <img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt="XFVN">
+        </a>
+      </div>
+
+      
+        
+          <div class="header__product-title-container">
+            <a href="/" class="header__product-home p-card p-card--round link" aria-label="XFVN"><img class="xfvn-header-logo" src="/icon-192.png" width="34" height="34" alt=""></a>
+            <div class="header__product-title p-card p-card--mini">
+              <span>
+                
+                  Migra
+                
+              </span>
+            </div>
+
+            
+          </div>
+
+          <div class="header__product-menu">
+            <ul role="list">
+              <li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#styles">Styles</a>
+                </li><li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#sampler">Sampler</a>
+                </li><li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#variable">Variable</a>
+                </li><li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#glyphs">Glyphs Set</a>
+                </li><li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#features">Features</a>
+                </li><li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#infos">Infos</a>
+                </li><li class="header__product-menu-item">
+                  <a class="link" href="https://pangrampangram.com/products/migra#pairings">Pairings</a>
+                </li>
+            </ul>
+          </div>
+          <nav class="header__secondary-nav">
+            <ul class="header__nav" role="list">
+              <li class="header__nav_item u-hide-mobile header__nav_item--try">
+                
+                  <button class="button button--secondary-outline">
+                    <span>Try for Free</span>
+                  </button>
+                
+              </li>
+              <li class="header__nav_item u-hide-desktop header__nav_item--try">
+                
+                  <button class="button button--link">
+                    <span>Try for Free</span>
+                  </button>
+                
+              </li>
+              <li class="header__nav_item u-hide-mobile header__nav_item--buy">
+                <button class="button button--primary">
+                  <span>Buy Now</span>
+                </button>
+              </li>
+              <li class="header__nav_item u-hide-desktop header__nav_item--buy">
+                <button class="button button--link button--link-primary">
+                  <span>Buy Now</span>
+                </button>
+              </li>
+              <li class="header__nav_item header__nav_item--search">
+                <a href="https://pangrampangram.com/search" class="header__nav_link link">
+                  <svg width="14" height="14" viewbox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <circle cx="8.5" cy="5.5" r="5" stroke="currentColor"></circle>
+  <line x1="5.33448" y1="8.87165" x2="0.334483" y2="13.3716" stroke="currentColor"></line>
+</svg>
+
+                </a>
+              </li>
+              <li class="header__nav_item header__nav_item--cart">
+                <a href="https://pangrampangram.com/cart" class="header__nav_link link">
+                  
+<svg width="14" height="17" viewbox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="0.5" y="4.5" width="13" height="12" rx="1.5" stroke="currentColor"></rect>
+  	<path d="M10 4.5C10 3.57174 9.68393 2.6815 9.12132 2.02513C8.55871 1.36875 7.79565 1 7 1C6.20435 1 5.44129 1.36875 4.87868 2.02513C4.31607 2.6815 4 3.57174 4 4.5L7 4.5H10Z" stroke="currentColor"></path>
+  
+</svg>
+
+                </a>
+              </li>
+              
+                <li class="header__nav_item header__nav_item--account">
+                  <a href="https://pangrampangram.com/account" class="header__nav_link link">
+                    <svg width="14" height="16" viewbox="0 0 14 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <mask id="stroke0_4895_1602" fill="white">
+    <path d="M0 14C0 10.134 3.13401 7 7 7C10.866 7 14 10.134 14 14V16H0V14Z"></path>
+  </mask>
+  <path d="M14 16V14C14 10.134 10.866 7 7 7C3.13401 7 0 10.134 0 14V16H14Z" stroke-width="2" stroke="currentColor" mask="url(#stroke0_4895_1602)"></path>
+  <mask id="stroke1_4895_1602" fill="white">
+    <path d="M3 4C3 1.79086 4.79086 0 7 0C9.20914 0 11 1.79086 11 4C11 6.20914 9.20914 8 7 8C4.79086 8 3 6.20914 3 4Z"></path>
+  </mask>
+  <path d="M7 8C4.79086 8 3 6.20914 3 4C3 1.79086 4.79086 0 7 0C9.20914 0 11 1.79086 11 4C11 6.20914 9.20914 8 7 8Z" stroke-width="2" stroke="currentColor" mask="url(#stroke1_4895_1602)"></path>
+</svg>
+
+                  </a>
+                </li>
+              
+              <li class="header__nav_item">
+                <span class="u-ib">
+                  <button class="header__nav_burger" aria-expanded="false">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1" stroke="currentColor">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5"></path>
+                    </svg>
+                  </button>
+                </span>
+              </li>
+            </ul>
+          </nav>
+        
+      
+    </div>
+  </div>
+
+  <nav class="nav" style="display: none;">
+  <div class="nav__backdrop" style="display: none;">&nbsp;</div>
+  <div class="nav__container" style="display: none;">
+    <div class="nav__clip">
+      <div class="u-wrapper">
+        <div class="nav__box">
+          <div class="nav__close nav__trans-item" style="--navopened-groupNo: 0; --navopened-itemNo: 0;">
+            <button type="button" class="button" aria-label="Close"><svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"></path>
+</svg>
+</button>
+          </div>
+          <div class="nav__box-container p-grid p-grid--4col">
+            <div class="nav__title" style="--navopened-groupNo: 0;">
+              <p class="h2 nav__trans-item" style="--navopened-itemNo: 0;"><a href="https://pangrampangram.com/">Pangram Pangram</a></p>
+            </div>
+            <div class="nav__section nav__section--main" style="--navopened-groupNo: 1;">
+              
+              <ul role="list" class="nav__menu">
+                
+                  
+                    <li class="nav__trans-item" style="--navopened-itemNo: 0;">
+                      <a href="https://pangrampangram.com/collections/fonts">
+                        <span class="h2">All fonts</span>
+                      </a>
+                    </li>
+                    
+                  
+                
+                  
+                    <li class="nav__trans-item" style="--navopened-itemNo: 1;">
+                      <a href="https://pangrampangram.com/collections/early-access">
+                        <span class="h2">Early access</span>
+                      </a>
+                    </li>
+                    
+                  
+                
+                  
+                    <li class="nav__trans-item" style="--navopened-itemNo: 2;">
+                      <a href="https://pangrampangram.com/products/fsp">
+                        <span class="h2">Font starter pack</span>
+                      </a>
+                    </li>
+                    
+                  
+                
+                  
+                    <li class="nav__trans-item" style="--navopened-itemNo: 3;">
+                      <a href="https://pangrampangram.com/blogs/font-in-use">
+                        <span class="h2">Font in use</span>
+                      </a>
+                    </li>
+                    
+                  
+                
+                  
+                    <li class="nav__trans-item" style="--navopened-itemNo: 4;">
+                      <a href="https://pangrampangram.com/blogs/journal">
+                        <span class="h2">Academy</span>
+                      </a>
+                    </li>
+                    
+                  
+                
+                  
+                    <li class="nav__trans-item" style="--navopened-itemNo: 5;">
+                      <a href="https://pangrampangram.com/pages/about-us">
+                        <span class="h2">About us</span>
+                      </a>
+                    </li>
+                    
+                  
+                
+              </ul>
+            </div>
+            <div class="nav__section nav__section--sub1" style="--navopened-groupNo: 2;">
+              
+              <p class="nav__subtitle nav__trans-item" style="--navopened-itemNo: 0;"><a href="https://pangrampangram.com/search">Search</a></p>
+              
+              <p class="nav__subtitle nav__trans-item" style="--navopened-itemNo: 1;">Support</p>
+              
+              <ul role="list" class="nav__menu">
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 2;">
+                    <a href="https://pangrampangram.com/pages/contact-us">
+                      <span>Contact us</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 3;">
+                    <a href="https://pangrampangram.com/pages/faq#font-licensing">
+                      <span>Font licenses</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 4;">
+                    <a href="https://pangrampangram.com/pages/faq">
+                      <span>FAQs</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 5;">
+                    <a href="https://pangrampangram.com/pages/eula">
+                      <span>EULA</span>
+                    </a>
+                  </li>
+                  
+                
+              </ul>
+              <p class="nav__subtitle nav__trans-item" style="--navopened-itemNo: 6;">More PP®F</p>
+              
+              <ul role="list" class="nav__menu">
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 7;">
+                    <a href="https://off-type.com/">
+                      <span>Off Type Foundry</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 8;">
+                    <a href="https://pangramplayground.com/">
+                      <span>Shop Playground Goods</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 9;">
+                    <a href="https://instagram.com/lab.pangrampangram">
+                      <span>Discover the Lab</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 10;">
+                    <a href="https://typetrials.com/">
+                      <span>TypeTrials®</span>
+                    </a>
+                  </li>
+                  
+                
+              </ul>
+            </div>
+            <div class="nav__section nav__section--sub2" style="--navopened-groupNo: 3;">
+              
+              <p class="nav__subtitle nav__trans-item" style="--navopened-itemNo: 0;">
+                <a href="https://pangrampangram.com/cart">
+                  <span class="sup-container">Cart<sup class="sup u-small u-color-primary">0</sup></span>
+                </a>
+              </p>
+              
+              <p class="nav__subtitle nav__trans-item" style="--navopened-itemNo: 1;">Follow us</p>
+              
+              <ul role="list" class="nav__menu">
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 2;">
+                    <a href="https://www.instagram.com/pangram.pangram/">
+                      <span>Instagram</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 3;">
+                    <a href="https://x.com/pangrampangram_/">
+                      <span>Twitter</span>
+                    </a>
+                  </li>
+                  
+                
+                  <li class="nav__trans-item" style="--navopened-itemNo: 4;">
+                    <a href="https://www.youtube.com/@pangrampangramfoundry7892">
+                      <span>YouTube</span>
+                    </a>
+                  </li>
+                  
+                
+              </ul>
+            </div>
+          </div>
+          <div class="nav__box-footer p-cluster nav__trans-item" style="--navopened-groupNo: 4; --navopened-itemNo: 0;">
+            <div class="nav__box-footer-logos">
+              <div class="nav__box-logo-payment">
+                <svg role="img">
+                  <use xlink:href="#payment_applepay"></use>
+                </svg>
+              </div>
+              <div class="nav__box-logo-payment">
+                <svg role="img">
+                  <use xlink:href="#payment_paypal"></use>
+                </svg>
+              </div>
+              <div class="nav__box-logo-payment">
+                <svg role="img">
+                  <use xlink:href="#payment_mastercard"></use>
+                </svg>
+              </div>
+              <div class="nav__box-logo-payment">
+                <svg role="img">
+                  <use xlink:href="#payment_visa"></use>
+                </svg>
+              </div>
+            </div>
+            
+            <p class="nav__copyright">Copyright © 2018 – 2026. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+</header><main id="MainContent" class="content-for-layout u-focus-none" role="main" tabindex="-1">
+      <section id="shopify-section-template--28150241427759__page_header" class="shopify-section section page-header">
+<div class="section-margin">
+  
+  <div class="u-wrapper">
+    <div class="page-header__container">
+      
+      <div class="page-header__left-section">
+        
+            <h1 class="page-header__title page-header__title--product u-font u-loading-pagefont font-cover-size">
+              <span class="page-header__title-text font-cover-size__child" style="--font-cover-size-ratio: 1; display: block;">Migra</span>
+            <span class="page-header__title-text font-cover-size__child" style="visibility: hidden; position: absolute; top: 0px; left: 0px;">Migra</span></h1>
+            
+              <p class="page-header__description u-loading u-delay-1">Migra is a spiky serif typeface inspired by the features in migratory birds</p>
+            
+          
+
+      </div>
+
+      <div class="page-header__right-section">
+        
+            <div class="page-header__buttons p-cluster">
+              
+                <div class="u-loading u-delay-2">
+                  <a href="https://pangrampangram.com/products/migra#buy" class="button button--secondary-outline button--large"><span>Try for Free</span></a>
+                </div>
+              
+              <div class="u-loading u-delay-3">
+                <a href="#buy" class="button button--large button--primary"><span>Buy Now</span></a>
+              </div>
+            </div>
+            <p class="page-header__product-try u-loading u-delay-4">
+              Free to try<br>
+              
+              Licenses start at $40
+            </p>
+          
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</section><section id="shopify-section-template--28150241427759__product_top_image" class="shopify-section section product-top-image">
+
+
+  <div class="section-margin u-appear visible">
+    <div class="u-wrapper u-wrapper--reduce">
+      <div class="img-container u-loading">
+        <div class="p-parallax p-parallax--no-radius">
+          
+            <img src="/migra-assets/Cover_images_-_Migra_29892d77-83c0-4377-9742-dab849670597.jpg" alt="" sizes="100vw" fetchpriority="high" style="--parallax-progress: 0.9889655715335363;">
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_styles" class="shopify-section section product-styles">
+
+
+  
+
+  <div id="styles" class="section-margin u-appear visible" data-toc-title="Styles" data-toc-target="styles">
+    <div class="u-wrapper">
+      <div class="product-styles__header p-cluster">
+        <h2 class="product-styles__title">Migra style list</h2>
+        <p class="h2">16 Styles</p>
+      </div>
+
+      <div class="product-styles__container p-switcher product-styles__container--balanced ">
+        <div class="product-styles__preview-container">
+          <div class="product-styles__preview p-card">
+            <div data-custom-measure-el-selector="#product-styles-template--28150241427759__product_styles__custom-measure" class="product-styles__preview-text u-font" style="
+        --font-weight: 850;
+        --font-style: normal;
+        --font-variation-settings: ;
+        
+      ">
+              <span class="font-cover-size__child" style="--font-cover-size-ratio: 0.9254585417614067; display: block;">
+                AaBbCc<br>01234567<br>{(!@#$?&amp;)}
+              </span>
+            </div>
+
+            
+            <div id="product-styles-template--28150241427759__product_styles__custom-measure" class="product-styles__preview-text font-cover-size__custom-measure u-font" style="font-weight: 1000; font-style: italic; --font-variation-settings: ;">
+              AaBbCc<br>01234567<br>{(!@#$?&amp;)}
+            </div>
+          </div>
+        </div>
+
+        <ul role="list" class="product-styles__list">
+          
+    
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-0" class="product-styles__item product-styles__item--migra-extralight p-card  u-delay-0" data-font-weight="100" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 100; --font-style: normal; ">Extralight</span>
+        <span class="product-styles__item-number">100</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-1" class="product-styles__item product-styles__item--migra-light p-card  u-delay-1" data-font-weight="150" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 150; --font-style: normal; ">Light</span>
+        <span class="product-styles__item-number">150</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-2" class="product-styles__item product-styles__item--migra-regular p-card  u-delay-2" data-font-weight="240" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 240; --font-style: normal; ">Regular</span>
+        <span class="product-styles__item-number">240</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-3" class="product-styles__item product-styles__item--migra-medium p-card  u-delay-3" data-font-weight="360" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 360; --font-style: normal; ">Medium</span>
+        <span class="product-styles__item-number">360</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-4" class="product-styles__item product-styles__item--migra-semibold p-card  u-delay-4" data-font-weight="510" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 510; --font-style: normal; ">Semibold</span>
+        <span class="product-styles__item-number">510</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-5" class="product-styles__item product-styles__item--migra-bold p-card  u-delay-5" data-font-weight="680" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 680; --font-style: normal; ">Bold</span>
+        <span class="product-styles__item-number">680</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-6" class="product-styles__item product-styles__item--migra-extrabold p-card  u-delay-6" data-font-weight="850" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 850; --font-style: normal; ">Extrabold</span>
+        <span class="product-styles__item-number">850</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-7" class="product-styles__item product-styles__item--migra-black p-card  u-delay-7" data-font-weight="1000" data-font-style="normal" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 1000; --font-style: normal; ">Black</span>
+        <span class="product-styles__item-number">1000</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-8" class="product-styles__item product-styles__item--migra-extralight-italic p-card product-styles__item--secondList u-delay-0" data-font-weight="100" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 100; --font-style: italic; ">Extralight Italic</span>
+        <span class="product-styles__item-number">100</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-9" class="product-styles__item product-styles__item--migra-light-italic p-card product-styles__item--secondList u-delay-1" data-font-weight="150" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 150; --font-style: italic; ">Light Italic</span>
+        <span class="product-styles__item-number">150</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-10" class="product-styles__item product-styles__item--migra-italic p-card product-styles__item--secondList u-delay-2" data-font-weight="240" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 240; --font-style: italic; ">Italic</span>
+        <span class="product-styles__item-number">240</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-11" class="product-styles__item product-styles__item--migra-medium-italic p-card product-styles__item--secondList u-delay-3" data-font-weight="360" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 360; --font-style: italic; ">Medium Italic</span>
+        <span class="product-styles__item-number">360</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-12" class="product-styles__item product-styles__item--migra-semibold-italic p-card product-styles__item--secondList u-delay-4" data-font-weight="510" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 510; --font-style: italic; ">Semibold Italic</span>
+        <span class="product-styles__item-number">510</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-13" class="product-styles__item product-styles__item--migra-bold-italic p-card product-styles__item--secondList u-delay-5" data-font-weight="680" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 680; --font-style: italic; ">Bold Italic</span>
+        <span class="product-styles__item-number">680</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-14" class="product-styles__item product-styles__item--migra-extrabold-italic p-card product-styles__item--secondList u-delay-6" data-font-weight="850" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 850; --font-style: italic; ">Extrabold Italic</span>
+        <span class="product-styles__item-number">850</span>
+      </li>
+      
+      
+      
+      
+      
+      
+      
+      
+<li id="product-styles-template--28150241427759__product_styles-15" class="product-styles__item product-styles__item--migra-black-italic p-card product-styles__item--secondList u-delay-7" data-font-weight="1000" data-font-style="italic" data-font-variation-settings="">
+        <span class="product-styles__item-label u-font" style="--font-variation-settings: ; --font-weight: 1000; --font-style: italic; ">Black Italic</span>
+        <span class="product-styles__item-number">1000</span>
+      </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_gallery_images_DtGEBM" class="shopify-section section product-gallery-images">
+
+
+
+
+  <div class="section-margin">
+    <div class="u-wrapper">
+      <div class="p-grid p-grid--4col">
+        
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-0 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-1.jpg" alt="" width="1440" height="2029" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-1 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-2.jpg" alt="" width="1440" height="3287" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_sampler" class="shopify-section section product-sampler">
+
+<div id="sampler" class="section-margin u-appear visible" data-toc-title="Sampler" data-toc-target="sampler">
+  <div class="u-wrapper">
+    <div class="p-grid p-grid--2col">
+      
+        
+
+<div class="product-sampler p-card grid__item--fullwidth">
+  <div class="product-sampler__top-bar p-cluster">
+    <div class="product-sampler__title-container p-cluster">
+      <div class="badge badge--red badge--large product-sampler__title">Migra</div>
+
+      <div class="product-sampler__weight-select">
+        <div class="selector-wrapper">
+          <select class="peer select--white select--small">
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,normal,,">
+                Extralight
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,normal,,">
+                Light
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,normal,,">
+                Regular
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,normal,,">
+                Medium
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,normal,,">
+                Semibold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,normal,,">
+                Bold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,normal,,">
+                Extrabold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,normal,," selected="">
+                Black
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,italic,,">
+                Extralight Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,italic,,">
+                Light Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,italic,,">
+                Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,italic,,">
+                Medium Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,italic,,">
+                Semibold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,italic,,">
+                Bold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,italic,,">
+                Extrabold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,italic,,">
+                Black Italic
+              </option>
+            
+          </select>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"></path>
+</svg>
+
+        </div>
+      </div>
+    </div>
+    <div class="product-sampler__ranges-container p-cluster">
+      <div class="pill-range product-sampler__range product-sampler__range--size">
+        <label>Size</label>
+        <input type="range" data-sampler-control="textSize" min="11" max="800">
+        <input type="text" data-sampler-control="textSize">
+      </div>
+      
+        <div class="pill-range product-sampler__range product-sampler__range--leading">
+          <label>Leading</label>
+          <input type="range" data-sampler-control="textLeading" min="0" max="20" step="1">
+          <input type="text" data-sampler-control="textLeading">
+        </div>
+        <div class="pill-range product-sampler__range product-sampler__range--spacing">
+          <label>Spacing</label>
+          <input type="range" data-sampler-control="textSpacing" min="-50" max="100" step="1">
+          <input type="text" data-sampler-control="textSpacing">
+        </div>
+      
+    </div>
+  </div>
+
+  
+    <div class="product-sampler__openTypeFeatures">
+      <div class="product-sampler__openTypeFeatures p-cluster">
+        <button class="badge badge--gray">dlig UC</button><button class="badge badge--gray">dlig LC</button><button class="badge badge--gray">Alt J</button><button class="badge badge--gray">Alt J g y</button><button class="badge badge--white">liga</button><button class="badge badge--gray">Small caps</button><button class="badge badge--gray">Case</button><button class="badge badge--gray">onum</button>
+      </div>
+    </div>
+  
+
+  <div class="product-sampler__rendered">
+    <div class="product-sampler__rendered-container">
+      <span class="product-sampler__rendered-text u-font" contenteditable="true" style="--samplerFontSizeDesktop: 11cqw; --samplerFontSizeMobile: 18.098859315589355cqw; line-height: 0.9; letter-spacing: 0em; font-style: normal; font-variation-settings: &quot;wght&quot; 1000;">
+        
+Elegant. Predatory. Unmistakable.
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<div class="product-sampler p-card grid__item--fullwidth">
+  <div class="product-sampler__top-bar p-cluster">
+    <div class="product-sampler__title-container p-cluster">
+      <div class="badge badge--red badge--large product-sampler__title">Migra</div>
+
+      <div class="product-sampler__weight-select">
+        <div class="selector-wrapper">
+          <select class="peer select--white select--small">
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,normal,,">
+                Extralight
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,normal,,">
+                Light
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,normal,,">
+                Regular
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,normal,,">
+                Medium
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,normal,," selected="">
+                Semibold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,normal,,">
+                Bold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,normal,,">
+                Extrabold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,normal,,">
+                Black
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,italic,,">
+                Extralight Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,italic,,">
+                Light Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,italic,,">
+                Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,italic,,">
+                Medium Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,italic,,">
+                Semibold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,italic,,">
+                Bold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,italic,,">
+                Extrabold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,italic,,">
+                Black Italic
+              </option>
+            
+          </select>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"></path>
+</svg>
+
+        </div>
+      </div>
+    </div>
+    <div class="product-sampler__ranges-container p-cluster">
+      <div class="pill-range product-sampler__range product-sampler__range--size">
+        <label>Size</label>
+        <input type="range" data-sampler-control="textSize" min="11" max="800">
+        <input type="text" data-sampler-control="textSize">
+      </div>
+      
+        <div class="pill-range product-sampler__range product-sampler__range--leading">
+          <label>Leading</label>
+          <input type="range" data-sampler-control="textLeading" min="0" max="20" step="1">
+          <input type="text" data-sampler-control="textLeading">
+        </div>
+        <div class="pill-range product-sampler__range product-sampler__range--spacing">
+          <label>Spacing</label>
+          <input type="range" data-sampler-control="textSpacing" min="-50" max="100" step="1">
+          <input type="text" data-sampler-control="textSpacing">
+        </div>
+      
+    </div>
+  </div>
+
+  
+    <div class="product-sampler__openTypeFeatures">
+      <div class="product-sampler__openTypeFeatures p-cluster">
+        <button class="badge badge--gray">dlig UC</button><button class="badge badge--gray">dlig LC</button><button class="badge badge--gray">Alt J</button><button class="badge badge--gray">Alt J g y</button><button class="badge badge--white">liga</button><button class="badge badge--gray">Small caps</button><button class="badge badge--gray">Case</button><button class="badge badge--gray">onum</button>
+      </div>
+    </div>
+  
+
+  <div class="product-sampler__rendered">
+    <div class="product-sampler__rendered-container">
+      <span class="product-sampler__rendered-text u-font" contenteditable="true" style="--samplerFontSizeDesktop: 6cqw; --samplerFontSizeMobile: 10.874524714828897cqw; line-height: 1.1; letter-spacing: 0em; font-style: normal; font-variation-settings: &quot;wght&quot; 510;">
+        
+Like a migratory bird, grace in flight, claws on landing.
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<div class="product-sampler p-card ">
+  <div class="product-sampler__top-bar p-cluster">
+    <div class="product-sampler__title-container p-cluster">
+      <div class="badge badge--red badge--large product-sampler__title">Migra</div>
+
+      <div class="product-sampler__weight-select">
+        <div class="selector-wrapper">
+          <select class="peer select--white select--small">
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,normal,,">
+                Extralight
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,normal,," selected="">
+                Light
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,normal,,">
+                Regular
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,normal,,">
+                Medium
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,normal,,">
+                Semibold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,normal,,">
+                Bold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,normal,,">
+                Extrabold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,normal,,">
+                Black
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,italic,,">
+                Extralight Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,italic,,">
+                Light Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,italic,,">
+                Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,italic,,">
+                Medium Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,italic,,">
+                Semibold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,italic,,">
+                Bold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,italic,,">
+                Extrabold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,italic,,">
+                Black Italic
+              </option>
+            
+          </select>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"></path>
+</svg>
+
+        </div>
+      </div>
+    </div>
+    <div class="product-sampler__ranges-container p-cluster">
+      <div class="pill-range product-sampler__range product-sampler__range--size">
+        <label>Size</label>
+        <input type="range" data-sampler-control="textSize" min="11" max="800">
+        <input type="text" data-sampler-control="textSize">
+      </div>
+      
+    </div>
+  </div>
+
+  
+
+  <div class="product-sampler__rendered">
+    <div class="product-sampler__rendered-container">
+      <span class="product-sampler__rendered-text u-font" contenteditable="true" style="--samplerFontSizeDesktop: 1.9cqw; --samplerFontSizeMobile: 4.9505703422053235cqw; line-height: 1.3; letter-spacing: 0em; font-style: normal; font-variation-settings: &quot;wght&quot; 150;">
+        
+Migra is not your average serif. It's a sharp, sculptural typeface that captures the tension and beauty of the natural world—specifically, the aerodynamic elegance of migratory birds. With featherlight cuts that feel like high-altitude gliding and black weights that strike like a hawk mid-dive, Migra’s range is all about movement, contrast, and presence.
+      </span>
+    </div>
+  </div>
+</div>
+
+
+<div class="product-sampler p-card ">
+  <div class="product-sampler__top-bar p-cluster">
+    <div class="product-sampler__title-container p-cluster">
+      <div class="badge badge--red badge--large product-sampler__title">Migra</div>
+
+      <div class="product-sampler__weight-select">
+        <div class="selector-wrapper">
+          <select class="peer select--white select--small">
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,normal,,">
+                Extralight
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,normal,,">
+                Light
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,normal,," selected="">
+                Regular
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,normal,,">
+                Medium
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,normal,,">
+                Semibold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,normal,,">
+                Bold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,normal,,">
+                Extrabold
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,normal,,">
+                Black
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="100,italic,,">
+                Extralight Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="150,italic,,">
+                Light Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="240,italic,,">
+                Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="360,italic,,">
+                Medium Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="510,italic,,">
+                Semibold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="680,italic,,">
+                Bold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="850,italic,,">
+                Extrabold Italic
+              </option>
+            
+              
+              
+              
+              
+              
+              
+              <option value="1000,italic,,">
+                Black Italic
+              </option>
+            
+          </select>
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"></path>
+</svg>
+
+        </div>
+      </div>
+    </div>
+    <div class="product-sampler__ranges-container p-cluster">
+      <div class="pill-range product-sampler__range product-sampler__range--size">
+        <label>Size</label>
+        <input type="range" data-sampler-control="textSize" min="11" max="800">
+        <input type="text" data-sampler-control="textSize">
+      </div>
+      
+    </div>
+  </div>
+
+  
+
+  <div class="product-sampler__rendered">
+    <div class="product-sampler__rendered-container">
+      <span class="product-sampler__rendered-text u-font" contenteditable="true" style="--samplerFontSizeDesktop: 1.2cqw; --samplerFontSizeMobile: 3.9391634980988592cqw; line-height: 1.5; letter-spacing: 0em; font-style: normal; font-variation-settings: &quot;wght&quot; 240;">
+        
+There’s a sense of lift and pull in every letterform. The sharp serifs and fine terminals give it a spiky, deliberate energy—never aggressive, but always alert. It’s the kind of type that turns heads, whether it’s perched quietly in editorial layouts or flying bold across a brand identity. From austere Light to powerful Black, the weights scale with dramatic intent. And the gestural Italics take things even further—more expressive, more fluid, more alive. Add in a handful of special ligatures and typographic flourishes, and Migra doesn’t just support your design—it elevates it. Use it when you want something refined but never passive, graceful but still commanding. It’s perfect for fashion, art direction, high-end publishing, or any project that needs to feel curated, cutting, and alive. Migra isn’t just decorative—it’s directional. Eyes will follow.
+      </span>
+    </div>
+  </div>
+</div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+</section><section id="shopify-section-template--28150241427759__product_gallery_images_EHRteA" class="shopify-section section product-gallery-images">
+
+
+
+
+  <div class="section-margin">
+    <div class="u-wrapper">
+      <div class="p-grid p-grid--4col">
+        
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-3 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-4.jpg" alt="" width="1440" height="1800" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-4 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-5.jpg" alt="" width="1440" height="1190" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_variable-tester" class="shopify-section section product-variable-tester">
+
+
+  <div id="variable" class="section-margin u-appear visible" data-toc-title="Variable" data-toc-target="variable">
+    <div class="u-wrapper">
+      <div data-font-family="migra-variable" data-font-size-adjust="" class="product-variable-tester__container p-stack p-card p-card--inverted" style="--variable-font-family: &#x27;migra-variable&#x27;; --variable-font-weight: 400;">
+        <div class="badge badge--red">
+          Migra is variable
+        </div>
+        <p class="product-variable-tester__text" style="font-variation-settings: &quot;wght&quot; 1000;">Migra<br><i>with Italics</i></p>
+        <div class="product-variable-tester__controls">
+          <button class="u-hide-mobile button button--secondary-filled no-animation">
+            <span style="display: none;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1">
+                <polygon points="6 3 20 12 6 21 6 3"></polygon>
+              </svg>
+            </span>
+            <span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewbox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1">
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect><rect x="6" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </span>
+          </button>
+
+          <div class="pill-range product-variable-tester__axis">
+              <label for="variable-axis-1">Weight</label>
+              <input type="range" id="variable-axis-1" name="Weight" min="100" max="1000" step="1">
+              <span>1000</span>
+            </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_glyphs" class="shopify-section section product-glyphs">
+
+<div id="glyphs" data-default-variant="Medium" data-file-prefix="PPMigra-" data-variants-json="[&quot;Extralight|100|normal&quot;,&quot;Light|150|normal&quot;,&quot;Regular|240|normal&quot;,&quot;Medium|360|normal&quot;,&quot;Semibold|510|normal&quot;,&quot;Bold|680|normal&quot;,&quot;Extrabold|850|normal&quot;,&quot;Black|1000|normal&quot;,&quot;Extralight Italic|100|italic&quot;,&quot;Light Italic|150|italic&quot;,&quot;Italic|240|italic&quot;,&quot;Medium Italic|360|italic&quot;,&quot;Semibold Italic|510|italic&quot;,&quot;Bold Italic|680|italic&quot;,&quot;Extrabold Italic|850|italic&quot;,&quot;Black Italic|1000|italic&quot;]" class="section-margin u-appear visible" data-toc-title="Glyphs Set" data-toc-target="glyphs">
+  <div class="u-wrapper">
+    <div class="p-grid p-grid--2col">
+      <div class="product-glyphs__left-col">
+        <div class="product-glyphs__header">
+          <h4 class="product-glyphs__title">Glyphs set overview</h4>
+        </div>
+        <div class="product-glyphs__picker">
+          
+          <div class="product-glyphs__meta-group product-glyphs__meta-group--primary">
+            <div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Uppercase</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item product-glyphs__picker-item--selected" data-name="A">
+                      <span>A</span>
+                    </li><li class="product-glyphs__picker-item" data-name="B">
+                      <span>B</span>
+                    </li><li class="product-glyphs__picker-item" data-name="C">
+                      <span>C</span>
+                    </li><li class="product-glyphs__picker-item" data-name="D">
+                      <span>D</span>
+                    </li><li class="product-glyphs__picker-item" data-name="E">
+                      <span>E</span>
+                    </li><li class="product-glyphs__picker-item" data-name="F">
+                      <span>F</span>
+                    </li><li class="product-glyphs__picker-item" data-name="G">
+                      <span>G</span>
+                    </li><li class="product-glyphs__picker-item" data-name="H">
+                      <span>H</span>
+                    </li><li class="product-glyphs__picker-item" data-name="I">
+                      <span>I</span>
+                    </li><li class="product-glyphs__picker-item" data-name="J">
+                      <span>J</span>
+                    </li><li class="product-glyphs__picker-item" data-name="K">
+                      <span>K</span>
+                    </li><li class="product-glyphs__picker-item" data-name="L">
+                      <span>L</span>
+                    </li><li class="product-glyphs__picker-item" data-name="M">
+                      <span>M</span>
+                    </li><li class="product-glyphs__picker-item" data-name="N">
+                      <span>N</span>
+                    </li><li class="product-glyphs__picker-item" data-name="O">
+                      <span>O</span>
+                    </li><li class="product-glyphs__picker-item" data-name="P">
+                      <span>P</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Q">
+                      <span>Q</span>
+                    </li><li class="product-glyphs__picker-item" data-name="R">
+                      <span>R</span>
+                    </li><li class="product-glyphs__picker-item" data-name="S">
+                      <span>S</span>
+                    </li><li class="product-glyphs__picker-item" data-name="T">
+                      <span>T</span>
+                    </li><li class="product-glyphs__picker-item" data-name="U">
+                      <span>U</span>
+                    </li><li class="product-glyphs__picker-item" data-name="V">
+                      <span>V</span>
+                    </li><li class="product-glyphs__picker-item" data-name="W">
+                      <span>W</span>
+                    </li><li class="product-glyphs__picker-item" data-name="X">
+                      <span>X</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Y">
+                      <span>Y</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Z">
+                      <span>Z</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Lowercase</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="a">
+                      <span>a</span>
+                    </li><li class="product-glyphs__picker-item" data-name="b">
+                      <span>b</span>
+                    </li><li class="product-glyphs__picker-item" data-name="c">
+                      <span>c</span>
+                    </li><li class="product-glyphs__picker-item" data-name="d">
+                      <span>d</span>
+                    </li><li class="product-glyphs__picker-item" data-name="e">
+                      <span>e</span>
+                    </li><li class="product-glyphs__picker-item" data-name="f">
+                      <span>f</span>
+                    </li><li class="product-glyphs__picker-item" data-name="g">
+                      <span>g</span>
+                    </li><li class="product-glyphs__picker-item" data-name="h">
+                      <span>h</span>
+                    </li><li class="product-glyphs__picker-item" data-name="i">
+                      <span>i</span>
+                    </li><li class="product-glyphs__picker-item" data-name="j">
+                      <span>j</span>
+                    </li><li class="product-glyphs__picker-item" data-name="k">
+                      <span>k</span>
+                    </li><li class="product-glyphs__picker-item" data-name="l">
+                      <span>l</span>
+                    </li><li class="product-glyphs__picker-item" data-name="m">
+                      <span>m</span>
+                    </li><li class="product-glyphs__picker-item" data-name="n">
+                      <span>n</span>
+                    </li><li class="product-glyphs__picker-item" data-name="o">
+                      <span>o</span>
+                    </li><li class="product-glyphs__picker-item" data-name="p">
+                      <span>p</span>
+                    </li><li class="product-glyphs__picker-item" data-name="q">
+                      <span>q</span>
+                    </li><li class="product-glyphs__picker-item" data-name="r">
+                      <span>r</span>
+                    </li><li class="product-glyphs__picker-item" data-name="s">
+                      <span>s</span>
+                    </li><li class="product-glyphs__picker-item" data-name="t">
+                      <span>t</span>
+                    </li><li class="product-glyphs__picker-item" data-name="u">
+                      <span>u</span>
+                    </li><li class="product-glyphs__picker-item" data-name="v">
+                      <span>v</span>
+                    </li><li class="product-glyphs__picker-item" data-name="w">
+                      <span>w</span>
+                    </li><li class="product-glyphs__picker-item" data-name="x">
+                      <span>x</span>
+                    </li><li class="product-glyphs__picker-item" data-name="y">
+                      <span>y</span>
+                    </li><li class="product-glyphs__picker-item" data-name="z">
+                      <span>z</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Digits</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="zero">
+                      <span>0</span>
+                    </li><li class="product-glyphs__picker-item" data-name="one">
+                      <span>1</span>
+                    </li><li class="product-glyphs__picker-item" data-name="two">
+                      <span>2</span>
+                    </li><li class="product-glyphs__picker-item" data-name="three">
+                      <span>3</span>
+                    </li><li class="product-glyphs__picker-item" data-name="four">
+                      <span>4</span>
+                    </li><li class="product-glyphs__picker-item" data-name="five">
+                      <span>5</span>
+                    </li><li class="product-glyphs__picker-item" data-name="six">
+                      <span>6</span>
+                    </li><li class="product-glyphs__picker-item" data-name="seven">
+                      <span>7</span>
+                    </li><li class="product-glyphs__picker-item" data-name="eight">
+                      <span>8</span>
+                    </li><li class="product-glyphs__picker-item" data-name="nine">
+                      <span>9</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Punctuation &amp; Symbols</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="period">
+                      <span>.</span>
+                    </li><li class="product-glyphs__picker-item" data-name="comma">
+                      <span>,</span>
+                    </li><li class="product-glyphs__picker-item" data-name="exclam">
+                      <span>!</span>
+                    </li><li class="product-glyphs__picker-item" data-name="asterisk">
+                      <span>*</span>
+                    </li><li class="product-glyphs__picker-item" data-name="numbersign">
+                      <span>#</span>
+                    </li><li class="product-glyphs__picker-item" data-name="slash">
+                      <span>/</span>
+                    </li><li class="product-glyphs__picker-item" data-name="parenleft">
+                      <span>(</span>
+                    </li><li class="product-glyphs__picker-item" data-name="parenright">
+                      <span>)</span>
+                    </li><li class="product-glyphs__picker-item" data-name="hyphen">
+                      <span>-</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quotedbl">
+                      <span>"</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quotesingle">
+                      <span>'</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dollar">
+                      <span>$</span>
+                    </li><li class="product-glyphs__picker-item" data-name="plus">
+                      <span>+</span>
+                    </li><li class="product-glyphs__picker-item" data-name="percent">
+                      <span>%</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ampersand">
+                      <span>&amp;</span>
+                    </li><li class="product-glyphs__picker-item" data-name="colon">
+                      <span>:</span>
+                    </li><li class="product-glyphs__picker-item" data-name="semicolon">
+                      <span>;</span>
+                    </li><li class="product-glyphs__picker-item" data-name="question">
+                      <span>?</span>
+                    </li><li class="product-glyphs__picker-item" data-name="equal">
+                      <span>=</span>
+                    </li><li class="product-glyphs__picker-item" data-name="greater">
+                      <span>&gt;</span>
+                    </li><li class="product-glyphs__picker-item" data-name="less">
+                      <span>&lt;</span>
+                    </li><li class="product-glyphs__picker-item" data-name="at">
+                      <span>@</span>
+                    </li><li class="product-glyphs__picker-item" data-name="backslash">
+                      <span>\</span>
+                    </li><li class="product-glyphs__picker-item" data-name="bracketleft">
+                      <span>[</span>
+                    </li><li class="product-glyphs__picker-item" data-name="bracketright">
+                      <span>]</span>
+                    </li><li class="product-glyphs__picker-item" data-name="underscore">
+                      <span>_</span>
+                    </li><li class="product-glyphs__picker-item" data-name="asciicircum">
+                      <span>^</span>
+                    </li><li class="product-glyphs__picker-item" data-name="grave">
+                      <span>`</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">C1 Controls and Latin-1 Supplement</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="Aacute">
+                      <span>Á</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Acircumflex">
+                      <span>Â</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Adieresis">
+                      <span>Ä</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Agrave">
+                      <span>À</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Aring">
+                      <span>Å</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Atilde">
+                      <span>Ã</span>
+                    </li><li class="product-glyphs__picker-item" data-name="AE">
+                      <span>Æ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ccedilla">
+                      <span>Ç</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Eth">
+                      <span>Ð</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Eacute">
+                      <span>É</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ecircumflex">
+                      <span>Ê</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Edieresis">
+                      <span>Ë</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Egrave">
+                      <span>È</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Iacute">
+                      <span>Í</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Icircumflex">
+                      <span>Î</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Idieresis">
+                      <span>Ï</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Igrave">
+                      <span>Ì</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ntilde">
+                      <span>Ñ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Oacute">
+                      <span>Ó</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ocircumflex">
+                      <span>Ô</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Odieresis">
+                      <span>Ö</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ograve">
+                      <span>Ò</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Oslash">
+                      <span>Ø</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Otilde">
+                      <span>Õ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Thorn">
+                      <span>Þ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Uacute">
+                      <span>Ú</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ucircumflex">
+                      <span>Û</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Udieresis">
+                      <span>Ü</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ugrave">
+                      <span>Ù</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Yacute">
+                      <span>Ý</span>
+                    </li><li class="product-glyphs__picker-item" data-name="aacute">
+                      <span>á</span>
+                    </li><li class="product-glyphs__picker-item" data-name="acircumflex">
+                      <span>â</span>
+                    </li><li class="product-glyphs__picker-item" data-name="adieresis">
+                      <span>ä</span>
+                    </li><li class="product-glyphs__picker-item" data-name="agrave">
+                      <span>à</span>
+                    </li><li class="product-glyphs__picker-item" data-name="aring">
+                      <span>å</span>
+                    </li><li class="product-glyphs__picker-item" data-name="atilde">
+                      <span>ã</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ae">
+                      <span>æ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ccedilla">
+                      <span>ç</span>
+                    </li><li class="product-glyphs__picker-item" data-name="eth">
+                      <span>ð</span>
+                    </li><li class="product-glyphs__picker-item" data-name="eacute">
+                      <span>é</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ecircumflex">
+                      <span>ê</span>
+                    </li><li class="product-glyphs__picker-item" data-name="edieresis">
+                      <span>ë</span>
+                    </li><li class="product-glyphs__picker-item" data-name="egrave">
+                      <span>è</span>
+                    </li><li class="product-glyphs__picker-item" data-name="iacute">
+                      <span>í</span>
+                    </li><li class="product-glyphs__picker-item" data-name="icircumflex">
+                      <span>î</span>
+                    </li><li class="product-glyphs__picker-item" data-name="idieresis">
+                      <span>ï</span>
+                    </li><li class="product-glyphs__picker-item" data-name="igrave">
+                      <span>ì</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ntilde">
+                      <span>ñ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="oacute">
+                      <span>ó</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ocircumflex">
+                      <span>ô</span>
+                    </li><li class="product-glyphs__picker-item" data-name="odieresis">
+                      <span>ö</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ograve">
+                      <span>ò</span>
+                    </li><li class="product-glyphs__picker-item" data-name="oslash">
+                      <span>ø</span>
+                    </li><li class="product-glyphs__picker-item" data-name="otilde">
+                      <span>õ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="thorn">
+                      <span>þ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="germandbls">
+                      <span>ß</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uacute">
+                      <span>ú</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ucircumflex">
+                      <span>û</span>
+                    </li><li class="product-glyphs__picker-item" data-name="udieresis">
+                      <span>ü</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ugrave">
+                      <span>ù</span>
+                    </li><li class="product-glyphs__picker-item" data-name="yacute">
+                      <span>ý</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ydieresis">
+                      <span>ÿ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ordfeminine">
+                      <span>ª</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ordmasculine">
+                      <span>º</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni00B9">
+                      <span>¹</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni00B2">
+                      <span>²</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni00B3">
+                      <span>³</span>
+                    </li><li class="product-glyphs__picker-item" data-name="onehalf">
+                      <span>½</span>
+                    </li><li class="product-glyphs__picker-item" data-name="onequarter">
+                      <span>¼</span>
+                    </li><li class="product-glyphs__picker-item" data-name="threequarters">
+                      <span>¾</span>
+                    </li><li class="product-glyphs__picker-item" data-name="exclamdown">
+                      <span>¡</span>
+                    </li><li class="product-glyphs__picker-item" data-name="questiondown">
+                      <span>¿</span>
+                    </li><li class="product-glyphs__picker-item" data-name="periodcentered">
+                      <span>·</span>
+                    </li><li class="product-glyphs__picker-item" data-name="guillemotleft">
+                      <span>«</span>
+                    </li><li class="product-glyphs__picker-item" data-name="guillemotright">
+                      <span>»</span>
+                    </li><li class="product-glyphs__picker-item" data-name="cent">
+                      <span>¢</span>
+                    </li><li class="product-glyphs__picker-item" data-name="sterling">
+                      <span>£</span>
+                    </li><li class="product-glyphs__picker-item" data-name="yen">
+                      <span>¥</span>
+                    </li><li class="product-glyphs__picker-item" data-name="multiply">
+                      <span>×</span>
+                    </li><li class="product-glyphs__picker-item" data-name="divide">
+                      <span>÷</span>
+                    </li><li class="product-glyphs__picker-item" data-name="plusminus">
+                      <span>±</span>
+                    </li><li class="product-glyphs__picker-item" data-name="logicalnot">
+                      <span>¬</span>
+                    </li><li class="product-glyphs__picker-item" data-name="paragraph">
+                      <span>¶</span>
+                    </li><li class="product-glyphs__picker-item" data-name="section">
+                      <span>§</span>
+                    </li><li class="product-glyphs__picker-item" data-name="copyright">
+                      <span>©</span>
+                    </li><li class="product-glyphs__picker-item" data-name="registered">
+                      <span>®</span>
+                    </li><li class="product-glyphs__picker-item" data-name="degree">
+                      <span>°</span>
+                    </li><li class="product-glyphs__picker-item" data-name="brokenbar">
+                      <span>¦</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dieresis">
+                      <span>¨</span>
+                    </li><li class="product-glyphs__picker-item" data-name="acute">
+                      <span>´</span>
+                    </li><li class="product-glyphs__picker-item" data-name="macron">
+                      <span>¯</span>
+                    </li><li class="product-glyphs__picker-item" data-name="cedilla">
+                      <span>¸</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Latin Extended-A</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="Abreve">
+                      <span>Ă</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Amacron">
+                      <span>Ā</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Aogonek">
+                      <span>Ą</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Cacute">
+                      <span>Ć</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ccaron">
+                      <span>Č</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ccircumflex">
+                      <span>Ĉ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Cdotaccent">
+                      <span>Ċ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Dcaron">
+                      <span>Ď</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Dcroat">
+                      <span>Đ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ebreve">
+                      <span>Ĕ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ecaron">
+                      <span>Ě</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Edotaccent">
+                      <span>Ė</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Emacron">
+                      <span>Ē</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Eogonek">
+                      <span>Ę</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Gbreve">
+                      <span>Ğ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Gcircumflex">
+                      <span>Ĝ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0122">
+                      <span>Ģ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Gdotaccent">
+                      <span>Ġ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Hbar">
+                      <span>Ħ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Hcircumflex">
+                      <span>Ĥ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ibreve">
+                      <span>Ĭ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Idotaccent">
+                      <span>İ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Imacron">
+                      <span>Ī</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Iogonek">
+                      <span>Į</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Itilde">
+                      <span>Ĩ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Jcircumflex">
+                      <span>Ĵ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0136">
+                      <span>Ķ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Lacute">
+                      <span>Ĺ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Lcaron">
+                      <span>Ľ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni013B">
+                      <span>Ļ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ldot">
+                      <span>Ŀ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Lslash">
+                      <span>Ł</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Nacute">
+                      <span>Ń</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ncaron">
+                      <span>Ň</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0145">
+                      <span>Ņ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Eng">
+                      <span>Ŋ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Obreve">
+                      <span>Ŏ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ohungarumlaut">
+                      <span>Ő</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Omacron">
+                      <span>Ō</span>
+                    </li><li class="product-glyphs__picker-item" data-name="OE">
+                      <span>Œ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Racute">
+                      <span>Ŕ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Rcaron">
+                      <span>Ř</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0156">
+                      <span>Ŗ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Sacute">
+                      <span>Ś</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Scaron">
+                      <span>Š</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Scedilla">
+                      <span>Ş</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Scircumflex">
+                      <span>Ŝ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Tbar">
+                      <span>Ŧ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Tcaron">
+                      <span>Ť</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0162">
+                      <span>Ţ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ubreve">
+                      <span>Ŭ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Uhungarumlaut">
+                      <span>Ű</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Umacron">
+                      <span>Ū</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Uogonek">
+                      <span>Ų</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Uring">
+                      <span>Ů</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Utilde">
+                      <span>Ũ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Wcircumflex">
+                      <span>Ŵ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ycircumflex">
+                      <span>Ŷ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ydieresis">
+                      <span>Ÿ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Zacute">
+                      <span>Ź</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Zcaron">
+                      <span>Ž</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Zdotaccent">
+                      <span>Ż</span>
+                    </li><li class="product-glyphs__picker-item" data-name="abreve">
+                      <span>ă</span>
+                    </li><li class="product-glyphs__picker-item" data-name="amacron">
+                      <span>ā</span>
+                    </li><li class="product-glyphs__picker-item" data-name="aogonek">
+                      <span>ą</span>
+                    </li><li class="product-glyphs__picker-item" data-name="cacute">
+                      <span>ć</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ccaron">
+                      <span>č</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ccircumflex">
+                      <span>ĉ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="cdotaccent">
+                      <span>ċ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dcaron">
+                      <span>ď</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dcroat">
+                      <span>đ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ebreve">
+                      <span>ĕ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ecaron">
+                      <span>ě</span>
+                    </li><li class="product-glyphs__picker-item" data-name="edotaccent">
+                      <span>ė</span>
+                    </li><li class="product-glyphs__picker-item" data-name="emacron">
+                      <span>ē</span>
+                    </li><li class="product-glyphs__picker-item" data-name="eogonek">
+                      <span>ę</span>
+                    </li><li class="product-glyphs__picker-item" data-name="gbreve">
+                      <span>ğ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="gcircumflex">
+                      <span>ĝ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0123">
+                      <span>ģ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="gdotaccent">
+                      <span>ġ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="hbar">
+                      <span>ħ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="hcircumflex">
+                      <span>ĥ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dotlessi">
+                      <span>ı</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ibreve">
+                      <span>ĭ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="imacron">
+                      <span>ī</span>
+                    </li><li class="product-glyphs__picker-item" data-name="iogonek">
+                      <span>į</span>
+                    </li><li class="product-glyphs__picker-item" data-name="itilde">
+                      <span>ĩ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="jcircumflex">
+                      <span>ĵ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0137">
+                      <span>ķ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="kgreenlandic">
+                      <span>ĸ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="lacute">
+                      <span>ĺ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="lcaron">
+                      <span>ľ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni013C">
+                      <span>ļ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ldot">
+                      <span>ŀ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="lslash">
+                      <span>ł</span>
+                    </li><li class="product-glyphs__picker-item" data-name="nacute">
+                      <span>ń</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ncaron">
+                      <span>ň</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0146">
+                      <span>ņ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="eng">
+                      <span>ŋ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="obreve">
+                      <span>ŏ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ohungarumlaut">
+                      <span>ő</span>
+                    </li><li class="product-glyphs__picker-item" data-name="omacron">
+                      <span>ō</span>
+                    </li><li class="product-glyphs__picker-item" data-name="oe">
+                      <span>œ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="racute">
+                      <span>ŕ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="rcaron">
+                      <span>ř</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0157">
+                      <span>ŗ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="sacute">
+                      <span>ś</span>
+                    </li><li class="product-glyphs__picker-item" data-name="scaron">
+                      <span>š</span>
+                    </li><li class="product-glyphs__picker-item" data-name="scedilla">
+                      <span>ş</span>
+                    </li><li class="product-glyphs__picker-item" data-name="scircumflex">
+                      <span>ŝ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="tbar">
+                      <span>ŧ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="tcaron">
+                      <span>ť</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0163">
+                      <span>ţ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ubreve">
+                      <span>ŭ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uhungarumlaut">
+                      <span>ű</span>
+                    </li><li class="product-glyphs__picker-item" data-name="umacron">
+                      <span>ū</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uogonek">
+                      <span>ų</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uring">
+                      <span>ů</span>
+                    </li><li class="product-glyphs__picker-item" data-name="utilde">
+                      <span>ũ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="wcircumflex">
+                      <span>ŵ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ycircumflex">
+                      <span>ŷ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="zacute">
+                      <span>ź</span>
+                    </li><li class="product-glyphs__picker-item" data-name="zcaron">
+                      <span>ž</span>
+                    </li><li class="product-glyphs__picker-item" data-name="zdotaccent">
+                      <span>ż</span>
+                    </li>
+                </ul>
+              </div>
+          </div>
+
+          
+          <div class="product-glyphs__preview-container">
+            <div class="product-glyphs__preview-group">
+                <h5 class="product-glyphs__picker-groupName h6">Latin Extended-B</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  
+                  <li class="product-glyphs__picker-item" data-name="AEacute">
+                      <span>Ǽ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Gcaron">
+                      <span>Ǧ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni019D">
+                      <span>Ɲ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni01EA">
+                      <span>Ǫ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Oslashacute">
+                      <span>Ǿ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0218">
+                      <span>Ș</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni018F">
+                      <span>Ə</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni021A">
+                      <span>Ț</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0232">
+                      <span>Ȳ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="aeacute">
+                      <span>ǽ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="gcaron">
+                      <span>ǧ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0237">
+                      <span>ȷ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni01EB">
+                      <span>ǫ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="oslashacute">
+                      <span>ǿ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0219">
+                      <span>ș</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni021B">
+                      <span>ț</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0233">
+                      <span>ȳ</span>
+                    </li>
+                </ul>
+                <div class="product-glyphs__preview-gradient"></div>
+              </div>
+          </div>
+
+          
+          <div class="product-glyphs__load-more-container">
+            <button class="button button--secondary-filled">
+              <span>See all glyphs</span>
+            </button>
+          </div>
+
+          
+          <div class="product-glyphs__meta-group product-glyphs__meta-group--secondary" style="display: none;">
+            <div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Latin Extended-B</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="AEacute">
+                      <span>Ǽ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Gcaron">
+                      <span>Ǧ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni019D">
+                      <span>Ɲ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni01EA">
+                      <span>Ǫ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Oslashacute">
+                      <span>Ǿ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0218">
+                      <span>Ș</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni018F">
+                      <span>Ə</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni021A">
+                      <span>Ț</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0232">
+                      <span>Ȳ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="aeacute">
+                      <span>ǽ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="gcaron">
+                      <span>ǧ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0237">
+                      <span>ȷ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni01EB">
+                      <span>ǫ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="oslashacute">
+                      <span>ǿ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0219">
+                      <span>ș</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni021B">
+                      <span>ț</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0233">
+                      <span>ȳ</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">IPA Extensions</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni0259">
+                      <span>ə</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0272">
+                      <span>ɲ</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Spacing Modifier Letters</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="dotaccent">
+                      <span>˙</span>
+                    </li><li class="product-glyphs__picker-item" data-name="hungarumlaut">
+                      <span>˝</span>
+                    </li><li class="product-glyphs__picker-item" data-name="circumflex">
+                      <span>ˆ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="caron">
+                      <span>ˇ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="breve">
+                      <span>˘</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ring">
+                      <span>˚</span>
+                    </li><li class="product-glyphs__picker-item" data-name="tilde">
+                      <span>˜</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ogonek">
+                      <span>˛</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Combining Diacritical Marks</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni0308">
+                      <span>̈</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0307">
+                      <span>̇</span>
+                    </li><li class="product-glyphs__picker-item" data-name="gravecomb">
+                      <span>̀</span>
+                    </li><li class="product-glyphs__picker-item" data-name="acutecomb">
+                      <span>́</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni030B">
+                      <span>̋</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0302">
+                      <span>̂</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni030C">
+                      <span>̌</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0306">
+                      <span>̆</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni030A">
+                      <span>̊</span>
+                    </li><li class="product-glyphs__picker-item" data-name="tildecomb">
+                      <span>̃</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0304">
+                      <span>̄</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0312">
+                      <span>̒</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dotbelowcomb">
+                      <span>̣</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0326">
+                      <span>̦</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0327">
+                      <span>̧</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0328">
+                      <span>̨</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0335">
+                      <span>̵</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0336">
+                      <span>̶</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0337">
+                      <span>̷</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni0338">
+                      <span≯</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Greek/Coptic</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni0394">
+                      <span>Δ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni03A9">
+                      <span>Ω</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni03BC">
+                      <span>μ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="pi">
+                      <span>π</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Latin Extended Additional</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni1EA0">
+                      <span>Ạ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EB8">
+                      <span>Ẹ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EBC">
+                      <span>Ẽ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1ECA">
+                      <span>Ị</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1ECC">
+                      <span>Ọ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1E9E">
+                      <span>ẞ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EE4">
+                      <span>Ụ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Wacute">
+                      <span>Ẃ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Wdieresis">
+                      <span>Ẅ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Wgrave">
+                      <span>Ẁ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="Ygrave">
+                      <span>Ỳ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EF8">
+                      <span>Ỹ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EA1">
+                      <span>ạ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EB9">
+                      <span>ẹ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EBD">
+                      <span>ẽ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1ECB">
+                      <span>ị</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1ECD">
+                      <span>ọ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EE5">
+                      <span>ụ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="wacute">
+                      <span>ẃ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="wdieresis">
+                      <span>ẅ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="wgrave">
+                      <span>ẁ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ygrave">
+                      <span>ỳ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni1EF9">
+                      <span>ỹ</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">General Punctuation</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="fraction">
+                      <span>⁄</span>
+                    </li><li class="product-glyphs__picker-item" data-name="ellipsis">
+                      <span>…</span>
+                    </li><li class="product-glyphs__picker-item" data-name="bullet">
+                      <span>•</span>
+                    </li><li class="product-glyphs__picker-item" data-name="endash">
+                      <span>–</span>
+                    </li><li class="product-glyphs__picker-item" data-name="emdash">
+                      <span>—</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quotesinglbase">
+                      <span>‚</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quotedblbase">
+                      <span>„</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quotedblleft">
+                      <span>“</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quotedblright">
+                      <span>”</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quoteleft">
+                      <span>‘</span>
+                    </li><li class="product-glyphs__picker-item" data-name="quoteright">
+                      <span>’</span>
+                    </li><li class="product-glyphs__picker-item" data-name="guilsinglleft">
+                      <span>‹</span>
+                    </li><li class="product-glyphs__picker-item" data-name="guilsinglright">
+                      <span>›</span>
+                    </li><li class="product-glyphs__picker-item" data-name="perthousand">
+                      <span>‰</span>
+                    </li><li class="product-glyphs__picker-item" data-name="dagger">
+                      <span>†</span>
+                    </li><li class="product-glyphs__picker-item" data-name="daggerdbl">
+                      <span>‡</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Superscripts and Subscripts</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni2080">
+                      <span>₀</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2081">
+                      <span>₁</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2082">
+                      <span>₂</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2083">
+                      <span>₃</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2084">
+                      <span>₄</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2085">
+                      <span>₅</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2086">
+                      <span>₆</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2087">
+                      <span>₇</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2088">
+                      <span>₈</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2089">
+                      <span>₉</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2070">
+                      <span>⁰</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2074">
+                      <span>⁴</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2075">
+                      <span>⁵</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2076">
+                      <span>⁶</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2077">
+                      <span>⁷</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2078">
+                      <span>⁸</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2079">
+                      <span>⁹</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Currency Symbols</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="Euro">
+                      <span>€</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Letterlike Symbols</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="trademark">
+                      <span>™</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Number Forms</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni2153">
+                      <span>⅓</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2154">
+                      <span>⅔</span>
+                    </li><li class="product-glyphs__picker-item" data-name="oneeighth">
+                      <span>⅛</span>
+                    </li><li class="product-glyphs__picker-item" data-name="threeeighths">
+                      <span>⅜</span>
+                    </li><li class="product-glyphs__picker-item" data-name="fiveeighths">
+                      <span>⅝</span>
+                    </li><li class="product-glyphs__picker-item" data-name="seveneighths">
+                      <span>⅞</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Arrows</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="arrowup">
+                      <span>↑</span>
+                    </li><li class="product-glyphs__picker-item" data-name="arrowright">
+                      <span>→</span>
+                    </li><li class="product-glyphs__picker-item" data-name="arrowdown">
+                      <span>↓</span>
+                    </li><li class="product-glyphs__picker-item" data-name="arrowleft">
+                      <span>←</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Mathematical Operators</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="minus">
+                      <span>−</span>
+                    </li><li class="product-glyphs__picker-item" data-name="notequal">
+                      <span>≠</span>
+                    </li><li class="product-glyphs__picker-item" data-name="greaterequal">
+                      <span>≥</span>
+                    </li><li class="product-glyphs__picker-item" data-name="lessequal">
+                      <span>≤</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Enclosed Alphanumerics</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni24FF">
+                      <span>⓿</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24EB">
+                      <span>⓫</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24EC">
+                      <span>⓬</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24ED">
+                      <span>⓭</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24EE">
+                      <span>⓮</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24EF">
+                      <span>⓯</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24F0">
+                      <span>⓰</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24F1">
+                      <span>⓱</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24F2">
+                      <span>⓲</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24F3">
+                      <span>⓳</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24F4">
+                      <span>⓴</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni24EA">
+                      <span>⓪</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2460">
+                      <span>①</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2461">
+                      <span>②</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2462">
+                      <span>③</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2463">
+                      <span>④</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2464">
+                      <span>⑤</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2465">
+                      <span>⑥</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2466">
+                      <span>⑦</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2467">
+                      <span>⑧</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2468">
+                      <span>⑨</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2469">
+                      <span>⑩</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni246A">
+                      <span>⑪</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni246B">
+                      <span>⑫</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni246C">
+                      <span>⑬</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni246D">
+                      <span>⑭</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni246E">
+                      <span>⑮</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni246F">
+                      <span>⑯</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2470">
+                      <span>⑰</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2471">
+                      <span>⑱</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2472">
+                      <span>⑲</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2473">
+                      <span>⑳</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Dingbats</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="uni2776">
+                      <span>❶</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2777">
+                      <span>❷</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2778">
+                      <span>❸</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni2779">
+                      <span>❹</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni277A">
+                      <span>❺</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni277B">
+                      <span>❻</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni277C">
+                      <span>❼</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni277D">
+                      <span>❽</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni277E">
+                      <span>❾</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni277F">
+                      <span>❿</span>
+                    </li><li class="product-glyphs__picker-item" data-name="uni273A">
+                      <span>✺</span>
+                    </li>
+                </ul>
+              </div><div class="product-glyphs__picker-group">
+                <h5 class="product-glyphs__picker-groupName h6">Alphabetic Presentation Forms</h5>
+                <ul class="product-glyphs__picker-list" style="font-family: var(--pagefont-family); font-weight: 360; font-style: normal; font-variation-settings: &quot;wght&quot; 360;">
+                  <li class="product-glyphs__picker-item" data-name="fi">
+                      <span>ﬁ</span>
+                    </li><li class="product-glyphs__picker-item" data-name="fl">
+                      <span>ﬂ</span>
+                    </li>
+                </ul>
+              </div>
+          </div>
+        </div>
+      </div>
+      <div class="product-glyphs__right-col">
+        <div class="product-glyphs__header">
+          <h4 class="product-glyphs__title">Glyphs set overview</h4>
+        </div>
+        <div class="product-glyphs__stickyContainer">
+          <div class="product-glyphs__variantsSelect">
+            <div class="selector-wrapper">
+              <select class="peer select--small">
+                <option value="Extralight">Extralight</option><option value="Light">Light</option><option value="Regular">Regular</option><option value="Medium">Medium</option><option value="Semibold">Semibold</option><option value="Bold">Bold</option><option value="Extrabold">Extrabold</option><option value="Black">Black</option><option value="Extralight Italic">Extralight Italic</option><option value="Light Italic">Light Italic</option><option value="Italic">Italic</option><option value="Medium Italic">Medium Italic</option><option value="Semibold Italic">Semibold Italic</option><option value="Bold Italic">Bold Italic</option><option value="Extrabold Italic">Extrabold Italic</option><option value="Black Italic">Black Italic</option>
+              </select>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewbox="0 0 24 24" stroke-width="2" stroke="currentColor" class="size-6">
+  <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 13.5 12 21m0 0-7.5-7.5M12 21V3"></path>
+</svg>
+
+            </div>
+          </div>
+          <div class="product-glyphs__glyph-container">
+            <div class="p-cluster p-cluster--space-between">
+              <h5 class="product-glyphs__glyph-title h6">Glyphs View</h5>
+              <span class="product-glyphs__glyph-unicode h6">U+0041 (2)</span>
+            </div>
+            <div class="product-glyphs__glyph-figure-container p-card">
+              <figure class="product-glyphs__glyph-figure">
+                <canvas class="product-glyphs__glyph-bg" width="763" height="763" style="width: 763.172px; height: 763.172px;"></canvas>
+                <canvas class="product-glyphs__glyph-charVariable" width="763" height="763" style="width: 763.172px; height: 763.172px;"></canvas>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</section><section id="shopify-section-template--28150241427759__product_microsite_banner" class="shopify-section section image-banner">
+
+
+
+
+
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_gallery_images_7qtHKX" class="shopify-section section product-gallery-images">
+
+
+
+
+  <div class="section-margin">
+    <div class="u-wrapper">
+      <div class="p-grid p-grid--4col">
+        
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-5 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-6.jpg" alt="" width="1440" height="1581" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-6 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-7.jpg" alt="" width="1440" height="1761" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_features" class="shopify-section section product-features">
+
+
+  <div id="features" class="section-margin u-appear visible" data-toc-title="Features" data-toc-target="features">
+    <div class="u-wrapper">
+      <div class="product-features__header p-cluster">
+        <h4 class="product-features__title h6">Migra's Features</h4>
+      </div>
+
+      <div class="product-features__container p-grid p-grid--4col">
+        
+          
+          
+          <div id="product-feature-migra-dlig-uc" class="product-features__feature p-card" style="--feature-col-span: 4;">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Discretionary ligatures UC
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__onoff product-features__onoff--off">
+                  THE WWW FF FT ME NN PP
+                </div>
+                <div class="product-features__onoff product-features__onoff--on" style="font-feature-settings: &#x27;dlig&#x27; on;">
+                  THE WWW FF FT ME NN PP
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-migra-dlig-lc" class="product-features__feature p-card" style="--feature-col-span: 4;">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Discretionary ligatures LC
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__onoff product-features__onoff--off">
+                  fj ft fu gf tf tt
+                </div>
+                <div class="product-features__onoff product-features__onoff--on" style="font-feature-settings: &#x27;dlig&#x27; on;">
+                  fj ft fu gf tf tt
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-migra-stylistic-set" class="product-features__feature p-card" style="--feature-col-span: 1;}">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Alternate J
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__feature-comp product-features__feature-comp--off">
+                  J</div>
+                <div class="product-features__feature-comp-arrow">→</div>
+                <div class="product-features__feature-comp" style="font-feature-settings: &#x27;ss01&#x27; on;">
+                  J
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-migra-italic-stylistic-set" class="product-features__feature p-card" style="--feature-col-span: 3;}">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Alternate J g y
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__feature-comp product-features__feature-comp--off">
+                  J g y</div>
+                <div class="product-features__feature-comp-arrow">→</div>
+                <div class="product-features__feature-comp" style="font-feature-settings: &#x27;ss01&#x27; on;">
+                  J g y
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-all-standard-ligatures" class="product-features__feature p-card" style="--feature-col-span: 4;">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Standard ligatures
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__onoff product-features__onoff--off" style="font-feature-settings: &#x27;liga&#x27; off;">
+                  fi ff ffi fl ffl
+                </div>
+                <div class="product-features__onoff product-features__onoff--on">
+                  fi ff ffi fl ffl
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-all-small-caps" class="product-features__feature p-card" style="--feature-col-span: 4;">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Small caps
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__onoff product-features__onoff--off">
+                  Pangram
+                </div>
+                <div class="product-features__onoff product-features__onoff--on" style="font-feature-settings: &#x27;smcp&#x27; on;">
+                  Pangram
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-all-case-sensitive-forms" class="product-features__feature p-card" style="--feature-col-span: 4;">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Case sensitive forms
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__onoff product-features__onoff--off">
+                  {[(OH-@11:11!)]}
+                </div>
+                <div class="product-features__onoff product-features__onoff--on" style="font-feature-settings: &#x27;case&#x27; on;">
+                  {[(OH-@11:11!)]}
+                </div>
+              
+            </div>
+          </div>
+        
+          
+          
+          <div id="product-feature-all-old-style-figures" class="product-features__feature p-card" style="--feature-col-span: 3;}">
+            <div class="product-features__feature-badge">
+              <span class="badge badge--small badge--red">
+                Old style figures
+              </span>
+            </div>
+            <div class="u-font product-features__feature-content">
+              
+                <div class="product-features__onoff product-features__onoff--off">
+                  0123456789
+                </div>
+                <div class="product-features__onoff product-features__onoff--on" style="font-feature-settings: &#x27;onum&#x27; on;">
+                  0123456789
+                </div>
+              
+            </div>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_gallery_images_te4TMh" class="shopify-section section product-gallery-images">
+
+
+
+
+  <div class="section-margin">
+    <div class="u-wrapper">
+      <div class="p-grid p-grid--4col">
+        
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-7 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-8.jpg" alt="" width="1440" height="1200" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+    
+    
+      
+        
+      <div class="grid__item u-appear u-delay-8 visible" style="grid-column-start:auto; grid-column-end:span 2; align-self: start;">
+        <div class="product-gallery-images__image">
+          <img src="/migra-assets/Migra-9.jpg" alt="" width="1440" height="1695" loading="eager" sizes="50vw" fetchpriority="high">
+        </div>
+      </div>
+      
+    
+  
+
+      </div>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_infos" class="shopify-section section product-infos">
+
+<div id="infos" class="product-infos__container section-margin" data-toc-title="Infos" data-toc-target="infos">
+  
+    <div class="product-infos__description u-appear visible">
+      <div class="u-wrapper">
+        <div class="p-card">
+          
+            <h2 class="product-infos__description-subtitle">Sharp as a Wingtip.</h2>
+          
+          <div class="product-infos__description-text">
+            <p>Migra is a spiky serif typeface inspired by the features in migratory birds. Its weights span from an austere and elegant light cut to a hawkish and powerful black one. Packed with a set of even more gestural Italics and sundry special ligatures, this typeface is guaranteed to add sparkle and grace to any of your designs.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  
+
+  
+
+  <div class="product-infos__infos">
+    <div class="u-wrapper">
+      <div class="product-infos__infos-grid">
+        
+          <div class="product-infos__designers tall u-appear visible">
+            <div class="p-card p-card--primary">
+              <h4 class="h6 product-infos__box-title">
+                Designer
+              </h4>
+              <ul role="list">
+                
+                  <li>
+                    
+                      <a href="https://instagram.com/morula_type" class="link" target="_blank">Valerio Monopoli</a>
+                    
+                  </li>
+                
+              </ul>
+            </div>
+          </div>
+        
+        
+        <div class="product-infos__categories u-appear u-delay-2 visible">
+          <div class="p-card">
+            <h4 class="h6 product-infos__box-title">Categories</h4>
+            <ul role="list">
+              
+                <li class="h3">Display</li>
+              
+                <li class="h3">Expressive</li>
+              
+                <li class="h3">Serif</li>
+              
+                <li class="h3">Variable</li>
+              
+            </ul>
+          </div>
+        </div>
+        <div class="product-infos__styles u-appear u-delay-3 visible">
+          <div class="p-card">
+            
+              <h4 class="h6 product-infos__box-title">Styles</h4>
+              
+                <ul role="list">
+                  <li class="h3">16 Styles</li>
+                </ul>
+              
+              <p class="u-small">16 Styles with 568 Glyphs each<br>Including Italics</p>
+            
+            
+            
+              <h4 class="h6 product-infos__box-title">Version</h4>
+              <p class="h3 product-infos__version">2.00</p>
+            
+            
+              <p class="u-small">Latest update: July 2020</p>
+            
+          </div>
+        </div>
+        <div class="product-infos__formats u-appear u-delay-4 visible">
+          <div class="p-card">
+            <h4 class="h6 product-infos__box-title">Available formats</h4>
+            
+              <p class="h3">OTF, TTF, WOFF, WOFF2</p>
+            
+            <h4 class="h6 product-infos__box-title">Language Support</h4>
+            <p class="u-small">
+              Afrikaans, Basque, Breton, Catalan, Croatian, Czech, Danish, Dutch, English, Estonian, Finnish, French, Gaelic, German, Hungarian, Icelandic, Indonesian, Irish, Italian, Latvian, Lituanian, Norwegian, Polish, Portuguese, Romanian, Saami, Serbian, Slovak, Slovenian, Spanish, Swahili, Swedish, Turkish, (and more)
+            </p>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+</section><section class="shopify-section section product-buy"><div id="buy" class="section-margin u-appear visible" data-toc-title="Licenses" data-toc-target="buy"><div class="u-wrapper"><h2 class="h4">Commercial Licenses</h2><a href="https://pangrampangram.com/products/migra#buy" class="button button--primary button--large">View licenses</a></div></div></section><section id="shopify-section-template--28150241427759__product_subfamilies" class="shopify-section section product-subfamilies">
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_inuse" class="shopify-section section product-inuse">
+
+
+
+
+
+<div class="section-margin u-appear">
+  <div class="u-wrapper">
+    <div class="section__section-header p-cluster p-cluster--space-between">
+      <h2 class="h6">
+        Migra in use
+      </h2>
+
+      
+        <a href="https://pangrampangram.com/blogs/font-in-use/tagged/migra" class="button button--small button--secondary-outline button--subtle">
+          <span>View all using Migra</span>
+        </a>
+      
+    </div>
+  </div>
+  
+
+  <div class="carousel">
+    <div class="swiper swiper-initialized swiper-horizontal swiper-backface-hidden">
+      <div class="swiper-wrapper carousel__swiperWrapper" style="cursor: grab; transition-duration: 1000ms; transform: translate3d(-4916.26px, 0px, 0px);">
+        
+          
+  
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+          
+          
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+          
+          
+        
+      
+    
+      
+      
+        
+        
+          
+          
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+          
+          
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+          
+          
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+          
+          
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+      
+    
+      
+      
+        
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+    
+      
+      
+        
+        
+      
+    
+      
+      
+    
+  
+
+        
+      <div class="swiper-slide carousel__swiperSlide p-card" data-swiper-slide-index="5" style="margin-right: 20px;">
+            <div class="carousel__image">
+              <img src="/migra-assets/cover_e0b632d5-e7c0-46e2-80bc-7572ee28e4be.jpg" width="2000" height="2000">
+            </div>
+            <div class="carousel__content p-stack">
+              <div class="carousel__tags">
+                
+                  
+                  
+                    <div class="badge badge--red">Branding</div>
+                
+                  
+                  
+                
+              </div>
+              <h3 class="carousel__title">Gaspard Premier</h3>
+              <a href="https://pangrampangram.com/blogs/font-in-use/gaspard-premier" class="button button--secondary carousel__button">
+                <span>View project</span>
+              </a>
+            </div>
+          </div><div class="swiper-slide carousel__swiperSlide p-card" data-swiper-slide-index="0" style="margin-right: 20px;">
+            <div class="carousel__image">
+              <img src="/migra-assets/5_5b9cc5df-6d63-451a-8077-fde4ba1c8cce.webp" width="2000" height="2000">
+            </div>
+            <div class="carousel__content p-stack">
+              <div class="carousel__tags">
+                
+                  
+                  
+                
+                  
+                  
+                    <div class="badge badge--red">Print</div>
+                
+              </div>
+              <h3 class="carousel__title">Breathe in</h3>
+              <a href="https://pangrampangram.com/blogs/font-in-use/breathe-in" class="button button--secondary carousel__button">
+                <span>View project</span>
+              </a>
+            </div>
+          </div><div class="swiper-slide carousel__swiperSlide p-card" data-swiper-slide-index="1" style="margin-right: 20px;">
+            <div class="carousel__image">
+              <img src="/migra-assets/Sign_mockup_with_description_and_icons_redim.jpg" width="2000" height="2000">
+            </div>
+            <div class="carousel__content p-stack">
+              <div class="carousel__tags">
+                
+                  
+                  
+                    <div class="badge badge--red">Branding</div>
+                
+                  
+                  
+                
+                  
+                  
+                
+              </div>
+              <h3 class="carousel__title">Studio 9 7/6</h3>
+              <a href="https://pangrampangram.com/blogs/font-in-use/studio-9-7-6" class="button button--secondary carousel__button">
+                <span>View project</span>
+              </a>
+            </div>
+          </div><div class="swiper-slide carousel__swiperSlide p-card swiper-slide-prev" data-swiper-slide-index="2" style="margin-right: 20px;">
+            <div class="carousel__image">
+              <img src="/migra-assets/myum_001.jpg" width="2000" height="2000">
+            </div>
+            <div class="carousel__content p-stack">
+              <div class="carousel__tags">
+                
+                  
+                  
+                
+                  
+                  
+                    <div class="badge badge--red">Branding</div>
+                
+                  
+                  
+                
+                  
+                  
+                    <div class="badge badge--red">Packaging</div>
+                
+                  
+                  
+                
+              </div>
+              <h3 class="carousel__title">Myum !</h3>
+              <a href="https://pangrampangram.com/blogs/font-in-use/myum" class="button button--secondary carousel__button">
+                <span>View project</span>
+              </a>
+            </div>
+          </div><div class="swiper-slide carousel__swiperSlide p-card swiper-slide-active" data-swiper-slide-index="3" style="margin-right: 20px;">
+            <div class="carousel__image">
+              <img src="/migra-assets/COVER_4b108ee8-9a30-4659-9816-b0b1f230ff3e.jpg" width="2000" height="2000">
+            </div>
+            <div class="carousel__content p-stack">
+              <div class="carousel__tags">
+                
+                  
+                  
+                    <div class="badge badge--red">Branding</div>
+                
+                  
+                  
+                
+                  
+                  
+                    <div class="badge badge--red">Packaging</div>
+                
+              </div>
+              <h3 class="carousel__title">Teixinha</h3>
+              <a href="https://pangrampangram.com/blogs/font-in-use/teixinha" class="button button--secondary carousel__button">
+                <span>View project</span>
+              </a>
+            </div>
+          </div><div class="swiper-slide carousel__swiperSlide p-card swiper-slide-next" data-swiper-slide-index="4" style="margin-right: 20px;">
+            <div class="carousel__image">
+              <img src="/migra-assets/4B_bef245e9-4573-4ff1-9ebb-e75f336235f5_1.jpg" width="2000" height="2000">
+            </div>
+            <div class="carousel__content p-stack">
+              <div class="carousel__tags">
+                
+                  
+                  
+                    <div class="badge badge--red">Branding</div>
+                
+                  
+                  
+                    <div class="badge badge--red">Event</div>
+                
+                  
+                  
+                
+              </div>
+              <h3 class="carousel__title">National Museum in Gdańsk</h3>
+              <a href="https://pangrampangram.com/blogs/font-in-use/national-museum-in-gdansk" class="button button--secondary carousel__button">
+                <span>View project</span>
+              </a>
+            </div>
+          </div></div>
+      <div class="swiper-pagination-container carousel__paginationContainer">
+        <div class="swiper-pagination carousel__pagination swiper-pagination-clickable swiper-pagination-bullets swiper-pagination-horizontal"><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet swiper-pagination-bullet-active"></span><span class="swiper-pagination-bullet"></span><span class="swiper-pagination-bullet"></span></div>
+      </div>
+    </div>
+  </div>
+
+  
+</div>
+
+
+</section><section id="shopify-section-template--28150241427759__product_pairings" class="shopify-section section product-pairings">
+
+
+  <div id="pairings" class="section-margin" data-toc-title="Pairings" data-toc-target="pairings">
+    <div class="u-wrapper">
+      <div class="section__section-header p-cluster p-cluster--space-between u-appear">
+        
+          <h2 class="h6">Migra pairs well with these typefaces.</h2>
+        
+
+        <a href="https://pangrampangram.com/collections/fonts" class="button button--small button--secondary-outline">
+          <span>View all fonts</span>
+        </a>
+      </div>
+      <ul role="list" class="collection__products p-grid p-grid--4col">
+        
+          <li id="Slide-template--28150241427759__product_pairings-1" class="grid__item u-appear u-delay-0">
+            
+
+
+
+
+
+<div class="card-product  ">
+    <a href="https://pangrampangram.com/products/neue-montreal" id="CardLink-template--28150241427759__product_pairings-4750873133110" class="full-unstyled-link p-card p-stack" aria-labelledby="CardLink-template--28150241427759__product_pairings-4750873133110 Badge-template--28150241427759__product_pairings-4750873133110">
+      <div class="card-product__header">
+        <div class="card-product__header-left">
+          <h3 class="h4 card__title" id="title-template--28150241427759__product_pairings-4750873133110">
+            
+              Neue Montreal
+
+          </h3>
+          <div class="card-product__description">
+            36 styles + Variable cut<br>Including Italics &amp; Text
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="p-custom-font card-product__content" data-font-family="neue-montreal-semibold" data-font-weight="600" data-font-style="normal" data-font-variation-settings="ital:0.00" style="--rendered-font-family: &#x27;neue-montreal-semibold&#x27;; --rendered-font-weight: 600; --rendered-font-style: normal; --rendered-font-size-adjust: 1; --rendered-font-variation-settings: &quot;ital&quot; 0.00;">
+        
+
+<div class="loading__spinner"></div>
+
+        <div class="card-product__content-default">
+          <div class="card-product__aa p-custom-font__text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <text y="100%">
+                Aa
+              </text>
+            </svg>
+          </div>
+          <div class="card-product__abc p-custom-font__text">
+            AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+          </div>
+        </div>
+        <div class="card-product__content-hover">
+          <div class="card-product__pangram">
+            <span class="p-custom-font__text">Jackie will budget for the most expensive zoology equipment.</span>
+          </div>
+
+          <button class="card-product__check button button--secondary-inverted button--full-width">
+            <span>Check it out</span>
+          </button>
+        </div>
+      </div>
+    </a>
+
+    
+      
+        <div class="card__badge">
+          <span id="Badge-template--28150241427759__product_pairings-4750873133110" class="badge badge-top-right badge--yellow">
+            Update
+          </span>
+        </div>
+      
+    
+  </div>
+          </li>
+          <li id="Slide-template--28150241427759__product_pairings-2" class="grid__item u-appear u-delay-1">
+            
+
+
+
+
+
+<div class="card-product  ">
+    <a href="https://pangrampangram.com/products/editorial-new" id="CardLink-template--28150241427759__product_pairings-4750871101494" class="full-unstyled-link p-card p-stack" aria-labelledby="CardLink-template--28150241427759__product_pairings-4750871101494 Badge-template--28150241427759__product_pairings-4750871101494">
+      <div class="card-product__header">
+        <div class="card-product__header-left">
+          <h3 class="h4 card__title" id="title-template--28150241427759__product_pairings-4750871101494">
+            
+              Editorial New
+
+          </h3>
+          <div class="card-product__description">
+            16 styles + Variable cut<br>Including Italics
+          </div>
+        </div>
+        
+      </div>
+
+      <div class="p-custom-font card-product__content" data-font-family="editorial-new-light" data-font-weight="300" data-font-style="normal" style="--rendered-font-family: &#x27;editorial-new-light&#x27;; --rendered-font-weight: 300; --rendered-font-style: normal; --rendered-font-size-adjust: 1;">
+        
+
+<div class="loading__spinner"></div>
+
+        <div class="card-product__content-default">
+          <div class="card-product__aa p-custom-font__text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <text y="100%">
+                Aa
+              </text>
+            </svg>
+          </div>
+          <div class="card-product__abc p-custom-font__text">
+            AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+          </div>
+        </div>
+        <div class="card-product__content-hover">
+          <div class="card-product__pangram">
+            <span class="p-custom-font__text">In Baghdad, a quail gawked at a camel playing sexy lo-fi Peruvian jazz.</span>
+          </div>
+
+          <button class="card-product__check button button--secondary-inverted button--full-width">
+            <span>Check it out</span>
+          </button>
+        </div>
+      </div>
+    </a>
+
+    
+      
+    
+  </div>
+          </li>
+          <li id="Slide-template--28150241427759__product_pairings-3" class="grid__item u-appear u-delay-2">
+            
+
+
+
+
+
+<div class="card-product  ">
+    <a href="https://pangrampangram.com/products/pangram-sans-rounded" id="CardLink-template--28150241427759__product_pairings-6584741822518" class="full-unstyled-link p-card p-stack" aria-labelledby="CardLink-template--28150241427759__product_pairings-6584741822518 Badge-template--28150241427759__product_pairings-6584741822518">
+      <div class="card-product__header">
+        <div class="card-product__header-left">
+          <h3 class="h4 card__title" id="title-template--28150241427759__product_pairings-6584741822518">
+            
+              Pangram Sans Rounded
+ Collection
+          </h3>
+          <div class="card-product__description">
+            144 Styles + Variable Cut<br>Including Italics and Cyrillic Support
+          </div>
+        </div>
+        
+          <div class="card-product__header-right">
+            <svg class="icon-family" width="26" height="28" viewbox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M26 28H6V25H3V22H0V0H20V3H23V6H26V28ZM7 27H25V7H23V25H7V27ZM22 4H20V11V22H4V24H22V4ZM19 1H1V21H19V1Z" fill="currentColor"></path>
+  <path d="M6.216 10.42H8.112L11.376 19H9.36L8.748 17.104H5.568L4.956 19H2.976L6.216 10.42ZM8.304 15.664L7.176 12.124H7.152L6.024 15.664H8.304ZM13.4714 19.18C12.8634 19.18 12.3794 19.02 12.0194 18.7C11.6674 18.372 11.4914 17.94 11.4914 17.404C11.4914 16.98 11.5914 16.636 11.7914 16.372C11.9994 16.1 12.2794 15.888 12.6314 15.736C12.9834 15.584 13.4154 15.456 13.9274 15.352C13.9914 15.336 14.0834 15.32 14.2034 15.304C14.5074 15.24 14.7434 15.18 14.9114 15.124C15.0794 15.068 15.2194 14.992 15.3314 14.896C15.4514 14.792 15.5114 14.656 15.5114 14.488C15.5114 14.28 15.4354 14.12 15.2834 14.008C15.1314 13.888 14.8914 13.828 14.5634 13.828C14.2914 13.828 14.0674 13.864 13.8914 13.936C13.7154 14 13.5834 14.108 13.4954 14.26C13.4154 14.404 13.3634 14.592 13.3394 14.824H11.7554C11.7874 14.184 12.0394 13.664 12.5114 13.264C12.9914 12.864 13.6994 12.664 14.6354 12.664C15.4354 12.664 16.0474 12.852 16.4714 13.228C16.8954 13.596 17.1074 14.204 17.1074 15.052V17.596C17.1074 17.788 17.1234 17.928 17.1554 18.016C17.1954 18.096 17.2634 18.136 17.3594 18.136C17.4154 18.128 17.4674 18.124 17.5154 18.124V18.964C17.1874 19.028 16.8914 19.06 16.6274 19.06C16.2834 19.06 16.0274 18.992 15.8594 18.856C15.6914 18.72 15.5874 18.504 15.5474 18.208H15.5234C15.2994 18.512 15.0114 18.752 14.6594 18.928C14.3074 19.096 13.9114 19.18 13.4714 19.18ZM14.0714 18.004C14.3594 18.004 14.6114 17.944 14.8274 17.824C15.0514 17.696 15.2194 17.524 15.3314 17.308C15.4514 17.084 15.5114 16.832 15.5114 16.552V15.904C15.4074 15.96 15.2554 16.016 15.0554 16.072C14.8554 16.128 14.6234 16.188 14.3594 16.252C14.0714 16.308 13.8434 16.384 13.6754 16.48C13.5074 16.568 13.3834 16.676 13.3034 16.804C13.2234 16.924 13.1834 17.072 13.1834 17.248C13.1834 17.496 13.2554 17.684 13.3994 17.812C13.5514 17.94 13.7754 18.004 14.0714 18.004Z" fill="currentColor"></path>
+</svg>
+
+          </div>
+        
+      </div>
+
+      <div class="p-custom-font card-product__content" data-font-family="pangram-sans-rounded-condensed-semibold" data-font-weight="620" data-font-style="normal" data-font-variation-settings="wdth:420;ital:100" style="--rendered-font-family: &#x27;pangram-sans-rounded-condensed-semibold&#x27;; --rendered-font-weight: 620; --rendered-font-style: normal; --rendered-font-size-adjust: 1; --rendered-font-variation-settings: &quot;wdth&quot; 420, &quot;ital&quot; 100;">
+        
+
+<div class="loading__spinner"></div>
+
+        <div class="card-product__content-default">
+          <div class="card-product__aa p-custom-font__text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <text y="100%">
+                Aa
+              </text>
+            </svg>
+          </div>
+          <div class="card-product__abc p-custom-font__text">
+            AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+          </div>
+        </div>
+        <div class="card-product__content-hover">
+          <div class="card-product__pangram">
+            <span class="p-custom-font__text">The quick brown fox jumps over the lazy dog.</span>
+          </div>
+
+          <button class="card-product__check button button--secondary-inverted button--full-width">
+            <span>Check it out</span>
+          </button>
+        </div>
+      </div>
+    </a>
+
+    
+      
+    
+  </div>
+          </li>
+          <li id="Slide-template--28150241427759__product_pairings-4" class="grid__item u-appear u-delay-3">
+            
+
+
+
+
+
+<div class="card-product  ">
+    <a href="https://pangrampangram.com/products/pangram-sans" id="CardLink-template--28150241427759__product_pairings-4750872641590" class="full-unstyled-link p-card p-stack" aria-labelledby="CardLink-template--28150241427759__product_pairings-4750872641590 Badge-template--28150241427759__product_pairings-4750872641590">
+      <div class="card-product__header">
+        <div class="card-product__header-left">
+          <h3 class="h4 card__title" id="title-template--28150241427759__product_pairings-4750872641590">
+            
+              Pangram Sans
+ Collection
+          </h3>
+          <div class="card-product__description">
+            144 Styles + Variable Cut<br>Including Italics and Cyrillic Support
+          </div>
+        </div>
+        
+          <div class="card-product__header-right">
+            <svg class="icon-family" width="26" height="28" viewbox="0 0 26 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path fill-rule="evenodd" clip-rule="evenodd" d="M26 28H6V25H3V22H0V0H20V3H23V6H26V28ZM7 27H25V7H23V25H7V27ZM22 4H20V11V22H4V24H22V4ZM19 1H1V21H19V1Z" fill="currentColor"></path>
+  <path d="M6.216 10.42H8.112L11.376 19H9.36L8.748 17.104H5.568L4.956 19H2.976L6.216 10.42ZM8.304 15.664L7.176 12.124H7.152L6.024 15.664H8.304ZM13.4714 19.18C12.8634 19.18 12.3794 19.02 12.0194 18.7C11.6674 18.372 11.4914 17.94 11.4914 17.404C11.4914 16.98 11.5914 16.636 11.7914 16.372C11.9994 16.1 12.2794 15.888 12.6314 15.736C12.9834 15.584 13.4154 15.456 13.9274 15.352C13.9914 15.336 14.0834 15.32 14.2034 15.304C14.5074 15.24 14.7434 15.18 14.9114 15.124C15.0794 15.068 15.2194 14.992 15.3314 14.896C15.4514 14.792 15.5114 14.656 15.5114 14.488C15.5114 14.28 15.4354 14.12 15.2834 14.008C15.1314 13.888 14.8914 13.828 14.5634 13.828C14.2914 13.828 14.0674 13.864 13.8914 13.936C13.7154 14 13.5834 14.108 13.4954 14.26C13.4154 14.404 13.3634 14.592 13.3394 14.824H11.7554C11.7874 14.184 12.0394 13.664 12.5114 13.264C12.9914 12.864 13.6994 12.664 14.6354 12.664C15.4354 12.664 16.0474 12.852 16.4714 13.228C16.8954 13.596 17.1074 14.204 17.1074 15.052V17.596C17.1074 17.788 17.1234 17.928 17.1554 18.016C17.1954 18.096 17.2634 18.136 17.3594 18.136C17.4154 18.128 17.4674 18.124 17.5154 18.124V18.964C17.1874 19.028 16.8914 19.06 16.6274 19.06C16.2834 19.06 16.0274 18.992 15.8594 18.856C15.6914 18.72 15.5874 18.504 15.5474 18.208H15.5234C15.2994 18.512 15.0114 18.752 14.6594 18.928C14.3074 19.096 13.9114 19.18 13.4714 19.18ZM14.0714 18.004C14.3594 18.004 14.6114 17.944 14.8274 17.824C15.0514 17.696 15.2194 17.524 15.3314 17.308C15.4514 17.084 15.5114 16.832 15.5114 16.552V15.904C15.4074 15.96 15.2554 16.016 15.0554 16.072C14.8554 16.128 14.6234 16.188 14.3594 16.252C14.0714 16.308 13.8434 16.384 13.6754 16.48C13.5074 16.568 13.3834 16.676 13.3034 16.804C13.2234 16.924 13.1834 17.072 13.1834 17.248C13.1834 17.496 13.2554 17.684 13.3994 17.812C13.5514 17.94 13.7754 18.004 14.0714 18.004Z" fill="currentColor"></path>
+</svg>
+
+          </div>
+        
+      </div>
+
+      <div class="p-custom-font card-product__content" data-font-family="pangram-sans-condensed-semibold" data-font-weight="620" data-font-style="normal" data-font-variation-settings="ital:100" style="--rendered-font-family: &#x27;pangram-sans-condensed-semibold&#x27;; --rendered-font-weight: 620; --rendered-font-style: normal; --rendered-font-size-adjust: 1; --rendered-font-variation-settings: &quot;ital&quot; 100;">
+        
+
+<div class="loading__spinner"></div>
+
+        <div class="card-product__content-default">
+          <div class="card-product__aa p-custom-font__text">
+            <svg xmlns="http://www.w3.org/2000/svg" width="200" height="200">
+              <text y="100%">
+                Aa
+              </text>
+            </svg>
+          </div>
+          <div class="card-product__abc p-custom-font__text">
+            AaBbCcDdEeFfGgHhIiJjKkLlMmNnOoPpQqRrSsTtUuVvWwXxYyZz
+          </div>
+        </div>
+        <div class="card-product__content-hover">
+          <div class="card-product__pangram">
+            <span class="p-custom-font__text">Six javelins thrown by the quick savages whizzed forty paces beyond the mark.</span>
+          </div>
+
+          <button class="card-product__check button button--secondary-inverted button--full-width">
+            <span>Check it out</span>
+          </button>
+        </div>
+      </div>
+    </a>
+
+    
+      
+    
+  </div>
+          </li></ul>
+    </div>
+  </div>
+
+
+
+</section><section id="shopify-section-template--28150241427759__product_early-access-toast" class="shopify-section section">
+
+
+
+
+</section>
+    </main><footer class="footer u-appear">
+  <div class="footer__inner u-wrapper">
+    <div class="p-card">
+      
+      <div class="footer__title">
+        <img src="/migra-assets/ppfoundry.svg" width="594" height="69" alt="Pangram Pangram Foundry">
+      </div>
+
+      <div class="footer__grid">
+        <div class="footer__grid-allfonts">
+          <div class="h6">All Fonts</div>
+          
+          
+          
+          <ul role="list">
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/stylo">Stylo</a>
+            </li>
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/altera">Altera</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-gstaad">Neue Gstaad</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/palma">Palma</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-york">Neue York</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/frama">Frama</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/kyoto">Kyoto</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/watch">Watch</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/museum">Museum</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/model">Model</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/lettra-mono">Lettra Mono</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/valve">Valve</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-corp">Neue Corp</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/editorial-sans">Editorial Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/playground">Playground</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/nikkei">Nikkei</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/gatwick">Gatwick</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/talisman">Talisman</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-grotesk-mono">Right Grotesk Mono</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-serif-mono">Right Serif Mono</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/pangaia">Pangaia</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-montreal-mono">Neue Montreal Mono</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/hatton">Hatton</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/air">Air</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/editorial-old">Editorial Old</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/fragment">Fragment</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-montreal-arabic">Neue Montreal Arabic</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-didone">Right Didone</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-serif">Right Serif</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-slab">Right Slab</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/acma">Acma</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/writer">Writer</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/telegraf">Telegraf</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-machina-collection">Neue Machina</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/mori">Mori</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-sans">Right Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/formula">Formula</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/rader">Rader</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-montreal">Neue Montreal</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/neue-world">Neue World</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/radio-grotesk">Radio Grotesk</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/eiko">Eiko</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/pangram-sans">Pangram Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/editorial-new">Editorial New</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/migra">Migra</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/pangram-sans-rounded">Pangram Sans Rounded</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/agrandir">Agrandir</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-gothic">Right Gothic</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/supply">Supply</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/monument">Monument</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/right-grotesk">Right Grotesk</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/fraktion">Fraktion</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/bitmap-fonts">Bitmap Font Pack</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/object-sans">Object Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/cirka">Cirka</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/grafier">Grafier</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/gosha-sans">Gosha Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/woodland">Woodland</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/fuji-sans">Fuji Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/stellar-sans">Stellar Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/pier-sans">Pier Sans</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/charlevoix-pro">Charlevoix Pro</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/casa-stencil">Casa Stencil</a>
+            </li>
+
+            <li>
+              <a class="link" href="https://pangrampangram.com/products/chronos-serif">Chronos Serif</a>
+            </li>
+          </ul>
+        </div>
+
+        <div class="footer__grid-submenu1">
+          <div class="h6">Support</div>
+          <ul role="list">
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/contact-us" class="link">
+                  Contact us
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/faq#font-licensing" class="link">
+                  Font Licenses
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/faq#free-fonts-and-personal-use" class="link">
+                  Free To Try
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/faq" class="link">
+                  FAQs
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/eula" target="_blank" class="link">
+                  EULA
+                </a>
+              </li>
+            
+          </ul>
+          <div class="h6">
+            <a href="https://pangrampangram.com/pages/about-us" class="link">About us</a>
+          </div>
+          <ul role="list">
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/about-us#intro" class="link">
+                  Expertise
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/about-us#clients" class="link">
+                  Clients
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/pages/about-us#team" class="link">
+                  Team
+                </a>
+              </li>
+            
+          </ul>
+          <div class="h6">Follow us</div>
+          <ul role="list">
+            
+              <li>
+                <a href="https://www.instagram.com/pangram.pangram/" target="_blank" class="link">
+                  Instagram
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://x.com/pangrampangram_" target="_blank" class="link">
+                  Twitter
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://www.youtube.com/@pangrampangramfoundry7892" target="_blank" class="link">
+                  YouTube
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+        <div class="footer__grid-submenu2">
+          <div class="h6">More PP®F</div>
+          <ul role="list">
+            
+              
+                <li>
+                  <a href="https://pangrampangram.com/collections/fonts" class="link">
+                    All Fonts
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  <a href="https://pangrampangram.com/collections/early-access" class="link">
+                    Early access
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  <a href="https://pangrampangram.com/products/fsp" class="link">
+                    Font Starter Pack
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  <a href="https://pangrampangram.com/blogs/font-in-use" class="link">
+                    Font in use
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  <a href="https://pangrampangram.com/blogs/journal" target="_blank" class="link">
+                    Academy
+                  </a>
+                </li>
+              
+            
+              
+                <li>
+                  <a href="https://pangrampangram.com/pages/about-us" class="link">
+                    About Us
+                  </a>
+                </li>
+              
+            
+          </ul>
+          <div class="h6">From the Lab</div>
+          <ul role="list">
+            
+              <li>
+                <a href="https://www.instagram.com/lab.pangrampangram" target="_blank" class="link">
+                  Inspiration
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://open.spotify.com/playlist/4OhzmCJrrvbmibukHpExOb?si=1c22ebde7dc04c7a" target="_blank" class="link">
+                  Latest Playlist
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+        <div class="footer__grid-submenu3">
+          <div class="h6">Microsites</div>
+          <ul role="list">
+            
+              <li>
+                <a href="https://pp-stylo.com/" target="_blank" class="link">
+                  Stylo
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pp-altera.com/" target="_blank" class="link">
+                  Altera
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://neuemontreal.com/" target="_blank" class="link">
+                  Neue Montreal
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pp-frama.com/" target="_blank" class="link">
+                  Frama
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pp-fragment.com/" target="_blank" class="link">
+                  Fragment
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://editorialnew.com/" target="_blank" class="link">
+                  Editorial New
+                </a>
+              </li>
+            
+          </ul>
+          <div class="h6">Powered by us</div>
+          <ul role="list">
+            
+              <li>
+                <a href="https://off-type.com/" target="_blank" class="link">
+                  Off Type Foundry
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangramplayground.com/" target="_blank" class="link">
+                  Playground Goods
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://pangrampangram.com/products/fsp" target="_blank" class="link">
+                  Font Starter Pack
+                </a>
+              </li>
+            
+              <li>
+                <a href="https://typetrials.com/" target="_blank" class="link">
+                  TypeTrials®
+                </a>
+              </li>
+            
+          </ul>
+        </div>
+        <div class="footer__grid-submenu4">
+          <div class="h6">Account</div>
+          <ul role="list">
+            <li>
+              <a href="https://pangrampangram.com/account" class="link">
+                
+                  Login
+                
+              </a>
+            </li>
+          </ul>
+          <div class="h6">
+            <a href="https://pangrampangram.com/cart" class="link link--cart">Cart<sup>0</sup></a>
+          </div>
+
+          
+            <div class="h6">
+              
+            </div>
+          
+        </div>
+
+        <div class="footer__grid-newsletter">
+          <div class="h6">Don't miss a beat</div>
+          <p>Subscribe to our newsletter to stay in touch with the latest.</p>
+          
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <div class="footer__logos">
+          <div class="footer__logo">
+            <svg role="img">
+              <use xlink:href="#payment_applepay"></use>
+            </svg>
+          </div>
+          <div class="footer__logo">
+            <svg role="img">
+              <use xlink:href="#payment_paypal"></use>
+            </svg>
+          </div>
+          <div class="footer__logo">
+            <svg role="img">
+              <use xlink:href="#payment_mastercard"></use>
+            </svg>
+          </div>
+          <div class="footer__logo">
+            <svg role="img">
+              <use xlink:href="#payment_visa"></use>
+            </svg>
+          </div>
+        </div>
+        <div class="footer__copyright">
+          
+          <div class="h6">Copyright © 2018 – 2026. All rights reserved.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer__footer">
+      <div class="footer__backtop">
+        <a href="https://pangrampangram.com/products/migra#" class="link h6">↑ Back to top</a>
+      </div>
+      <div class="footer__foundry">Pangram Pangram® Foundry</div>
+      <div class="footer__credits">
+        Created by
+        <a class="link" href="https://www.instagram.com/matdesjardins/">Mat Desjardins</a> and
+        <a href="https://pangrampangram.com/pages/about-us#team" class="link">the team</a>.
+      </div>
+    </div>
+  </div>
+</footer></body></html>
