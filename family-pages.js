@@ -400,7 +400,8 @@ function setupFamily(key, family) {
       if (!request.signal.aborted) status.textContent = "Chưa mở được kiểu chữ này.";
     }
   }
-  const initial = family.previewStyles ? styles.findIndex(face => face.name === "Regular") : family.trial[0].index;
+  const initialName = selector.dataset.initialStyle || "Regular";
+  const initial = family.previewStyles ? styles.findIndex(face => face.name === initialName) : family.trial[0].index;
   selector.value = String(Math.max(0, initial));
   selector.addEventListener("change", render);
   const specimenObserver = new IntersectionObserver(entries => {
@@ -411,8 +412,21 @@ function setupFamily(key, family) {
     }
   }, {rootMargin:"180px"});
   for (const control of document.querySelectorAll("[data-specimen-style]")) {
-    const text = control.closest(".xfvn-extra-sampler").querySelector("[data-specimen-text]");
-    control.value = selector.value;
+    const card = control.closest(".xfvn-extra-sampler");
+    const text = card.querySelector("[data-specimen-text]");
+    const preset = styles.findIndex(face => face.name === control.dataset.specimenStyle);
+    control.value = preset >= 0 ? String(preset) : selector.value;
+    for (const [name, property, value] of [
+      ["size", "--specimen-size", value => String(value)],
+      ["leading", "--specimen-leading", value => String(value / 10)],
+      ["spacing", "--specimen-spacing", value => value / 1000 + "em"],
+    ]) {
+      const slider = card.querySelector("[data-specimen-" + name + "]");
+      slider?.addEventListener("input", () => {
+        slider.nextElementSibling.value = slider.value;
+        card.style.setProperty(property, value(Number(slider.value)));
+      });
+    }
     let request;
     control.addEventListener("change", async () => {
       request?.abort();
@@ -438,7 +452,6 @@ function setupFamily(key, family) {
   ]) {
     const slider = $("#sample-" + id);
     const field = $("#" + id + "-output");
-    if (id === "size" && matchMedia("(max-width: 640px)").matches) slider.value = field.value = 46;
     const update = (input) => {
       const value = Math.max(Number(slider.min), Math.min(Number(slider.max), Number(input.value)));
       slider.value = field.value = value;
@@ -446,6 +459,15 @@ function setupFamily(key, family) {
     };
     slider.addEventListener("input", () => update(slider));
     field.addEventListener("change", () => update(field));
+  }
+  for (const [id, active] of [
+    ["variable", styles.some(face => family.profiles[face.profile].axes.length)],
+    ["features", styles.some(face => family.profiles[face.profile].features.length)],
+  ]) {
+    if (!active) {
+      document.getElementById(id).hidden = true;
+      document.querySelector('.xfvn-header-primary a[href="#' + id + '"]')?.remove();
+    }
   }
   trial.addEventListener("click", async () => {
     trial.disabled = true;

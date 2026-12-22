@@ -15,7 +15,7 @@
 <nav class="xfvn-header-primary" aria-label="Điều hướng"><a class="header__nav_link link" href="#styles">Styles</a><a class="header__nav_link link" href="#sampler">Sampler</a><a class="header__nav_link link" href="#variable">Variable</a><a class="header__nav_link link" href="#glyphs">Glyphs Set</a><a class="header__nav_link link" href="#features">Features</a><a class="header__nav_link link" href="#infos">Infos</a><a class="header__nav_link link" href="#pairings">Pairings</a></nav>
 <div class="xfvn-header-right"><div class="xfvn-header-actions">
 <button class="button button--small button--secondary-outline" type="button" data-start-trial>Thử chữ</button>
-<a class="button button--small button--primary" href="#checkout">Mua font</a></div><nav class="xfvn-header-tools" aria-label="Công cụ"><button type="button" class="header__nav_link link" data-header-section="Search" aria-label="Search" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+</div><nav class="xfvn-header-tools" aria-label="Công cụ"><button type="button" class="header__nav_link link" data-header-section="Search" aria-label="Search" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <circle cx="8.5" cy="5.5" r="5" stroke="currentColor"></circle>
   <line x1="5.33448" y1="8.87165" x2="0.334483" y2="13.3716" stroke="currentColor"></line>
 </svg></button><button type="button" class="header__nav_link link" data-header-section="Cart" aria-label="Cart" aria-haspopup="dialog"><svg width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,15 +49,15 @@
 <div class="xfvn-section-heading"><h2>XFVN Model Sans style list</h2><span>6 Styles</span></div>
 <div class="xfvn-styles"><div id="family-specimens" class="xfvn-specimen p-card">AaBbCc<br>01234567<br>{(!@#$?&amp;)}</div>
 <div class="xfvn-style-columns"><div><button type="button" class="p-card xfvn-style-row" data-style-index="1"><span>Light</span><small>300</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="5"><span>Medium</span><small>500</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="3"><span>Super</span><small>800</small></button></div><div><button type="button" class="p-card xfvn-style-row" data-style-index="2"><span>Light Italic</span><small>300</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="0"><span>Medium Italic</span><small>500</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="4"><span>Super Italic</span><small>800</small></button></div></div></div></section>
-<section class="shopify-section section product-sampler"><div class="section-margin" id="sampler"><div class="u-wrapper">
-<div class="product-sampler p-card">
+<section class="shopify-section section product-sampler"><div class="section-margin" id="sampler"><div class="u-wrapper xfvn-sampler-grid">
+<div class="product-sampler p-card xfvn-main-sampler" style="--specimen-size:72;--specimen-leading:1.1">
 <div class="product-sampler__top-bar p-cluster">
 <div class="product-sampler__title-container p-cluster">
 <div class="badge badge--red badge--large product-sampler__title">XFVN Model Sans</div>
-<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select id="style-choice" class="peer select--white select--small"><option value="0">Medium Italic</option><option value="1">Light</option><option value="2">Light Italic</option><option value="3">Super</option><option value="4">Super Italic</option><option value="5">Medium</option></select></label>
+<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select id="style-choice" class="peer select--white select--small" data-initial-style=""><option value="0">Medium Italic</option><option value="1">Light</option><option value="2">Light Italic</option><option value="3">Super</option><option value="4">Super Italic</option><option value="5">Medium</option></select></label>
 </div>
 <div class="p-cluster xfvn-sampler-controls">
-<label class="pill-range">Size <input id="sample-size" type="range" min="18" max="180" value="72"><input id="size-output" type="number" min="18" max="180" value="72" aria-label="Size"></label>
+<label class="pill-range">Size <input id="sample-size" type="range" min="11" max="800" value="72"><input id="size-output" type="number" min="11" max="800" value="72" aria-label="Size"></label>
 <label class="pill-range">Leading <input id="sample-leading" type="range" min="5" max="20" value="11"><input id="leading-output" type="number" min="5" max="20" value="11" aria-label="Leading"></label>
 <label class="pill-range">Spacing <input id="sample-spacing" type="range" min="-50" max="100" value="0"><input id="spacing-output" type="number" min="-50" max="100" value="0" aria-label="Spacing"></label>
 </div>
@@ -65,10 +65,11 @@
 <label class="xfvn-visually-hidden" for="family-sample">Nhập chữ để thử</label>
 <div class="product-sampler__rendered"><textarea id="family-sample" class="product-sampler__rendered-text u-font" spellcheck="false">XFVN Model Sans</textarea></div>
 <p id="sample-status" role="status"></p>
-</div><div class="product-sampler p-card xfvn-extra-sampler">
+</div><div class="product-sampler p-card xfvn-extra-sampler" data-specimen-card="2" style="--specimen-size:38;--specimen-leading:1.1">
 <div class="product-sampler__top-bar p-cluster">
 <span class="badge badge--red badge--large product-sampler__title">XFVN Model Sans</span>
-<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select class="select--white select--small" data-specimen-style><option value="0">Medium Italic</option><option value="1">Light</option><option value="2">Light Italic</option><option value="3">Super</option><option value="4">Super Italic</option><option value="5">Medium</option></select></label>
+<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select class="select--white select--small" data-specimen-style=""><option value="0">Medium Italic</option><option value="1">Light</option><option value="2">Light Italic</option><option value="3">Super</option><option value="4">Super Italic</option><option value="5">Medium</option></select></label>
+<div class="p-cluster xfvn-sampler-controls"><label class="pill-range">Size <input data-specimen-size type="range" min="11" max="800" value="38"><output>38</output></label><label class="pill-range">Leading <input data-specimen-leading type="range" min="5" max="20" value="11"><output>11</output></label><label class="pill-range">Spacing <input data-specimen-spacing type="range" min="-50" max="100" value="0"><output>0</output></label></div>
 </div>
 <div class="product-sampler__rendered"><div class="xfvn-extra-text" data-specimen-text contenteditable="plaintext-only"
 role="textbox" aria-multiline="true" aria-label="Mẫu chữ 2" spellcheck="false">Model pays tribute to the world of plastic model kits, drawing inspiration from the iconic Japanese brand Tamiya. Renowned worldwide for its highly detailed and precise assembly kits, Tamiya’s legacy serves as the foundation for this design, celebrating the meticulous art of model-making. The typeface blends nostalgia with modern precision, capturing the essence of the assembly process through its clean, modular forms and mechanical aesthetic. PP Model features a range of four families, from the default Model version to the monospaced variants and experimental Plastic styles. Its design fosters creativity, offering typographic options that embody the concept at varying levels, emulating the connected components of model kits in their forms. In total, the typeface includes 72 fonts, available in both upright and italic styles, featuring extensive Latin support, the Japanese alphabets Hiragana and Katakana, Japanese punctuation, and measurement characters that are rarely found.</div></div></div></div></div></section><section id="variable" class="section-margin u-wrapper xfvn-family-section">
@@ -81,7 +82,7 @@ role="textbox" aria-multiline="true" aria-label="Mẫu chữ 2" spellcheck="fals
 <section id="infos" class="section-margin u-wrapper xfvn-family-section">
 <h2>XFVN Model Sans Infos</h2><dl class="xfvn-family-info"><dt>Categories</dt><dd>Sans Serif, Variable, Geometric, Italics, Japanese</dd>
 <dt>Styles</dt><dd>6</dd><dt>Encoded characters</dt><dd id="glyph-count"></dd></dl></section>
-<section id="checkout" class="section-margin u-wrapper xfvn-family-section">
+<section id="checkout" class="section-margin u-wrapper xfvn-family-section" hidden>
 <h2>Commercial Licenses</h2><p>XFVN Model Sans</p><p>Chưa mở bán family này.</p><button class="button button--primary" type="button" disabled>Thanh toán qua PayPal</button></section>
 <section id="in-use" class="section-margin u-wrapper xfvn-family-section">
 <div class="xfvn-section-heading"><h2>Our fonts in use</h2><a href="/font-in-use">View all</a></div>

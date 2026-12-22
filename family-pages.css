@@ -51,8 +51,13 @@
 .xfvn-project img {display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
 .xfvn-project div {padding:1rem}
 .xfvn-project h3,.xfvn-project p {margin:0;overflow-wrap:anywhere}
-.xfvn-extra-sampler {margin-top:var(--space-s,1rem)}
-.xfvn-extra-text {padding:var(--space-m,1.5rem);font-size:clamp(1.3rem,3vw,2.5rem);line-height:1.25;overflow-wrap:anywhere}
+.xfvn-sampler-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xs,1rem)}
+.xfvn-main-sampler,.xfvn-extra-sampler {min-width:0;container-type:inline-size}
+.xfvn-main-sampler,.xfvn-extra-sampler[data-specimen-card="2"] {grid-column:1/-1}
+.xfvn-extra-text {padding:.5rem;border:0;font-size:min(calc(var(--specimen-size) * 1px),calc(var(--specimen-size) * .048cqw));line-height:var(--specimen-leading);letter-spacing:var(--specimen-spacing,0);overflow-wrap:anywhere;white-space:pre-wrap}
+.xfvn-extra-sampler[data-specimen-card="3"] .xfvn-extra-text,.xfvn-extra-sampler[data-specimen-card="4"] .xfvn-extra-text {font-size:clamp(12px,calc(var(--specimen-size) * .096cqw),calc(var(--specimen-size) * 1px))}
+.xfvn-extra-sampler .pill-range output {min-width:2em;text-align:center}
+@media(max-width:767px){.xfvn-sampler-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1190px){
   [data-view=family] .xfvn-library-header .header__inner{grid-template-columns:minmax(0,1fr) auto}
   [data-view=family] .xfvn-header-primary{display:none}
@@ -89,7 +94,8 @@
 .xfvn-sampler-controls input[type=range] {width:5rem;min-width:0}
 .xfvn-sampler-controls input[type=number] {width:3.25rem;min-width:0}
 #family-specimens {padding:1.5rem 0 .7rem;font-size:clamp(2.2rem,6vw,6rem);overflow-wrap:anywhere}
-#family-sample {box-sizing:border-box;width:100%;min-height:3.5em;margin-top:1rem;padding:.5rem;border:0;background:transparent;color:inherit;font-family:Georgia,serif;--samplerFontSizeDesktop:72px;--samplerFontSizeMobile:46px;line-height:1.1;resize:vertical}
+#family-sample {box-sizing:border-box;display:block;width:100%;min-height:1em;field-sizing:content;margin-top:1rem;padding:.5rem;border:0;background:transparent;color:inherit;font-family:Georgia,serif;font-size:clamp(20px,calc(var(--specimen-size) * .048cqw),calc(var(--specimen-size) * 1px));line-height:var(--specimen-leading,1.1);resize:vertical}
+.xfvn-family-section[hidden] {display:none!important}
 #sample-status {min-height:1em;margin:.5rem 0}
 .xfvn-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page-header__buttons button:disabled {cursor:not-allowed;opacity:.45}

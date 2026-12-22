@@ -15,7 +15,7 @@
 <nav class="xfvn-header-primary" aria-label="Điều hướng"><a class="header__nav_link link" href="#styles">Styles</a><a class="header__nav_link link" href="#sampler">Sampler</a><a class="header__nav_link link" href="#variable">Variable</a><a class="header__nav_link link" href="#glyphs">Glyphs Set</a><a class="header__nav_link link" href="#features">Features</a><a class="header__nav_link link" href="#infos">Infos</a><a class="header__nav_link link" href="#pairings">Pairings</a></nav>
 <div class="xfvn-header-right"><div class="xfvn-header-actions">
 <button class="button button--small button--secondary-outline" type="button" data-start-trial>Thử chữ</button>
-<a class="button button--small button--primary" href="#checkout">Mua font</a></div><nav class="xfvn-header-tools" aria-label="Công cụ"><button type="button" class="header__nav_link link" data-header-section="Search" aria-label="Search" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+</div><nav class="xfvn-header-tools" aria-label="Công cụ"><button type="button" class="header__nav_link link" data-header-section="Search" aria-label="Search" aria-haspopup="dialog"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
   <circle cx="8.5" cy="5.5" r="5" stroke="currentColor"></circle>
   <line x1="5.33448" y1="8.87165" x2="0.334483" y2="13.3716" stroke="currentColor"></line>
 </svg></button><button type="button" class="header__nav_link link" data-header-section="Cart" aria-label="Cart" aria-haspopup="dialog"><svg width="14" height="17" viewBox="0 0 14 17" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -49,15 +49,15 @@
 <div class="xfvn-section-heading"><h2>XFVN Air style list</h2><span>10 Styles</span></div>
 <div class="xfvn-styles"><div id="family-specimens" class="xfvn-specimen p-card">AaBbCc<br>01234567<br>{(!@#$?&amp;)}</div>
 <div class="xfvn-style-columns"><div><button type="button" class="p-card xfvn-style-row" data-style-index="1"><span>ExtraLight</span><small>200</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="7"><span>ExtraLight Mono</span><small>200</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="2"><span>Medium</span><small>500</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="3"><span>Medium Mono</span><small>500</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="6"><span>SemiBold Mono</span><small>600</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="8"><span>SemiBold</span><small>600</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="0"><span>Black Mono</span><small>900</small></button></div><div><button type="button" class="p-card xfvn-style-row" data-style-index="4"><span>Medium Italic</span><small>500</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="5"><span>Medium Mono Italic</span><small>500</small></button><button type="button" class="p-card xfvn-style-row" data-style-index="9"><span>Black Mono Italic</span><small>900</small></button></div></div></div></section>
-<section class="shopify-section section product-sampler"><div class="section-margin" id="sampler"><div class="u-wrapper">
-<div class="product-sampler p-card">
+<section class="shopify-section section product-sampler"><div class="section-margin" id="sampler"><div class="u-wrapper xfvn-sampler-grid">
+<div class="product-sampler p-card xfvn-main-sampler" style="--specimen-size:72;--specimen-leading:1.1">
 <div class="product-sampler__top-bar p-cluster">
 <div class="product-sampler__title-container p-cluster">
 <div class="badge badge--red badge--large product-sampler__title">XFVN Air</div>
-<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select id="style-choice" class="peer select--white select--small"><option value="0">Black Mono</option><option value="1">ExtraLight</option><option value="2">Medium</option><option value="3">Medium Mono</option><option value="4">Medium Italic</option><option value="5">Medium Mono Italic</option><option value="6">SemiBold Mono</option><option value="7">ExtraLight Mono</option><option value="8">SemiBold</option><option value="9">Black Mono Italic</option></select></label>
+<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select id="style-choice" class="peer select--white select--small" data-initial-style=""><option value="0">Black Mono</option><option value="1">ExtraLight</option><option value="2">Medium</option><option value="3">Medium Mono</option><option value="4">Medium Italic</option><option value="5">Medium Mono Italic</option><option value="6">SemiBold Mono</option><option value="7">ExtraLight Mono</option><option value="8">SemiBold</option><option value="9">Black Mono Italic</option></select></label>
 </div>
 <div class="p-cluster xfvn-sampler-controls">
-<label class="pill-range">Size <input id="sample-size" type="range" min="18" max="180" value="72"><input id="size-output" type="number" min="18" max="180" value="72" aria-label="Size"></label>
+<label class="pill-range">Size <input id="sample-size" type="range" min="11" max="800" value="72"><input id="size-output" type="number" min="11" max="800" value="72" aria-label="Size"></label>
 <label class="pill-range">Leading <input id="sample-leading" type="range" min="5" max="20" value="11"><input id="leading-output" type="number" min="5" max="20" value="11" aria-label="Leading"></label>
 <label class="pill-range">Spacing <input id="sample-spacing" type="range" min="-50" max="100" value="0"><input id="spacing-output" type="number" min="-50" max="100" value="0" aria-label="Spacing"></label>
 </div>
@@ -65,10 +65,11 @@
 <label class="xfvn-visually-hidden" for="family-sample">Nhập chữ để thử</label>
 <div class="product-sampler__rendered"><textarea id="family-sample" class="product-sampler__rendered-text u-font" spellcheck="false">XFVN Air</textarea></div>
 <p id="sample-status" role="status"></p>
-</div><div class="product-sampler p-card xfvn-extra-sampler">
+</div><div class="product-sampler p-card xfvn-extra-sampler" data-specimen-card="2" style="--specimen-size:38;--specimen-leading:1.1">
 <div class="product-sampler__top-bar p-cluster">
 <span class="badge badge--red badge--large product-sampler__title">XFVN Air</span>
-<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select class="select--white select--small" data-specimen-style><option value="0">Black Mono</option><option value="1">ExtraLight</option><option value="2">Medium</option><option value="3">Medium Mono</option><option value="4">Medium Italic</option><option value="5">Medium Mono Italic</option><option value="6">SemiBold Mono</option><option value="7">ExtraLight Mono</option><option value="8">SemiBold</option><option value="9">Black Mono Italic</option></select></label>
+<label><span class="xfvn-visually-hidden">Kiểu chữ</span><select class="select--white select--small" data-specimen-style=""><option value="0">Black Mono</option><option value="1">ExtraLight</option><option value="2">Medium</option><option value="3">Medium Mono</option><option value="4">Medium Italic</option><option value="5">Medium Mono Italic</option><option value="6">SemiBold Mono</option><option value="7">ExtraLight Mono</option><option value="8">SemiBold</option><option value="9">Black Mono Italic</option></select></label>
+<div class="p-cluster xfvn-sampler-controls"><label class="pill-range">Size <input data-specimen-size type="range" min="11" max="800" value="38"><output>38</output></label><label class="pill-range">Leading <input data-specimen-leading type="range" min="5" max="20" value="11"><output>11</output></label><label class="pill-range">Spacing <input data-specimen-spacing type="range" min="-50" max="100" value="0"><output>0</output></label></div>
 </div>
 <div class="product-sampler__rendered"><div class="xfvn-extra-text" data-specimen-text contenteditable="plaintext-only"
 role="textbox" aria-multiline="true" aria-label="Mẫu chữ 2" spellcheck="false">The Harmonious Collision of Brutalism, Minimalism, and Aerospace. A breath of fresh creativity. The newest typeface of pangram pangram, originally designed by Mat Desjardins and expanded by Caio Kondo from Inari Type, embraces the duality between simplicity and experimentation, offering a visually appealing and intriguing aesthetic, a true pangram pangram font. Step into a world where design boundaries are pushed, and artistic influences collide. We&#x27;re excited to unveil our latest typeface creation, Air. Inspired by a captivating fusion of brutalism and minimalism, with a subtle nod to the sleek lines of aerospace design, Air brings a fresh and distinctive touch to the typographic landscape. Its massive character map includes a variety of alternate characters, allowing for greater customization and creation possibilities. Additionally, abundant ponctuations and a set of arrows are available, adding versatility and functionality to your projects. In addition, Air offers a huge range of weights, 36 in total. From mono style to italic, the typeface even has a variable version that unites these axes in a single file.</div></div></div></div></div></section><section id="variable" class="section-margin u-wrapper xfvn-family-section">
@@ -81,7 +82,7 @@ role="textbox" aria-multiline="true" aria-label="Mẫu chữ 2" spellcheck="fals
 <section id="infos" class="section-margin u-wrapper xfvn-family-section">
 <h2>XFVN Air Infos</h2><dl class="xfvn-family-info"><dt>Categories</dt><dd>Sans Serif, Variable, Grotesk, Italics, Monospace</dd>
 <dt>Styles</dt><dd>10</dd><dt>Encoded characters</dt><dd id="glyph-count"></dd></dl></section>
-<section id="checkout" class="section-margin u-wrapper xfvn-family-section">
+<section id="checkout" class="section-margin u-wrapper xfvn-family-section" hidden>
 <h2>Commercial Licenses</h2><p>XFVN Air</p><p>Chưa mở bán family này.</p><button class="button button--primary" type="button" disabled>Thanh toán qua PayPal</button></section>
 <section id="in-use" class="section-margin u-wrapper xfvn-family-section">
 <div class="xfvn-section-heading"><h2>Our fonts in use</h2><a href="/font-in-use">View all</a></div>
