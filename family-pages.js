@@ -17,17 +17,21 @@ async function readMember(url, member, signal) {
 
 const webPreviews = new Map();
 
-const styloHeader = document.querySelector("[data-stylo-header]");
-if (styloHeader) {
-  styloHeader.classList.add("xfvn-header-loading");
+const originalHeader = document.querySelector("[data-original-product-header]");
+if (originalHeader) {
+  originalHeader.classList.add("xfvn-header-loading");
+  const heading = getComputedStyle(originalHeader.querySelector("h1"));
+  const headingFont = heading.fontFamily.split(",")[0];
   Promise.race([
-    document.fonts.load('850 1em "XFVN Stylo heading"'),
+    document.fonts.load(heading.fontWeight + " 1em " + headingFont),
     new Promise(resolve => setTimeout(resolve, 900)),
   ]).catch(() => {}).finally(() => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
-      styloHeader.classList.remove("xfvn-header-loading");
+      originalHeader.classList.remove("xfvn-header-loading");
     }));
   });
+}
+if (originalHeader?.hasAttribute("data-stylo-header")) {
   for (const bar of document.querySelectorAll(".product-sampler__openTypeFeatures")) {
     const specimen = bar.closest(".p-card").querySelector(".product-sampler__rendered-text");
     const buttons = [...bar.querySelectorAll("[data-specimen-feature]")];
@@ -282,7 +286,9 @@ function renderHome(families) {
   }
   fromUrl();
   showPage();
-  const banner = $("[data-banner-parallax]");
+}
+
+function setupParallax(banner) {
   if (banner && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let queued = false;
     function frame() {
@@ -301,6 +307,8 @@ function renderHome(families) {
     update();
   }
 }
+
+setupParallax($("[data-banner-parallax], [data-product-parallax]"));
 
 function setupFamily(key, family) {
   const selector = $("#style-choice");
@@ -432,7 +440,7 @@ function setupFamily(key, family) {
       sample.style.fontFamily = cssFamily;
       specimen.style.fontFamily = cssFamily;
       specimen.style.setProperty("--rendered-font-family", '"' + font.family + '"');
-      if (!styloHeader) $("#family-title").style.fontFamily = cssFamily;
+      if (!originalHeader) $("#family-title").style.fontFamily = cssFamily;
       showProfile(family.profiles[face.profile], cssFamily, face.coordinates);
       for (const button of document.querySelectorAll("[data-style-index]")) {
         button.setAttribute("aria-pressed", String(button.dataset.styleIndex === selector.value));

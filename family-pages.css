@@ -126,11 +126,12 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appea
   --pagefont-style: normal;
   --pagefont-variableProperties: "wght" 850;
 }
-[data-stylo-header] .font-cover-size__child {display:block}
-body:has([data-stylo-header]) > .xfvn-library-header {position:fixed;inset-inline:0}
-[data-stylo-header] .page-header__buttons button:disabled {opacity:1}
+[data-original-product-header] .font-cover-size__child {display:block}
+body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;inset-inline:0}
+[data-original-product-header] .page-header__buttons button:disabled {opacity:1}
+[data-product-parallax] {--parallax-progress:.5}
 @media (prefers-reduced-motion:no-preference) {
-  [data-stylo-header].xfvn-header-loading :is(.u-loading,.u-loading-pagefont) {
+  [data-original-product-header].xfvn-header-loading :is(.u-loading,.u-loading-pagefont) {
     opacity:0;
     transform:translateY(1rem);
   }
