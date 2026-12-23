@@ -127,6 +127,7 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appea
   --pagefont-variableProperties: "wght" 850;
 }
 [data-stylo-header] .font-cover-size__child {display:block}
+body:has([data-stylo-header]) > .xfvn-library-header {position:fixed;inset-inline:0}
 [data-stylo-header] .page-header__buttons button:disabled {opacity:1}
 @media (prefers-reduced-motion:no-preference) {
   [data-stylo-header].xfvn-header-loading :is(.u-loading,.u-loading-pagefont) {

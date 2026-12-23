@@ -28,6 +28,21 @@ if (styloHeader) {
       styloHeader.classList.remove("xfvn-header-loading");
     }));
   });
+  for (const bar of document.querySelectorAll(".product-sampler__openTypeFeatures")) {
+    const specimen = bar.closest(".p-card").querySelector(".product-sampler__rendered-text");
+    const buttons = [...bar.querySelectorAll("[data-specimen-feature]")];
+    for (const button of buttons) {
+      button.addEventListener("click", () => {
+        const enabled = button.getAttribute("aria-pressed") !== "true";
+        button.setAttribute("aria-pressed", String(enabled));
+        button.classList.toggle("badge--white", enabled);
+        button.classList.toggle("badge--gray", !enabled);
+        specimen.style.fontFeatureSettings = buttons.map(control =>
+          '"' + control.dataset.specimenFeature + '" ' + Number(control.getAttribute("aria-pressed") === "true")
+        ).join(", ");
+      });
+    }
+  }
 }
 
 const galleryImages = document.querySelectorAll("[data-gallery-appear]");
