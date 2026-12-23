@@ -129,6 +129,35 @@ input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appea
 [data-original-product-header] .font-cover-size__child {display:block}
 body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;inset-inline:0}
 [data-original-product-header] .page-header__buttons button:disabled {opacity:1}
+[data-original-product-header] .page-header__buttons button.button--primary:disabled {
+  background:#ff3000;color:#000;border-color:#ff3000
+}
+[data-original-product-header] .page-header__product-badge {background:#ff3000;color:#000}
+.xfvn-altera-family-bar {
+  position:absolute;inset:57px 0 auto;background:#efefef;z-index:2
+}
+.xfvn-altera-family-bar + .page-header .section-margin {
+  --header-height:114px
+}
+.xfvn-altera-family-bar .u-wrapper {
+  display:flex;justify-content:center;align-items:center;gap:clamp(.75rem,1.4vw,1.25rem);
+  min-height:125px;overflow-x:auto
+}
+.xfvn-altera-family-bar a,.xfvn-altera-family-label {
+  display:grid;justify-items:center;gap:.3rem;flex:none;white-space:nowrap;
+  color:inherit;text-decoration:none;font-size:var(--fs-s)
+}
+.xfvn-altera-family-bar a span,.xfvn-altera-family-label > span {
+  font-size:2.25rem;line-height:1.1
+}
+.xfvn-altera-family-bar [data-card-font] {
+  font-family:var(--rendered-font-family,"Neue Montreal",sans-serif);
+  font-variation-settings:var(--rendered-font-variation-settings,normal)
+}
+.xfvn-altera-family-bar [aria-current="page"] {color:#ff3000}
+@media(max-width:767px) {
+  .xfvn-altera-family-bar .u-wrapper {justify-content:flex-start;min-height:75px}
+}
 [data-product-parallax] {--parallax-progress:.5}
 @media (prefers-reduced-motion:no-preference) {
   [data-original-product-header].xfvn-header-loading :is(.u-loading,.u-loading-pagefont) {
