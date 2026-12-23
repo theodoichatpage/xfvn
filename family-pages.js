@@ -17,6 +17,19 @@ async function readMember(url, member, signal) {
 
 const webPreviews = new Map();
 
+const styloHeader = document.querySelector("[data-stylo-header]");
+if (styloHeader) {
+  styloHeader.classList.add("xfvn-header-loading");
+  Promise.race([
+    document.fonts.load('850 1em "XFVN Stylo heading"'),
+    new Promise(resolve => setTimeout(resolve, 900)),
+  ]).catch(() => {}).finally(() => {
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      styloHeader.classList.remove("xfvn-header-loading");
+    }));
+  });
+}
+
 const galleryImages = document.querySelectorAll("[data-gallery-appear]");
 if (galleryImages.length) {
   const observer = new IntersectionObserver(entries => {
@@ -404,7 +417,7 @@ function setupFamily(key, family) {
       sample.style.fontFamily = cssFamily;
       specimen.style.fontFamily = cssFamily;
       specimen.style.setProperty("--rendered-font-family", '"' + font.family + '"');
-      $("#family-title").style.fontFamily = cssFamily;
+      if (!styloHeader) $("#family-title").style.fontFamily = cssFamily;
       showProfile(family.profiles[face.profile], cssFamily, face.coordinates);
       for (const button of document.querySelectorAll("[data-style-index]")) {
         button.setAttribute("aria-pressed", String(button.dataset.styleIndex === selector.value));
@@ -498,7 +511,7 @@ function setupFamily(key, family) {
       downloadZip(storedZip(files), key + "-free-to-try.zip");
       trialStatus.textContent = "Prepared " + entries.length + " trial files.";
     } catch {
-      trialStatus.textContent = "Chưa tải được trial files. Vui lòng thử lại.";
+      trialStatus.textContent = "Could not download the trial files. Try again.";
     } finally {
       trial.disabled = false;
     }
