@@ -93,11 +93,11 @@
 .xfvn-sampler-controls {gap:.55rem}
 [data-original-specimen] {display:block;white-space:pre-wrap}
 body #family-sample[data-original-specimen], body .xfvn-extra-sampler[data-specimen-card] [data-original-specimen] {
-  font-size:var(--samplerFontSizeDesktop);padding:0;margin:0
+  font-size:calc(var(--samplerFontSizeDesktop) * var(--specimen-size-scale,1));padding:0;margin:0
 }
 @media(max-width:767px) {
   body #family-sample[data-original-specimen], body .xfvn-extra-sampler[data-specimen-card] [data-original-specimen] {
-    font-size:var(--samplerFontSizeMobile)
+    font-size:calc(var(--samplerFontSizeMobile) * var(--specimen-size-scale,1))
   }
 }
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appearance:none}

@@ -454,7 +454,22 @@ function setupFamily(key, family) {
     const value = name.trim().toLowerCase();
     if (!value) return -1;
     const exact = styles.findIndex(face => face.name.toLowerCase() === value);
-    return exact >= 0 ? exact : styles.findIndex(face => face.name.toLowerCase().endsWith(" " + value));
+    if (exact >= 0) return exact;
+    const suffix = styles.findIndex(face => face.name.toLowerCase().endsWith(" " + value));
+    if (suffix >= 0) return suffix;
+    if (!value.endsWith(" italic")) return -1;
+    const upright = value.slice(0, -" italic".length);
+    if (key.startsWith("monument-")) {
+      const cut = key.slice("monument-".length);
+      return styles.findIndex(face => face.name.toLowerCase() === cut + " italic " + upright);
+    }
+    if (key.startsWith("nikkei-")) {
+      return styles.findIndex(face => face.name.toLowerCase() === upright + " oblique");
+    }
+    if (value === "regular italic") {
+      return styles.findIndex(face => face.name.toLowerCase() === "italic");
+    }
+    return -1;
   };
   const initialName = selector.dataset.initialStyle || "Regular";
   const initial = family.previewStyles ? matchStyle(initialName) : family.trial[0].index;
@@ -482,7 +497,7 @@ function setupFamily(key, family) {
         slider.nextElementSibling.value = slider.value;
         card.style.setProperty(property, value(Number(slider.value)));
         if (name === "size" && text.hasAttribute("data-original-specimen")) {
-          text.style.fontSize = Number(slider.value) / 20 + "cqw";
+          text.style.setProperty("--specimen-size-scale", slider.valueAsNumber / Number(slider.defaultValue));
         }
       });
     }
@@ -505,7 +520,13 @@ function setupFamily(key, family) {
     specimenObserver.observe(control);
   }
   for (const [id, apply] of [
-    ["size", (value) => { sample.style.fontSize = sample.hasAttribute("data-original-specimen") ? value / 20 + "cqw" : value + "px"; }],
+    ["size", (value) => {
+      if (sample.hasAttribute("data-original-specimen")) {
+        sample.style.setProperty("--specimen-size-scale", value / Number($("#sample-size").defaultValue));
+      } else {
+        sample.style.fontSize = value + "px";
+      }
+    }],
     ["leading", (value) => { sample.style.lineHeight = value / 10; }],
     ["spacing", (value) => { sample.style.letterSpacing = value / 1000 + "em"; }],
   ]) {
