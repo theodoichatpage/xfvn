@@ -17,6 +17,18 @@ async function readMember(url, member, signal) {
 
 const webPreviews = new Map();
 
+const galleryImages = document.querySelectorAll("[data-gallery-appear]");
+if (galleryImages.length) {
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add("visible");
+      observer.unobserve(entry.target);
+    }
+  });
+  galleryImages.forEach(image => observer.observe(image));
+}
+
 async function loadFace(family, face, signal) {
   if (face.src) {
     if (!webPreviews.has(face.src)) {
@@ -346,7 +358,7 @@ function setupFamily(key, family) {
     const features = $("#feature-options");
     features.replaceChildren();
     featureSample.style.fontFeatureSettings = "";
-    if (!profile.features.length) features.textContent = "Bản mẫu này không có tính năng OpenType để bật tắt.";
+    if (!profile.features.length) features.textContent = "This font has no available OpenType options.";
     for (const tag of profile.features) {
       const label = document.createElement("label");
       const input = document.createElement("input");
@@ -362,7 +374,7 @@ function setupFamily(key, family) {
     const variable = $("#variable-controls");
     variable.replaceChildren();
     sample.style.fontVariationSettings = specimen.style.fontVariationSettings = fontSettings(coordinates);
-    if (!profile.axes.length) variable.textContent = "Kiểu chữ đang chọn dùng bản mẫu tĩnh.";
+    if (!profile.axes.length) variable.textContent = "Style đang chọn dùng bản mẫu tĩnh.";
     for (const [tag, min, value, max] of profile.axes) {
       const label = document.createElement("label");
       const slider = document.createElement("input");
@@ -381,7 +393,7 @@ function setupFamily(key, family) {
     const request = new AbortController();
     controller = request;
     const face = styles[Number(selector.value)];
-    status.textContent = "Đang tải " + face.name + "…";
+    status.textContent = "Loading " + face.name + "…";
     try {
       const font = await loadFace(family, face, request.signal);
       if (request.signal.aborted) return;
@@ -397,9 +409,9 @@ function setupFamily(key, family) {
       for (const button of document.querySelectorAll("[data-style-index]")) {
         button.setAttribute("aria-pressed", String(button.dataset.styleIndex === selector.value));
       }
-      status.textContent = face.name;
+      status.textContent = "";
     } catch {
-      if (!request.signal.aborted) status.textContent = "Chưa mở được kiểu chữ này.";
+      if (!request.signal.aborted) status.textContent = "Could not load this style.";
     }
   }
   const initialName = selector.dataset.initialStyle || "Regular";
@@ -427,6 +439,9 @@ function setupFamily(key, family) {
       slider?.addEventListener("input", () => {
         slider.nextElementSibling.value = slider.value;
         card.style.setProperty(property, value(Number(slider.value)));
+        if (name === "size" && text.hasAttribute("data-original-stylo")) {
+          text.style.fontSize = Number(slider.value) / 20 + "cqw";
+        }
       });
     }
     let request;
@@ -448,7 +463,7 @@ function setupFamily(key, family) {
     specimenObserver.observe(control);
   }
   for (const [id, apply] of [
-    ["size", (value) => { sample.style.fontSize = value + "px"; }],
+    ["size", (value) => { sample.style.fontSize = sample.hasAttribute("data-original-stylo") ? value / 20 + "cqw" : value + "px"; }],
     ["leading", (value) => { sample.style.lineHeight = value / 10; }],
     ["spacing", (value) => { sample.style.letterSpacing = value / 1000 + "em"; }],
   ]) {
@@ -473,7 +488,7 @@ function setupFamily(key, family) {
   }
   trial.addEventListener("click", async () => {
     trial.disabled = true;
-    trialStatus.textContent = "Đang chuẩn bị file mẫu…";
+    trialStatus.textContent = "Preparing trial files…";
     try {
       const entries = family.trial.map(({index, ...entry}) => ({...family.styles[index], ...entry}));
       const unique = [...new Map([...family.documents, ...entries].map((entry) => [entry.name, entry])).values()];
@@ -481,9 +496,9 @@ function setupFamily(key, family) {
         name: entry.name, crc: entry.crc, data: await readMember(family.url, entry),
       })));
       downloadZip(storedZip(files), key + "-free-to-try.zip");
-      trialStatus.textContent = "Đã chuẩn bị " + entries.length + " file mẫu.";
+      trialStatus.textContent = "Prepared " + entries.length + " trial files.";
     } catch {
-      trialStatus.textContent = "Chưa tải được file mẫu. Vui lòng thử lại.";
+      trialStatus.textContent = "Chưa tải được trial files. Vui lòng thử lại.";
     } finally {
       trial.disabled = false;
     }
@@ -514,8 +529,8 @@ function setupHeader(families) {
     } else if (section === "Search") {
       const search = document.createElement("input");
       search.type = "search";
-      search.placeholder = "Tìm family";
-      search.setAttribute("aria-label", "Tìm family");
+      search.placeholder = "Find a font family";
+      search.setAttribute("aria-label", "Find a font family");
       const list = document.createElement("nav");
       function showResults() {
         const query = search.value.trim().toLocaleLowerCase();
@@ -527,7 +542,7 @@ function setupHeader(families) {
           link.textContent = family.name;
           list.append(link);
         }
-        if (!list.children.length) list.textContent = "Không tìm thấy family.";
+        if (!list.children.length) list.textContent = "No matching families.";
       }
       search.addEventListener("input", showResults);
       content.append(search, list);
@@ -587,5 +602,5 @@ try {
   else if ($("#library-products")) renderHome(families);
 } catch {
   const status = $("#sample-status");
-  if (status) status.textContent = "Chưa mở được mẫu chữ. Vui lòng tải lại trang.";
+  if (status) status.textContent = "Could not load the specimen. Reload the page.";
 }

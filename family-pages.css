@@ -91,6 +91,20 @@
 .image-banner__media img[data-banner-parallax] {--parallax-progress:.33}
 .xfvn-migra-cover {display:block;width:100%;height:auto}
 .xfvn-sampler-controls {gap:.55rem}
+[data-original-stylo] {display:block;white-space:pre-wrap}
+body #family-sample[data-original-stylo], body .xfvn-extra-sampler[data-specimen-card] [data-original-stylo] {
+  font-size:var(--samplerFontSizeDesktop);padding:0;margin:0
+}
+@media(max-width:767px) {
+  body #family-sample[data-original-stylo], body .xfvn-extra-sampler[data-specimen-card] [data-original-stylo] {
+    font-size:var(--samplerFontSizeMobile)
+  }
+}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appearance:none}
+.xfvn-sampler-controls input[type=number] {appearance:textfield}
+@media(prefers-reduced-motion:reduce) {
+  [data-gallery-appear] {opacity:1;transform:none;transition:none}
+}
 .xfvn-sampler-controls input[type=range] {width:5rem;min-width:0}
 .xfvn-sampler-controls input[type=number] {width:3.25rem;min-width:0}
 #family-specimens {padding:1.5rem 0 .7rem;font-size:clamp(2.2rem,6vw,6rem);overflow-wrap:anywhere}
