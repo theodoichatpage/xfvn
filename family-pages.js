@@ -95,11 +95,13 @@ function observeSpecimens(families) {
       observer.unobserve(target);
       const family = families[target.dataset.cardFont];
       const preferred = target.dataset.previewWeight;
-      const face = (preferred && family.styles.find((style) => style.name.toLowerCase() === preferred))
+      const altera = family.previewStyles?.find((style) => style.id === "altera-collection-preview" && style.name === "Regular");
+      const face = altera || (preferred && family.styles.find((style) => style.name.toLowerCase() === preferred))
         || family.styles[family.trial[0].index];
       loadFace(family, face).then((font) => {
         document.fonts.add(font);
         target.style.setProperty("--rendered-font-family", '"' + font.family + '"');
+        if (face.coordinates) target.style.setProperty("--rendered-font-variation-settings", fontSettings(face.coordinates));
       }).catch(() => {}).finally(() => target.classList.add("p-custom-font--isLoaded"));
     }
   }, {rootMargin: "180px"});

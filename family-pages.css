@@ -96,6 +96,7 @@
 #family-specimens {padding:1.5rem 0 .7rem;font-size:clamp(2.2rem,6vw,6rem);overflow-wrap:anywhere}
 #family-sample {box-sizing:border-box;display:block;width:100%;min-height:1em;field-sizing:content;margin-top:1rem;padding:.5rem;border:0;background:transparent;color:inherit;font-family:Georgia,serif;font-size:clamp(20px,calc(var(--specimen-size) * .048cqw),calc(var(--specimen-size) * 1px));line-height:var(--specimen-leading,1.1);resize:vertical}
 .xfvn-family-section[hidden] {display:none!important}
+.shopify-section[hidden] {display:none!important}
 #sample-status {min-height:1em;margin:.5rem 0}
 .xfvn-visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .page-header__buttons button:disabled {cursor:not-allowed;opacity:.45}
