@@ -133,11 +133,12 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
   background:#ff3000;color:#000;border-color:#ff3000
 }
 [data-original-product-header] .page-header__product-badge {background:#ff3000;color:#000}
+[data-original-product-header] .page-header__product-badge.badge--blue {background:#bddcf6}
 .xfvn-altera-family-bar {
   position:absolute;inset:57px 0 auto;background:#efefef;z-index:2
 }
 .xfvn-altera-family-bar + .page-header .section-margin {
-  --header-height:114px
+  --header-height:122px
 }
 .xfvn-altera-family-bar .u-wrapper {
   display:flex;justify-content:center;align-items:center;gap:clamp(.75rem,1.4vw,1.25rem);
