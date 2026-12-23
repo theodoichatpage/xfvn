@@ -450,8 +450,14 @@ function setupFamily(key, family) {
       if (!request.signal.aborted) status.textContent = "Could not load this style.";
     }
   }
+  const matchStyle = name => {
+    const value = name.trim().toLowerCase();
+    if (!value) return -1;
+    const exact = styles.findIndex(face => face.name.toLowerCase() === value);
+    return exact >= 0 ? exact : styles.findIndex(face => face.name.toLowerCase().endsWith(" " + value));
+  };
   const initialName = selector.dataset.initialStyle || "Regular";
-  const initial = family.previewStyles ? styles.findIndex(face => face.name === initialName) : family.trial[0].index;
+  const initial = family.previewStyles ? matchStyle(initialName) : family.trial[0].index;
   selector.value = String(Math.max(0, initial));
   selector.addEventListener("change", render);
   const specimenObserver = new IntersectionObserver(entries => {
@@ -464,7 +470,7 @@ function setupFamily(key, family) {
   for (const control of document.querySelectorAll("[data-specimen-style]")) {
     const card = control.closest(".xfvn-extra-sampler");
     const text = card.querySelector("[data-specimen-text]");
-    const preset = styles.findIndex(face => face.name === control.dataset.specimenStyle);
+    const preset = matchStyle(control.dataset.specimenStyle);
     control.value = preset >= 0 ? String(preset) : selector.value;
     for (const [name, property, value] of [
       ["size", "--specimen-size", value => String(value)],
@@ -475,7 +481,7 @@ function setupFamily(key, family) {
       slider?.addEventListener("input", () => {
         slider.nextElementSibling.value = slider.value;
         card.style.setProperty(property, value(Number(slider.value)));
-        if (name === "size" && text.hasAttribute("data-original-stylo")) {
+        if (name === "size" && text.hasAttribute("data-original-specimen")) {
           text.style.fontSize = Number(slider.value) / 20 + "cqw";
         }
       });
@@ -499,7 +505,7 @@ function setupFamily(key, family) {
     specimenObserver.observe(control);
   }
   for (const [id, apply] of [
-    ["size", (value) => { sample.style.fontSize = sample.hasAttribute("data-original-stylo") ? value / 20 + "cqw" : value + "px"; }],
+    ["size", (value) => { sample.style.fontSize = sample.hasAttribute("data-original-specimen") ? value / 20 + "cqw" : value + "px"; }],
     ["leading", (value) => { sample.style.lineHeight = value / 10; }],
     ["spacing", (value) => { sample.style.letterSpacing = value / 1000 + "em"; }],
   ]) {

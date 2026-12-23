@@ -91,12 +91,12 @@
 .image-banner__media img[data-banner-parallax] {--parallax-progress:.33}
 .xfvn-migra-cover {display:block;width:100%;height:auto}
 .xfvn-sampler-controls {gap:.55rem}
-[data-original-stylo] {display:block;white-space:pre-wrap}
-body #family-sample[data-original-stylo], body .xfvn-extra-sampler[data-specimen-card] [data-original-stylo] {
+[data-original-specimen] {display:block;white-space:pre-wrap}
+body #family-sample[data-original-specimen], body .xfvn-extra-sampler[data-specimen-card] [data-original-specimen] {
   font-size:var(--samplerFontSizeDesktop);padding:0;margin:0
 }
 @media(max-width:767px) {
-  body #family-sample[data-original-stylo], body .xfvn-extra-sampler[data-specimen-card] [data-original-stylo] {
+  body #family-sample[data-original-specimen], body .xfvn-extra-sampler[data-specimen-card] [data-original-specimen] {
     font-size:var(--samplerFontSizeMobile)
   }
 }
