@@ -418,20 +418,26 @@ function setupFamily(key, family) {
         .map(input => '"' + input.value + '" 1').join(", ");
     };
     const variable = $("#variable-controls");
+    const variablePreview = $("#variable-preview");
     variable.replaceChildren();
     sample.style.fontVariationSettings = specimen.style.fontVariationSettings = fontSettings(coordinates);
+    if (variablePreview) {
+      variablePreview.style.fontFamily = cssFamily;
+      variablePreview.style.fontVariationSettings = fontSettings(coordinates);
+    }
     if (!profile.axes.length) variable.textContent = "The selected style uses a static font.";
     for (const [tag, min, value, max] of profile.axes) {
       const label = document.createElement("label");
       const slider = document.createElement("input");
       Object.assign(slider, {type:"range", min, max, value:coordinates?.[tag] ?? value, step:"any", name:tag});
-      label.append(tag + " ", slider);
+      label.append(({wght: "Weight", wdth: "Width"})[tag] || tag, " ", slider);
       variable.append(label);
     }
     variable.oninput = () => {
       const settings = fontSettings(Object.fromEntries([...variable.querySelectorAll("input")]
         .map(input => [input.name, Number(input.value)])));
       sample.style.fontVariationSettings = specimen.style.fontVariationSettings = settings;
+      if (variablePreview) variablePreview.style.fontVariationSettings = settings;
     };
   }
   async function render() {
