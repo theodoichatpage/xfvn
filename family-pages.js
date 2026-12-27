@@ -672,7 +672,7 @@ function setupFamily(key, family) {
     trial.disabled = true;
     trialStatus.textContent = "Preparing trial files…";
     try {
-      const entries = family.trial.map(({index, ...entry}) => ({...family.styles[index], ...entry}));
+      const entries = family.trial.slice(0, 2).map(({index, ...entry}) => ({...family.styles[index], ...entry}));
       const unique = [...new Map([...family.documents, ...entries].map((entry) => [entry.name, entry])).values()];
       const files = await Promise.all(unique.map(async (entry) => ({
         name: entry.name, crc: entry.crc, data: await readMember(family.url, entry),
@@ -803,11 +803,10 @@ function setupFamilyDetails(key, families) {
   $("#pairings").before(section);
 }
 
-function setupCommercialLicenses(key, family) {
+async function setupCommercialLicenses(key, family) {
   const checkout = $("#checkout");
   const styles = family.previewStyles || family.styles;
   const hasVariable = family.profiles.some(profile => profile.axes.length);
-  const recordedPrintPrice = key === "altera-text" ? 260 : null;
   checkout.hidden = false;
   checkout.innerHTML = `<div class="p-card xfvn-license-panel">
     <h2>Commercial Licenses</h2>
@@ -815,7 +814,7 @@ function setupCommercialLicenses(key, family) {
     <div class="xfvn-license-grid">
       <div>
         <h3><span>1</span><label for="xfvn-license-package">Choose your font package</label></h3>
-        <select id="xfvn-license-package"><option></option></select>
+        <select id="xfvn-license-package" disabled><option>Loading font packages…</option></select>
         <h3><span>2</span>Choose Licenses and Usage</h3>
         <div class="xfvn-license-types"></div>
       </div>
@@ -826,38 +825,79 @@ function setupCommercialLicenses(key, family) {
     </div></div>
     <div class="p-card xfvn-license-help"><p><strong>Need help choosing a license?</strong></p>
       <a class="button button--secondary-outline" href="mailto:${contactEmail}">Contact us</a></div>`;
-  checkout.querySelector("#xfvn-license-package option").textContent =
-    "Full Family (" + styles.length + " " + (styles.length === 1 ? "Style" : "Styles") +
-    (hasVariable ? " with Variable Cut" : "") + ")";
+  const packageSelect = checkout.querySelector("#xfvn-license-package");
   const rows = checkout.querySelector(".xfvn-license-types");
   const subtotal = checkout.querySelector("output");
-  const format = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 0});
+  const dollars = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 0});
+  const exact = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD"});
+  const money = cents => (cents % 100 ? exact : dollars).format(cents / 100);
+  subtotal.textContent = "—";
+  const listing = await fetch("/license-prices.json").then(response => {
+    if (!response.ok) return null;
+    return response.json();
+  }).then(data => {
+    const familyData = data?.families?.[key];
+    if (!familyData) return null;
+    return {
+      source: familyData.source,
+      packages: familyData.packages.map(([name, rate]) => ({name, licenses: data.rates[rate]})),
+    };
+  }).catch(() => null);
+  const packages = listing?.packages?.length ? listing.packages : [{
+    name: "Full Family (" + styles.length + " " + (styles.length === 1 ? "Style" : "Styles") +
+      (hasVariable ? " with Variable Cut" : "") + ")",
+    ...(key === "altera-text" ? {licenses: {Print: [["1 workstation", 26000]]}} : {}),
+  }];
+  packageSelect.replaceChildren(...packages.map((entry, index) => new Option(entry.name, String(index))));
+  packageSelect.disabled = packages.length < 2;
+  if (listing?.source) {
+    const reference = document.createElement("a");
+    reference.className = "xfvn-license-reference";
+    reference.href = "https://pangrampangram.com/products/" + encodeURIComponent(listing.source);
+    reference.textContent = "Pangram reference pricing";
+    subtotal.parentElement.append(reference);
+  }
+  const controls = [];
+  const updateSubtotal = () => {
+    const selected = controls.filter(control => control.checkbox.checked && control.usage.value !== "");
+    subtotal.textContent = selected.length
+      ? money(selected.reduce((sum, control) => sum + Number(control.usage.value), 0)) : "—";
+  };
   for (const type of ["Print", "Web", "App", "Social Media", "Broadcast", "Logo"]) {
     const row = document.createElement("div");
     row.className = "xfvn-license-row";
     const label = document.createElement("label");
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
-    const supported = type === "Print" && recordedPrintPrice !== null;
-    checkbox.checked = supported;
-    checkbox.disabled = !supported;
     label.append(checkbox, " " + type + " License");
     const usage = document.createElement("select");
     usage.setAttribute("aria-label", type + " license usage");
-    const option = document.createElement("option");
-    usage.append(option);
-    const update = () => {
+    checkbox.addEventListener("change", () => {
       usage.disabled = !checkbox.checked;
-      option.textContent = checkbox.checked ? "1 workstation +" + format.format(recordedPrintPrice)
-        : supported ? "Not Selected" : "Pricing unavailable";
-      if (supported) subtotal.textContent = checkbox.checked ? format.format(recordedPrintPrice) : "—";
-    };
-    update();
-    checkbox.addEventListener("change", update);
+      if (checkbox.checked && !usage.value) usage.selectedIndex = 1;
+      if (!checkbox.checked) usage.selectedIndex = 0;
+      updateSubtotal();
+    });
+    usage.addEventListener("change", updateSubtotal);
+    controls.push({type, checkbox, usage});
     row.append(label, usage);
     rows.append(row);
   }
-  if (!recordedPrintPrice) subtotal.textContent = "—";
+  const showPackage = () => {
+    const entry = packages[Number(packageSelect.value)];
+    for (const {type, checkbox, usage} of controls) {
+      const tiers = entry.licenses?.[type] || [];
+      checkbox.disabled = tiers.length === 0;
+      checkbox.checked = type === "Print" && tiers.length > 0;
+      usage.replaceChildren(new Option(tiers.length ? "Not Selected" : "Pricing unavailable", ""),
+        ...tiers.map(([label, cents]) => new Option(label + " +" + money(cents), String(cents))));
+      usage.disabled = !checkbox.checked;
+      if (checkbox.checked) usage.selectedIndex = 1;
+    }
+    updateSubtotal();
+  };
+  packageSelect.addEventListener("change", showPackage);
+  showPackage();
 }
 
 function setupHeader(families) {

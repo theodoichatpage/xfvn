@@ -83,6 +83,7 @@
 .xfvn-license-summary {display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between;gap:1.5rem;text-align:right}
 .xfvn-license-summary output {color:#5cffaa;font-size:clamp(3rem,8vw,9rem);line-height:1}
 .xfvn-license-summary p {margin:.8rem 0 0;color:#aaa}
+.xfvn-license-reference {display:inline-block;margin-top:.4rem;color:#ddd;font-size:.75rem;text-underline-offset:.2em}
 .xfvn-license-summary button {display:flex;align-items:center;gap:1rem;border:0;border-radius:1rem;background:#5cffaa;color:#000;opacity:.55;padding:.75rem 1.25rem;font:inherit;font-size:clamp(1.2rem,2.7vw,3rem)}
 .xfvn-license-help {display:flex;align-items:center;justify-content:space-between;gap:1rem;margin-top:1rem;padding:1rem;background:#ebebeb}
 @media(max-width:767px) {
