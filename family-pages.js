@@ -712,6 +712,7 @@ function setupFooter(families) {
 }
 
 function setupFamilyDetails(key, families) {
+  setupCommercialLicenses(key, families[key]);
   const info = $("#infos .xfvn-family-info");
   if (info) {
     for (const term of [...info.querySelectorAll("dt")]) {
@@ -800,6 +801,63 @@ function setupFamilyDetails(key, families) {
     cards.append(card);
   }
   $("#pairings").before(section);
+}
+
+function setupCommercialLicenses(key, family) {
+  const checkout = $("#checkout");
+  const styles = family.previewStyles || family.styles;
+  const hasVariable = family.profiles.some(profile => profile.axes.length);
+  const recordedPrintPrice = key === "altera-text" ? 260 : null;
+  checkout.hidden = false;
+  checkout.innerHTML = `<div class="p-card xfvn-license-panel">
+    <h2>Commercial Licenses</h2>
+    <p class="xfvn-license-intro">Explore font packages and license types.</p>
+    <div class="xfvn-license-grid">
+      <div>
+        <h3><span>1</span><label for="xfvn-license-package">Choose your font package</label></h3>
+        <select id="xfvn-license-package"><option></option></select>
+        <h3><span>2</span>Choose Licenses and Usage</h3>
+        <div class="xfvn-license-types"></div>
+      </div>
+      <div class="xfvn-license-summary">
+        <div><output aria-label="Subtotal"></output><p>Subtotal in USD</p></div>
+        <button type="button" disabled>Add to cart <span aria-hidden="true">→</span></button>
+      </div>
+    </div></div>
+    <div class="p-card xfvn-license-help"><p><strong>Need help choosing a license?</strong></p>
+      <a class="button button--secondary-outline" href="mailto:${contactEmail}">Contact us</a></div>`;
+  checkout.querySelector("#xfvn-license-package option").textContent =
+    "Full Family (" + styles.length + " " + (styles.length === 1 ? "Style" : "Styles") +
+    (hasVariable ? " with Variable Cut" : "") + ")";
+  const rows = checkout.querySelector(".xfvn-license-types");
+  const subtotal = checkout.querySelector("output");
+  const format = new Intl.NumberFormat("en-US", {style: "currency", currency: "USD", maximumFractionDigits: 0});
+  for (const type of ["Print", "Web", "App", "Social Media", "Broadcast", "Logo"]) {
+    const row = document.createElement("div");
+    row.className = "xfvn-license-row";
+    const label = document.createElement("label");
+    const checkbox = document.createElement("input");
+    checkbox.type = "checkbox";
+    const supported = type === "Print" && recordedPrintPrice !== null;
+    checkbox.checked = supported;
+    checkbox.disabled = !supported;
+    label.append(checkbox, " " + type + " License");
+    const usage = document.createElement("select");
+    usage.setAttribute("aria-label", type + " license usage");
+    const option = document.createElement("option");
+    usage.append(option);
+    const update = () => {
+      usage.disabled = !checkbox.checked;
+      option.textContent = checkbox.checked ? "1 workstation +" + format.format(recordedPrintPrice)
+        : supported ? "Not Selected" : "Pricing unavailable";
+      if (supported) subtotal.textContent = checkbox.checked ? format.format(recordedPrintPrice) : "—";
+    };
+    update();
+    checkbox.addEventListener("change", update);
+    row.append(label, usage);
+    rows.append(row);
+  }
+  if (!recordedPrintPrice) subtotal.textContent = "—";
 }
 
 function setupHeader(families) {
