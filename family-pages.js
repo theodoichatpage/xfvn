@@ -500,6 +500,10 @@ function setupFamily(key, family) {
     }
     featureSample.style.fontFamily = cssFamily;
     featureSample.style.fontVariationSettings = fontSettings(coordinates);
+    for (const example of document.querySelectorAll(".xfvn-feature-example")) {
+      example.style.fontFamily = cssFamily;
+      example.style.fontVariationSettings = fontSettings(coordinates);
+    }
     const features = $("#feature-options");
     features.replaceChildren();
     featureSample.style.fontFeatureSettings = "";
@@ -716,6 +720,55 @@ function setupFamilyDetails(key, families) {
       card.className = "p-card xfvn-info-card";
       term.before(card);
       card.append(term, definition);
+    }
+    if (key === "altera-text") {
+      const designers = document.createElement("div");
+      designers.className = "p-card xfvn-info-card xfvn-info-designers";
+      designers.innerHTML = "<dt>Designers</dt><dd>Caio Kondo<br>Francesca Bolognini<br>Mat Desjardins</dd>";
+      info.prepend(designers);
+      info.classList.add("xfvn-family-info--four");
+    }
+  }
+  if (key === "altera-text") {
+    const features = $("#features");
+    const heading = features.querySelector("h2");
+    heading.textContent = "Altera Text’s Features";
+    for (const node of [$("#feature-options"), $("#feature-sample")]) node.hidden = true;
+    const cards = document.createElement("div");
+    cards.className = "xfvn-feature-cards";
+    for (const [label, tag, text] of [
+      ["Flat Terminal", "ss01", "Cc G J Ss 23569"],
+      ["Case sensitive forms", "case", "{[(OH-@11:11!)]}"],
+      ["Standard ligatures", "liga", "fi ffi ffl fl"],
+      ["Small Registered", "ss02", "®"],
+    ]) {
+      const card = document.createElement("div");
+      card.className = "p-card xfvn-feature-card";
+      const toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.className = "badge badge--red";
+      toggle.textContent = label;
+      toggle.setAttribute("aria-pressed", "true");
+      const example = document.createElement("p");
+      example.className = "xfvn-feature-example";
+      example.textContent = text;
+      const update = enabled => {
+        toggle.setAttribute("aria-pressed", String(enabled));
+        example.style.fontFeatureSettings = '"' + tag + '" ' + Number(enabled);
+      };
+      toggle.addEventListener("click", () => update(toggle.getAttribute("aria-pressed") !== "true"));
+      update(true);
+      card.append(toggle, example);
+      cards.append(card);
+    }
+    features.append(cards);
+    features.hidden = false;
+    const infoLink = $('.xfvn-header-primary a[href="#infos"]');
+    if (infoLink) {
+      const link = infoLink.cloneNode();
+      link.href = "#features";
+      link.textContent = "Features";
+      infoLink.before(link);
     }
   }
   const links = [...document.querySelectorAll('.xfvn-altera-family-bar a[href^="/fonts/"]')];
