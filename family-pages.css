@@ -37,7 +37,7 @@
 .xfvn-glyphs > div {min-width:0}
 #glyph-buttons {display:grid;grid-template-columns:repeat(auto-fill,minmax(3rem,1fr));align-content:start;gap:.5rem}
 #glyph-buttons button {border:0;border-radius:.8rem;min-height:2.8rem;font:inherit;font-size:1.25rem;background:#ebebeb;cursor:pointer}
-#glyph-buttons button:hover,#glyph-buttons button:focus-visible {background:#000;color:#fff}
+#glyph-buttons button:hover,#glyph-buttons button:focus-visible,#glyph-buttons button[aria-pressed="true"] {background:#000;color:#fff}
 #glyph-buttons .xfvn-more-glyphs {grid-column:1/-1;font:inherit}
 #glyph-preview {font-size:clamp(3rem,16vw,15rem);overflow:hidden}
 #feature-options,#variable-controls {display:flex;flex-wrap:wrap;gap:.7rem;margin-block:1rem}

@@ -361,6 +361,8 @@ function setupFamily(key, family) {
       featureSample.style.fontVariationSettings = fontSettings(coordinates);
     const chars = profile.ranges.flatMap(([start, end]) =>
       Array.from({length: end - start + 1}, (_, i) => start + i));
+    let selectedCode = chars.includes(65) ? 65 : chars[0];
+    let selectedButton;
     const showGlyph = (code) => {
       glyphPreview.textContent = String.fromCodePoint(code);
       $("#glyph-code").textContent = "Glyphs View · U+" + code.toString(16).toUpperCase().padStart(4, "0");
@@ -369,7 +371,7 @@ function setupFamily(key, family) {
     glyphButtons.replaceChildren();
     glyphPreview.textContent = "";
     $("#glyph-code").textContent = "Glyphs View";
-    if (chars.length) showGlyph(chars.includes(65) ? 65 : chars[0]);
+    if (selectedCode !== undefined) showGlyph(selectedCode);
     let cursor = 0;
     function nextGlyphs() {
       more.remove();
@@ -379,7 +381,15 @@ function setupFamily(key, family) {
         button.textContent = String.fromCodePoint(code).trim() || "␣";
         button.title = "U+" + code.toString(16).toUpperCase().padStart(4, "0");
         button.setAttribute("aria-label", button.title);
-        button.addEventListener("click", () => showGlyph(code));
+        button.setAttribute("aria-pressed", String(code === selectedCode));
+        if (code === selectedCode) selectedButton = button;
+        button.addEventListener("click", () => {
+          selectedButton?.setAttribute("aria-pressed", "false");
+          selectedCode = code;
+          selectedButton = button;
+          button.setAttribute("aria-pressed", "true");
+          showGlyph(code);
+        });
         glyphButtons.append(button);
       }
       cursor += 120;
@@ -410,7 +420,7 @@ function setupFamily(key, family) {
     const variable = $("#variable-controls");
     variable.replaceChildren();
     sample.style.fontVariationSettings = specimen.style.fontVariationSettings = fontSettings(coordinates);
-    if (!profile.axes.length) variable.textContent = "Style đang chọn dùng bản mẫu tĩnh.";
+    if (!profile.axes.length) variable.textContent = "The selected style uses a static font.";
     for (const [tag, min, value, max] of profile.axes) {
       const label = document.createElement("label");
       const slider = document.createElement("input");
