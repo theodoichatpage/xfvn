@@ -1,4 +1,6 @@
 const $ = (selector) => document.querySelector(selector);
+const contactEmail = "xuongfont@gmail.com";
+const facebookUrl = "https://www.facebook.com/xuongfont";
 
 async function readMember(url, member, signal) {
   const end = member.offset + member.length - 1;
@@ -310,6 +312,48 @@ function setupParallax(banner) {
 
 setupParallax($("[data-banner-parallax], [data-product-parallax]"));
 
+function buildGlyphDiagram(container, metrics) {
+  const namespace = "http://www.w3.org/2000/svg";
+  const diagram = document.createElementNS(namespace, "svg");
+  diagram.setAttribute("viewBox", "0 0 1000 930");
+  diagram.setAttribute("aria-hidden", "true");
+  const baseline = 680;
+  const em = metrics?.units || 1000;
+  const size = 460;
+  for (const [label, units] of [
+    ["Ascender", metrics?.ascender], ["Cap Height", metrics?.capHeight],
+    ["x-height", metrics?.xHeight], ["Baseline", 0], ["Descender", metrics?.descender],
+  ]) {
+    if (units == null) continue;
+    const y = baseline - units * size / em;
+    const guide = document.createElementNS(namespace, "line");
+    guide.setAttribute("x1", "36");
+    guide.setAttribute("x2", "964");
+    guide.setAttribute("y1", String(y));
+    guide.setAttribute("y2", String(y));
+    guide.setAttribute("class", "xfvn-glyph-guide");
+    diagram.append(guide);
+    for (const [value, x, anchor] of [[label, 36, "start"], [units, 964, "end"]]) {
+      const text = document.createElementNS(namespace, "text");
+      text.setAttribute("x", String(x));
+      text.setAttribute("y", String(y - 10));
+      text.setAttribute("text-anchor", anchor);
+      text.setAttribute("class", "xfvn-glyph-guide-label");
+      text.textContent = value;
+      diagram.append(text);
+    }
+  }
+  const glyph = document.createElementNS(namespace, "text");
+  glyph.setAttribute("x", "500");
+  glyph.setAttribute("y", String(baseline));
+  glyph.setAttribute("text-anchor", "middle");
+  glyph.setAttribute("font-size", String(size));
+  glyph.setAttribute("class", "xfvn-glyph-character");
+  diagram.append(glyph);
+  container.replaceChildren(diagram);
+  return glyph;
+}
+
 function setupFamily(key, family) {
   const selector = $("#style-choice");
   const sample = $("#family-sample");
@@ -321,6 +365,29 @@ function setupFamily(key, family) {
   let controller, active;
   const glyphButtons = $("#glyph-buttons");
   const glyphPreview = $("#glyph-preview");
+  const glyphCode = $("#glyph-code");
+  const glyphStyle = document.createElement("select");
+  glyphStyle.className = "select--white select--small xfvn-glyph-style";
+  glyphStyle.setAttribute("aria-label", "Glyph style");
+  glyphStyle.replaceChildren(...[...selector.options].map(option => option.cloneNode(true)));
+  glyphCode.before(glyphStyle);
+  glyphCode.replaceChildren(document.createTextNode("Glyphs View"));
+  const codeLabel = document.createElement("span");
+  glyphCode.append(codeLabel);
+  let glyphRequest = 0;
+  let selectedGlyph;
+  glyphStyle.addEventListener("change", async () => {
+    const request = ++glyphRequest;
+    const face = styles[Number(glyphStyle.value)];
+    try {
+      const font = await loadFace(family, face);
+      if (request !== glyphRequest) return;
+      document.fonts.add(font);
+      showGlyphs(family.profiles[face.profile], '"' + font.family + '"', face.coordinates);
+    } catch {
+      if (request === glyphRequest) codeLabel.textContent = "Could not load this style.";
+    }
+  });
   const featureSample = $("#feature-sample");
   const tabLinks = [...document.querySelectorAll(".xfvn-header-primary a[href^='#']")];
   const sectionObserver = new IntersectionObserver(entries => {
@@ -355,10 +422,9 @@ function setupFamily(key, family) {
     }
   }, {rootMargin: "100px"});
   document.querySelectorAll("[data-style-index]").forEach(button => styleObserver.observe(button));
-  function showProfile(profile, cssFamily, coordinates) {
-    glyphPreview.style.fontFamily = glyphButtons.style.fontFamily = featureSample.style.fontFamily = cssFamily;
-    glyphPreview.style.fontVariationSettings = glyphButtons.style.fontVariationSettings =
-      featureSample.style.fontVariationSettings = fontSettings(coordinates);
+  function showGlyphs(profile, cssFamily, coordinates) {
+    glyphPreview.style.fontFamily = glyphButtons.style.fontFamily = cssFamily;
+    glyphPreview.style.fontVariationSettings = glyphButtons.style.fontVariationSettings = fontSettings(coordinates);
     const chars = profile.ranges.flatMap(([start, end]) =>
       Array.from({length: end - start + 1}, (_, i) => start + i));
     const visibleChars = chars.filter(code => !/[\p{Cc}\p{Cf}]/u.test(String.fromCodePoint(code)));
@@ -372,16 +438,19 @@ function setupFamily(key, family) {
         : /\p{Script=Latin}/u.test(char) ? "Latin Extended" : "Other characters";
       groups.get(group).push(code);
     }
-    let selectedCode = visibleChars.includes(65) ? 65 : visibleChars[0];
+    let selectedCode = visibleChars.includes(selectedGlyph) ? selectedGlyph
+      : visibleChars.includes(65) ? 65 : visibleChars[0];
     let selectedButton;
+    const glyph = buildGlyphDiagram(glyphPreview, profile.metrics);
     const showGlyph = (code) => {
-      glyphPreview.textContent = String.fromCodePoint(code);
-      $("#glyph-code").textContent = "Glyphs View · U+" + code.toString(16).toUpperCase().padStart(4, "0");
+      selectedGlyph = code;
+      glyph.textContent = String.fromCodePoint(code);
+      codeLabel.textContent = "U+" + code.toString(16).toUpperCase().padStart(4, "0");
+      glyphPreview.setAttribute("aria-label", glyph.textContent + ", " + codeLabel.textContent);
     };
     $("#glyph-count").textContent = chars.length.toLocaleString();
     glyphButtons.replaceChildren();
-    glyphPreview.textContent = "";
-    $("#glyph-code").textContent = "Glyphs View";
+    codeLabel.textContent = "";
     if (selectedCode !== undefined) showGlyph(selectedCode);
     function appendGlyphs(group, codes) {
       for (const code of codes) {
@@ -423,6 +492,14 @@ function setupFamily(key, family) {
       }
       glyphButtons.append(group);
     }
+  }
+  function showProfile(profile, cssFamily, coordinates) {
+    if (glyphRequest === 0) {
+      glyphStyle.value = selector.value;
+      showGlyphs(profile, cssFamily, coordinates);
+    }
+    featureSample.style.fontFamily = cssFamily;
+    featureSample.style.fontVariationSettings = fontSettings(coordinates);
     const features = $("#feature-options");
     features.replaceChildren();
     featureSample.style.fontFeatureSettings = "";
@@ -614,7 +691,8 @@ function setupFooter(families) {
     <a class="xfvn-footer-brand" href="/"><img src="/icon-192.png" width="45" height="45" alt=""> XFVN</a>
     <div class="xfvn-footer-columns">
       <nav aria-label="All fonts"><h2>All Fonts</h2><ul class="xfvn-footer-fonts"></ul></nav>
-      <div><h2>Support</h2><button type="button" data-header-section="Support">Contact us</button>
+      <div><h2>Contact us</h2><a href="mailto:${contactEmail}">${contactEmail}</a>
+      <a href="${facebookUrl}">Facebook · Xưởng Font</a>
       <h2>Explore XFVN</h2><a href="/">All fonts</a><a href="/font-in-use">Font in use</a></div>
     </div></div><a class="xfvn-footer-top" href="#MainContent">↑ Back to top</a>`;
   const list = footer.querySelector(".xfvn-footer-fonts");
@@ -715,6 +793,14 @@ function setupHeader(families) {
       if (!dialog.open) dialog.showModal();
       search.focus();
       return;
+    } else if (section === "Support") {
+      const email = document.createElement("a");
+      email.href = "mailto:" + contactEmail;
+      email.textContent = contactEmail;
+      const facebook = document.createElement("a");
+      facebook.href = facebookUrl;
+      facebook.textContent = "Facebook · Xưởng Font";
+      content.append(email, facebook);
     } else {
       const panel = document.querySelector("template[data-header-panel='" + section + "']");
       if (panel) content.append(panel.content.cloneNode(true));

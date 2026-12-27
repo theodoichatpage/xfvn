@@ -39,14 +39,21 @@
 .xfvn-glyph-group {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.65rem}
 .xfvn-glyph-group h3 {grid-column:1/-1;margin:0 0 .25rem;font:600 .85rem system-ui}
 .xfvn-glyphs > div:last-child {position:sticky;top:4rem;align-self:start}
-#glyph-buttons button {border:0;border-radius:.8rem;min-height:2.8rem;font:inherit;font-size:1.25rem;background:#ebebeb;cursor:pointer}
+#glyph-buttons button {border:0;border-radius:clamp(.75rem,1.4vw,1.5rem);aspect-ratio:1;min-width:0;font:inherit;font-size:clamp(1rem,1.8vw,2rem);background:#ebebeb;cursor:pointer}
 #glyph-buttons button[aria-pressed="true"] {background:#000;color:#fff}
 #glyph-buttons button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
 @media (hover:hover) {
   #glyph-buttons button:hover {outline:1px solid currentColor;outline-offset:-1px}
 }
-#glyph-buttons .xfvn-more-glyphs {grid-column:1/-1;font:inherit}
-#glyph-preview {font-size:clamp(3rem,16vw,15rem);overflow:hidden}
+#glyph-buttons .xfvn-more-glyphs {grid-column:1/-1;aspect-ratio:auto;min-height:2.8rem;font:inherit}
+.xfvn-glyph-style {margin-bottom:clamp(1rem,2.2vw,2.5rem)}
+#glyph-code {display:flex;justify-content:space-between;gap:1rem;margin:0 0 .75rem;font-weight:600}
+#glyph-code span {color:#666}
+#glyph-preview {display:block;position:static;min-height:0;padding:0;overflow:hidden}
+#glyph-preview svg {display:block;width:100%;height:auto}
+.xfvn-glyph-guide {stroke:#6b6b6b;stroke-width:1;stroke-dasharray:3 3}
+.xfvn-glyph-guide-label {fill:#aaa;font:14px system-ui}
+.xfvn-glyph-character {fill:white}
 .xfvn-footer {margin-block:clamp(3rem,8vw,8rem) 1rem}
 .xfvn-footer-panel {background:#ebebeb;padding:clamp(1.25rem,3vw,3rem)}
 .xfvn-footer-brand {display:inline-flex;align-items:center;gap:.75rem;color:#000;font-size:2rem;font-weight:700;text-decoration:none}
