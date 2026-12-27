@@ -156,6 +156,12 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
   font-variation-settings:var(--rendered-font-variation-settings,normal)
 }
 .xfvn-altera-family-bar [aria-current="page"] {color:#ff3000}
+.xfvn-altera-family-bar--two-rows + .page-header .section-margin {
+  --header-height:210px
+}
+.xfvn-altera-family-bar--two-rows .u-wrapper + .u-wrapper {
+  min-height:88px
+}
 @media(max-width:767px) {
   .xfvn-altera-family-bar .u-wrapper {justify-content:flex-start;min-height:75px}
 }
