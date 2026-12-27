@@ -361,7 +361,18 @@ function setupFamily(key, family) {
       featureSample.style.fontVariationSettings = fontSettings(coordinates);
     const chars = profile.ranges.flatMap(([start, end]) =>
       Array.from({length: end - start + 1}, (_, i) => start + i));
-    let selectedCode = chars.includes(65) ? 65 : chars[0];
+    const visibleChars = chars.filter(code => !/[\p{Cc}\p{Cf}]/u.test(String.fromCodePoint(code)));
+    const groups = new Map(["Uppercase", "Lowercase", "Digits", "Punctuation & Symbols",
+      "Latin Extended-A", "Latin Extended", "Other characters"].map(name => [name, []]));
+    for (const code of visibleChars) {
+      const char = String.fromCodePoint(code);
+      const group = /[A-Z]/.test(char) ? "Uppercase" : /[a-z]/.test(char) ? "Lowercase"
+        : /[0-9]/.test(char) ? "Digits" : /[\p{P}\p{S}\p{Z}]/u.test(char) ? "Punctuation & Symbols"
+        : code >= 0x100 && code <= 0x17f ? "Latin Extended-A"
+        : /\p{Script=Latin}/u.test(char) ? "Latin Extended" : "Other characters";
+      groups.get(group).push(code);
+    }
+    let selectedCode = visibleChars.includes(65) ? 65 : visibleChars[0];
     let selectedButton;
     const showGlyph = (code) => {
       glyphPreview.textContent = String.fromCodePoint(code);
@@ -372,10 +383,8 @@ function setupFamily(key, family) {
     glyphPreview.textContent = "";
     $("#glyph-code").textContent = "Glyphs View";
     if (selectedCode !== undefined) showGlyph(selectedCode);
-    let cursor = 0;
-    function nextGlyphs() {
-      more.remove();
-      for (const code of chars.slice(cursor, cursor + 120)) {
+    function appendGlyphs(group, codes) {
+      for (const code of codes) {
         const button = document.createElement("button");
         button.type = "button";
         button.textContent = String.fromCodePoint(code).trim() || "␣";
@@ -390,17 +399,30 @@ function setupFamily(key, family) {
           button.setAttribute("aria-pressed", "true");
           showGlyph(code);
         });
-        glyphButtons.append(button);
+        group.append(button);
       }
-      cursor += 120;
-      if (cursor < chars.length) glyphButtons.append(more);
     }
-    const more = document.createElement("button");
-    more.type = "button";
-    more.textContent = "See more glyphs";
-    more.className = "xfvn-more-glyphs";
-    more.addEventListener("click", nextGlyphs);
-    nextGlyphs();
+    for (const [name, codes] of groups) {
+      if (!codes.length) continue;
+      const group = document.createElement("div");
+      group.className = "xfvn-glyph-group";
+      const heading = document.createElement("h3");
+      heading.textContent = name;
+      group.append(heading);
+      appendGlyphs(group, codes.slice(0, 120));
+      if (codes.length > 120) {
+        const more = document.createElement("button");
+        more.type = "button";
+        more.textContent = "See more glyphs";
+        more.className = "xfvn-more-glyphs";
+        more.addEventListener("click", () => {
+          more.remove();
+          appendGlyphs(group, codes.slice(120));
+        }, {once: true});
+        group.append(more);
+      }
+      glyphButtons.append(group);
+    }
     const features = $("#feature-options");
     features.replaceChildren();
     featureSample.style.fontFeatureSettings = "";
@@ -585,6 +607,70 @@ function setupFamily(key, family) {
   void render();
 }
 
+function setupFooter(families) {
+  const footer = document.createElement("footer");
+  footer.className = "xfvn-footer u-wrapper";
+  footer.innerHTML = `<div class="p-card xfvn-footer-panel">
+    <a class="xfvn-footer-brand" href="/"><img src="/icon-192.png" width="45" height="45" alt=""> XFVN</a>
+    <div class="xfvn-footer-columns">
+      <nav aria-label="All fonts"><h2>All Fonts</h2><ul class="xfvn-footer-fonts"></ul></nav>
+      <div><h2>Support</h2><button type="button" data-header-section="Support">Contact us</button>
+      <h2>Explore XFVN</h2><a href="/">All fonts</a><a href="/font-in-use">Font in use</a></div>
+    </div></div><a class="xfvn-footer-top" href="#MainContent">↑ Back to top</a>`;
+  const list = footer.querySelector(".xfvn-footer-fonts");
+  for (const [key, family] of Object.entries(families).sort(([, a], [, b]) => a.recent - b.recent)) {
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "/fonts/" + key;
+    link.textContent = family.sortName;
+    item.append(link);
+    list.append(item);
+  }
+  $("main").after(footer);
+}
+
+function setupFamilyDetails(key, families) {
+  const info = $("#infos .xfvn-family-info");
+  if (info) {
+    for (const term of [...info.querySelectorAll("dt")]) {
+      const definition = term.nextElementSibling;
+      const card = document.createElement("div");
+      card.className = "p-card xfvn-info-card";
+      term.before(card);
+      card.append(term, definition);
+    }
+  }
+  const links = [...document.querySelectorAll('.xfvn-altera-family-bar a[href^="/fonts/"]')];
+  if (links.length < 2) return;
+  const section = document.createElement("section");
+  section.id = "sub-families";
+  section.className = "section-margin u-wrapper xfvn-family-section";
+  section.innerHTML = `<div class="xfvn-section-heading"><h2>Explore the sub-families</h2>
+    <span>${links.length} Sub-Families</span></div><div class="xfvn-project-grid"></div>`;
+  const cards = section.querySelector(".xfvn-project-grid");
+  for (const link of links) {
+    const slug = link.pathname.split("/").at(-1);
+    const family = families[slug];
+    if (!family) continue;
+    const card = document.createElement("a");
+    card.href = link.pathname;
+    card.className = "p-card xfvn-subfamily-card";
+    if (slug === key) card.setAttribute("aria-current", "page");
+    const heading = document.createElement("h3");
+    heading.textContent = family.sortName;
+    const count = document.createElement("p");
+    const styles = family.previewStyles || family.styles;
+    count.textContent = styles.length + " styles" + (family.profiles.some(profile => profile.axes.length) ? " + Variable Cut" : "");
+    const preview = document.createElement("span");
+    preview.dataset.cardFont = slug;
+    preview.textContent = "Aa";
+    preview.setAttribute("aria-hidden", "true");
+    card.append(heading, count, preview);
+    cards.append(card);
+  }
+  $("#pairings").before(section);
+}
+
 function setupHeader(families) {
   const dialog = $(".xfvn-header-dialog");
   const title = $("#xfvn-header-dialog-title");
@@ -675,7 +761,9 @@ try {
   if (!response.ok) throw Error("HTTP " + response.status);
   const families = await response.json();
   const family = $("[data-family-key]");
+  setupFooter(families);
   setupHeader(families);
+  if (family) setupFamilyDetails(family.dataset.familyKey, families);
   observeSpecimens(families);
   if (family) setupFamily(family.dataset.familyKey, families[family.dataset.familyKey]);
   else if ($("#library-products")) renderHome(families);

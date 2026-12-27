@@ -35,15 +35,49 @@
 .xfvn-specimen {background:#000;color:#fff;display:grid;place-content:center;text-align:center;min-height:clamp(14rem,25vw,28rem);padding:1.5rem;font-size:clamp(1.55rem,3.2vw,4rem);line-height:1.07;position:sticky;top:5rem}
 .xfvn-glyphs {display:grid;grid-template-columns:1fr 1fr;gap:var(--gutter,1.5rem);margin-top:1rem}
 .xfvn-glyphs > div {min-width:0}
-#glyph-buttons {display:grid;grid-template-columns:repeat(auto-fill,minmax(3rem,1fr));align-content:start;gap:.5rem}
+#glyph-buttons {display:grid;align-content:start;gap:1.75rem}
+.xfvn-glyph-group {display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:.65rem}
+.xfvn-glyph-group h3 {grid-column:1/-1;margin:0 0 .25rem;font:600 .85rem system-ui}
+.xfvn-glyphs > div:last-child {position:sticky;top:4rem;align-self:start}
 #glyph-buttons button {border:0;border-radius:.8rem;min-height:2.8rem;font:inherit;font-size:1.25rem;background:#ebebeb;cursor:pointer}
-#glyph-buttons button:hover,#glyph-buttons button:focus-visible,#glyph-buttons button[aria-pressed="true"] {background:#000;color:#fff}
+#glyph-buttons button[aria-pressed="true"] {background:#000;color:#fff}
+#glyph-buttons button:focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+@media (hover:hover) {
+  #glyph-buttons button:hover {outline:1px solid currentColor;outline-offset:-1px}
+}
 #glyph-buttons .xfvn-more-glyphs {grid-column:1/-1;font:inherit}
 #glyph-preview {font-size:clamp(3rem,16vw,15rem);overflow:hidden}
+.xfvn-footer {margin-block:clamp(3rem,8vw,8rem) 1rem}
+.xfvn-footer-panel {background:#ebebeb;padding:clamp(1.25rem,3vw,3rem)}
+.xfvn-footer-brand {display:inline-flex;align-items:center;gap:.75rem;color:#000;font-size:2rem;font-weight:700;text-decoration:none}
+.xfvn-footer-brand img {object-fit:contain;mix-blend-mode:multiply}
+.xfvn-footer-columns {display:grid;grid-template-columns:minmax(0,3fr) minmax(10rem,1fr);gap:2rem;margin-top:2rem}
+.xfvn-footer h2 {font-size:inherit;margin:0 0 .65rem}
+.xfvn-footer h2:not(:first-child) {margin-top:1.5rem}
+.xfvn-footer-fonts {columns:3;list-style:none;padding:0;margin:0}
+.xfvn-footer li {break-inside:avoid}
+.xfvn-footer-columns a,.xfvn-footer-columns button {display:block;color:#555;padding:.25rem 0;text-align:left}
+.xfvn-footer-columns button {background:none;border:0;font:inherit;cursor:pointer;text-decoration:underline}
+.xfvn-footer-top {display:inline-block;margin-top:1rem}
+@media(max-width:767px) {
+  .xfvn-footer-columns {grid-template-columns:minmax(0,1fr)}
+  .xfvn-footer-fonts {columns:2}
+  .xfvn-glyph-group {grid-template-columns:repeat(7,minmax(0,1fr))}
+  .xfvn-glyphs > div:last-child {position:static}
+}
 #feature-options,#variable-controls {display:flex;flex-wrap:wrap;gap:.7rem;margin-block:1rem}
 #feature-sample {font-size:clamp(1.55rem,4vw,4rem);padding:1rem;overflow-wrap:anywhere}
-.xfvn-family-info {display:grid;grid-template-columns:auto 1fr;gap:.5rem 1.2rem}
+.xfvn-family-info {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter,1.5rem);margin-block:1rem 0}
 .xfvn-family-info dd {margin:0}
+.xfvn-info-card {padding:clamp(1rem,2.4vw,2rem);background:#ebebeb}
+.xfvn-info-card dt {font-weight:600;margin-bottom:.7rem}
+.xfvn-info-card dd {font-size:clamp(1.05rem,2vw,1.75rem)}
+.xfvn-subfamily-card {display:block;background:#ebebeb;color:#000;text-decoration:none;padding:clamp(1rem,2.4vw,2rem)}
+.xfvn-subfamily-card h3,.xfvn-subfamily-card p {margin:0}
+.xfvn-subfamily-card [data-card-font] {display:block;margin-top:2rem;font-size:clamp(3rem,8vw,8rem);font-family:var(--rendered-font-family,serif);font-variation-settings:var(--rendered-font-variation-settings,normal)}
+@media(max-width:767px) {
+  .xfvn-family-info {grid-template-columns:minmax(0,1fr)}
+}
 .xfvn-project-grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter,1rem);margin-top:1rem}
 .xfvn-project {overflow:hidden}
 .xfvn-project[hidden] {display:none}
