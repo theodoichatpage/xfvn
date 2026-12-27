@@ -616,7 +616,7 @@ function setupFamily(key, family) {
         slider.nextElementSibling.value = slider.value;
         card.style.setProperty(property, value(Number(slider.value)));
         if (name === "size" && text.hasAttribute("data-original-specimen")) {
-          text.style.setProperty("--specimen-size-scale", slider.valueAsNumber / Number(slider.defaultValue));
+          text.style.setProperty("--specimen-size-delta", slider.valueAsNumber - Number(slider.defaultValue));
         }
       });
     }
@@ -641,9 +641,9 @@ function setupFamily(key, family) {
   for (const [id, apply] of [
     ["size", (value) => {
       if (sample.hasAttribute("data-original-specimen")) {
-        sample.style.setProperty("--specimen-size-scale", value / Number($("#sample-size").defaultValue));
+        sample.style.setProperty("--specimen-size-delta", value - Number($("#sample-size").defaultValue));
       } else {
-        sample.style.fontSize = value + "px";
+        sample.closest(".product-sampler").style.setProperty("--specimen-size", value);
       }
     }],
     ["leading", (value) => { sample.style.lineHeight = value / 10; }],

@@ -130,11 +130,9 @@
 .xfvn-project div {padding:1rem}
 .xfvn-project h3,.xfvn-project p {margin:0;overflow-wrap:anywhere}
 .xfvn-sampler-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-xs,1rem) var(--gutter,1.5rem);container-type:inline-size}
-.xfvn-main-sampler,.xfvn-extra-sampler {min-width:0;container-type:inline-size}
-.xfvn-sampler-grid > :has([data-original-specimen]) {container-type:normal}
+.xfvn-main-sampler,.xfvn-extra-sampler {min-width:0}
 .xfvn-main-sampler,.xfvn-extra-sampler[data-specimen-card="2"] {grid-column:1/-1}
-.xfvn-extra-text {padding:.5rem;border:0;font-size:min(calc(var(--specimen-size) * 1px),calc(var(--specimen-size) * .048cqw));line-height:var(--specimen-leading);letter-spacing:var(--specimen-spacing,0);overflow-wrap:anywhere;white-space:pre-wrap}
-.xfvn-extra-sampler[data-specimen-card="3"] .xfvn-extra-text,.xfvn-extra-sampler[data-specimen-card="4"] .xfvn-extra-text {font-size:clamp(12px,calc(var(--specimen-size) * .096cqw),calc(var(--specimen-size) * 1px))}
+.xfvn-extra-text {padding:.5rem;border:0;line-height:var(--specimen-leading);letter-spacing:var(--specimen-spacing,0);overflow-wrap:anywhere;white-space:pre-wrap}
 .xfvn-extra-sampler .pill-range output {min-width:2em;text-align:center}
 @media(max-width:767px){.xfvn-sampler-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:1190px){
@@ -171,12 +169,18 @@
 .xfvn-migra-cover {display:block;width:100%;height:auto}
 .xfvn-sampler-controls {gap:.55rem}
 [data-original-specimen] {display:block;white-space:pre-wrap}
+body #family-sample, body .xfvn-extra-sampler[data-specimen-card] .xfvn-extra-text {
+  font-size:calc(var(--specimen-size) * .05cqw)
+}
 body #family-sample[data-original-specimen], body .xfvn-extra-sampler[data-specimen-card] [data-original-specimen] {
-  font-size:calc(var(--samplerFontSizeDesktop) * var(--specimen-size-scale,1));padding:0;margin:0
+  font-size:calc(var(--samplerFontSizeDesktop) + var(--specimen-size-delta,0) * .05cqw);padding:0;margin:0
 }
 @media(max-width:767px) {
+  body #family-sample, body .xfvn-extra-sampler[data-specimen-card] .xfvn-extra-text {
+    font-size:calc(var(--specimen-size) * .07224334600760456cqw + 2.20532319391635cqw)
+  }
   body #family-sample[data-original-specimen], body .xfvn-extra-sampler[data-specimen-card] [data-original-specimen] {
-    font-size:calc(var(--samplerFontSizeMobile) * var(--specimen-size-scale,1))
+    font-size:calc(var(--samplerFontSizeMobile) + var(--specimen-size-delta,0) * .07224334600760456cqw)
   }
 }
 input::-webkit-inner-spin-button,input::-webkit-outer-spin-button {-webkit-appearance:none}
