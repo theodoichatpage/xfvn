@@ -506,7 +506,7 @@ function setupFamily(key, family) {
     for (const [name, property, value] of [
       ["size", "--specimen-size", value => String(value)],
       ["leading", "--specimen-leading", value => String(value / 10)],
-      ["spacing", "--specimen-spacing", value => value / 1000 + "em"],
+      ["spacing", "--specimen-spacing", value => value / 100 + "em"],
     ]) {
       const slider = card.querySelector("[data-specimen-" + name + "]");
       slider?.addEventListener("input", () => {
@@ -544,7 +544,7 @@ function setupFamily(key, family) {
       }
     }],
     ["leading", (value) => { sample.style.lineHeight = value / 10; }],
-    ["spacing", (value) => { sample.style.letterSpacing = value / 1000 + "em"; }],
+    ["spacing", (value) => { sample.style.letterSpacing = value / 100 + "em"; }],
   ]) {
     const slider = $("#sample-" + id);
     const field = $("#" + id + "-output");
