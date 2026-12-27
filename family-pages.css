@@ -73,6 +73,7 @@
   .xfvn-glyphs > div:last-child {position:static}
 }
 #feature-options,#variable-controls {display:flex;flex-wrap:wrap;gap:.7rem;margin-block:1rem}
+#feature-options[hidden],#feature-sample[hidden] {display:none}
 #feature-sample {font-size:clamp(1.55rem,4vw,4rem);padding:1rem;overflow-wrap:anywhere}
 .xfvn-family-info {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter,1.5rem);margin-block:1rem 0}
 .xfvn-family-info dd {margin:0}
