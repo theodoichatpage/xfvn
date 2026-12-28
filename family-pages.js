@@ -780,6 +780,35 @@ function setupFooter(families, catalog) {
   $("main").after(footer);
 }
 
+function setupFamilyNavigation(key, families, collections) {
+  const parent = collections[key] ? key : Object.keys(collections).find(slug => collections[slug].includes(key));
+  if (!parent) return;
+  const bar = $(".xfvn-altera-family-bar") || document.createElement("nav");
+  bar.className = "xfvn-altera-family-bar";
+  bar.dataset.sourceNav = "";
+  bar.setAttribute("aria-label", "Font families");
+  const row = document.createElement("div");
+  row.className = "u-wrapper";
+  for (const slug of [parent, ...collections[parent]]) {
+    const family = families[slug];
+    if (!family) continue;
+    const link = document.createElement("a");
+    link.href = "/fonts/" + slug;
+    if (slug === key) link.setAttribute("aria-current", "page");
+    if (slug === parent) link.className = "xfvn-collection-overview-link";
+    const preview = document.createElement("span");
+    preview.textContent = "Aa";
+    preview.dataset.cardFont = slug;
+    preview.setAttribute("aria-hidden", "true");
+    const label = slug === parent ? family.sortName.replace(/ Collection$/, "") + " Collection" :
+      family.sortName.replace(families[parent].sortName.replace(/ Collection$/, "") + " ", "") + " Family";
+    link.append(preview, label);
+    row.append(link);
+  }
+  bar.replaceChildren(row);
+  $(".page-header").before(bar);
+}
+
 function setupFamilyDetails(key, families) {
   setupCommercialLicenses(key, families[key]);
   const info = $("#infos .xfvn-family-info");
@@ -841,7 +870,7 @@ function setupFamilyDetails(key, families) {
       infoLink.before(link);
     }
   }
-  const links = [...document.querySelectorAll('.xfvn-altera-family-bar a[href^="/fonts/"]')];
+  const links = [...document.querySelectorAll('.xfvn-altera-family-bar a[href^="/fonts/"]:not(.xfvn-collection-overview-link)')];
   if (links.length < 2) return;
   const section = document.createElement("section");
   section.id = "sub-families";
@@ -1292,6 +1321,7 @@ try {
   setupFooter(families, layouts.catalog);
   setupHeader(families);
   if (family) {
+    setupFamilyNavigation(family.dataset.familyKey, families, layouts.collections || {});
     setupFamilyDetails(family.dataset.familyKey, families);
     arrangeFamily(family.dataset.familyKey, families, layouts[family.dataset.familyKey]);
     keepSamplerLinkAligned();
