@@ -12,7 +12,8 @@ function keepSamplerLinkAligned() {
   const align = () => {
     if (listeners.signal.aborted || location.hash !== "#sampler") return;
     const inset = parseFloat(getComputedStyle(sampler).scrollMarginTop) || 0;
-    if (Math.abs(sampler.getBoundingClientRect().top - inset) > 2) {
+    const top = sampler.getBoundingClientRect().top - (window.visualViewport?.offsetTop || 0);
+    if (Math.abs(top - inset) > 2) {
       sampler.scrollIntoView({block: "start", behavior: "instant"});
     }
   };
