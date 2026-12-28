@@ -290,6 +290,13 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 }
 .xfvn-motion-cover > video {visibility: hidden}
 .xfvn-motion-cover.is-playing > video {visibility: visible}
+@media (prefers-reduced-motion: no-preference) {
+  .xfvn-motion-cover {
+    transition: opacity var(--duration-extra-longer, .8s) var(--ease-out-quint, ease-out),
+      transform var(--duration-extra-longer, .8s) var(--ease-out-quint, ease-out);
+  }
+  .xfvn-motion-cover.xfvn-cover-entering {opacity: 0; transform: translateY(2rem)}
+}
 @media (min-width: 768px) {
   .product-top-image.xfvn-motion-cover {
     width: 100%;

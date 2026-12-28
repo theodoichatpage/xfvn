@@ -381,6 +381,15 @@ function setupProductCover(cover, source) {
   cover.replaceChildren(image);
   cover.classList.add("xfvn-motion-cover");
   setupParallax(image, cover);
+  if (!reducedMotion.matches) {
+    cover.classList.add("xfvn-cover-entering");
+    const reveal = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      cover.classList.remove("xfvn-cover-entering");
+      reveal.disconnect();
+    }, {rootMargin: "-50px"});
+    reveal.observe(cover);
+  }
   if (!source) return;
 
   const video = document.createElement("video");
