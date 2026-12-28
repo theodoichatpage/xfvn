@@ -198,8 +198,10 @@ function observeSpecimens(families) {
       const family = families[target.dataset.cardFont];
       const preferred = target.dataset.previewWeight;
       const altera = family.previewStyles?.find((style) => style.id === "altera-collection-preview" && style.name === "Regular");
-      const face = altera || (preferred && family.styles.find((style) => style.name.toLowerCase() === preferred))
-        || family.styles[family.trial[0].index];
+      const face = altera || (preferred && (family.previewStyles || family.styles)
+        .find((style) => style.name.toLowerCase() === preferred))
+        || family.styles[family.trial[0]?.index] || family.previewStyles?.[0];
+      if (!face) continue;
       loadFace(family, face).then((font) => {
         document.fonts.add(font);
         target.style.setProperty("--rendered-font-family", specimenFontFamily(font, face));
@@ -1113,6 +1115,8 @@ function arrangeFamily(key, families, layout) {
       badgeWrapper.append(badge);
       const content = document.createElement("div");
       content.className = "u-font product-features__feature-content";
+      content.dataset.cardFont = key;
+      content.dataset.previewWeight = "regular";
       const off = document.createElement("div");
       const on = document.createElement("div");
       const mode = compare ? "product-features__feature-comp" : "product-features__onoff";
