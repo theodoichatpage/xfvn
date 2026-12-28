@@ -1308,6 +1308,26 @@ function setupHeader(families) {
   const dialog = $(".xfvn-header-dialog");
   const title = $("#xfvn-header-dialog-title");
   const content = $("#xfvn-header-dialog-content");
+  const familyHeader = document.body.dataset.view === "family" && $(".page-header");
+  if (familyHeader) {
+    const header = $(".xfvn-library-header");
+    const brand = header.querySelector(".xfvn-header-brand");
+    const wordmark = document.createElement("a");
+    wordmark.className = "xfvn-header-wordmark";
+    wordmark.href = "/";
+    wordmark.textContent = "Xưởng Font";
+    brand.append(wordmark);
+    const catalog = document.createElement("nav");
+    catalog.className = "xfvn-header-primary xfvn-header-catalog";
+    catalog.setAttribute("aria-label", "Navigation");
+    catalog.innerHTML = '<a href="/">All fonts</a><button type="button" class="link" data-header-section="Font starter pack">Font starter pack</button><a href="/font-in-use">Font in use</a><button type="button" class="link" data-header-section="Academy">Academy</button><button type="button" class="link" data-header-section="Support">Support</button>';
+    header.querySelector(".xfvn-header-primary").after(catalog);
+    const setHeader = () => {
+      header.classList.toggle("xfvn-header-at-top", familyHeader.getBoundingClientRect().bottom > header.offsetHeight);
+    };
+    new IntersectionObserver(setHeader, {rootMargin: "-57px 0px 0px"}).observe(familyHeader);
+    setHeader();
+  }
   const purchase = [...document.querySelectorAll(".page-header button[disabled]")]
     .find(button => button.textContent.trim() === "Buy Now");
   if (purchase) {
@@ -1320,9 +1340,10 @@ function setupHeader(families) {
     title.textContent = section;
     content.replaceChildren();
     if (section === "Menu") {
-      const nav = $(".xfvn-header-primary").cloneNode(true);
-      nav.classList.remove("xfvn-header-primary");
-      if (document.body.dataset.view === "family") {
+      const fromCatalog = $(".xfvn-header-at-top .xfvn-header-catalog");
+      const nav = (fromCatalog || $(".xfvn-header-primary")).cloneNode(true);
+      nav.classList.remove("xfvn-header-primary", "xfvn-header-catalog");
+      if (document.body.dataset.view === "family" && !fromCatalog) {
         const all = document.createElement("a");
         all.href = "/";
         all.textContent = "All fonts";
