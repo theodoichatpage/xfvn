@@ -1308,6 +1308,14 @@ function setupHeader(families) {
   const dialog = $(".xfvn-header-dialog");
   const title = $("#xfvn-header-dialog-title");
   const content = $("#xfvn-header-dialog-content");
+  const purchase = [...document.querySelectorAll(".page-header button[disabled]")]
+    .find(button => button.textContent.trim() === "Buy Now");
+  if (purchase) {
+    const stickyPurchase = purchase.cloneNode(true);
+    stickyPurchase.classList.remove("button--large");
+    stickyPurchase.classList.add("button--small", "xfvn-sticky-buy");
+    $(".xfvn-header-actions")?.append(stickyPurchase);
+  }
   function openSection(section) {
     title.textContent = section;
     content.replaceChildren();
