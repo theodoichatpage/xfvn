@@ -918,18 +918,20 @@ function arrangeFamily(key, families, layout) {
     siblings?.remove();
     overview.querySelector("ul").style.setProperty("--xfvn-subfamily-columns",
       Math.min(3, overview.querySelectorAll("li").length));
-    // Overview cards open the family page. The Sampler navigation still opens the branch list.
+    const samplerLinks = document.createElement("nav");
+    samplerLinks.className = "p-cluster";
+    samplerLinks.setAttribute("aria-label", "Branch Samplers");
     for (const link of overview.querySelectorAll("a[href$='#sampler']")) {
       const sampler = document.createElement("a");
-      sampler.className = "xfvn-branch-sampler";
+      sampler.className = "button button--small button--secondary-outline xfvn-branch-sampler";
       sampler.href = link.href;
-      sampler.textContent = "Sampler";
-      sampler.setAttribute("aria-label", "Open Sampler for " + link.querySelector("h2").textContent);
-      link.closest("li").append(sampler);
+      sampler.textContent = link.querySelector("h2").textContent + " Sampler";
+      samplerLinks.append(sampler);
       link.href = link.pathname;
       const action = link.querySelector(".card-product__check");
       if (action) action.textContent = "Check it out";
     }
+    overview.querySelector("ul").after(samplerLinks);
   } else if (siblings) {
     $("#checkout").after(siblings);
   }
