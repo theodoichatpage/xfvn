@@ -273,7 +273,10 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 .xfvn-source-cover img {display:block;width:100%;height:auto}
 .product-top-image.xfvn-motion-cover {
   position: relative;
+  width: 92vw;
+  max-width: 100%;
   aspect-ratio: 4 / 3;
+  margin-inline: auto;
   overflow: clip;
 }
 .product-top-image.xfvn-motion-cover > :is(img, video) {
@@ -287,6 +290,22 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 }
 .xfvn-motion-cover > video {visibility: hidden}
 .xfvn-motion-cover.is-playing > video {visibility: visible}
+@media (min-width: 768px) {
+  .product-top-image.xfvn-motion-cover {
+    width: 100%;
+    max-width: 122.5rem;
+  }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .product-top-image.xfvn-motion-cover {
+    animation: xfvn-cover-reduce ease-out both;
+    animation-timeline: view();
+  }
+}
+@keyframes xfvn-cover-reduce {
+  0%, 20% {clip-path: inset(0)}
+  80%, 100% {clip-path: inset(0 6.25vw round 20px)}
+}
 @media (prefers-reduced-motion: reduce) {
   .product-top-image.xfvn-motion-cover > img {height: 100%; transform: none}
   .xfvn-motion-cover > video {display: none}
