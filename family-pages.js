@@ -2,6 +2,42 @@ const $ = (selector) => document.querySelector(selector);
 const contactEmail = "xuongfont@gmail.com";
 const facebookUrl = "https://www.facebook.com/xuongfont";
 
+function keepSamplerLinkAligned() {
+  if (location.hash !== "#sampler" ||
+      performance.getEntriesByType("navigation")[0]?.type === "back_forward") return;
+  const sampler = $("#sampler");
+  if (!sampler?.getClientRects().length) return;
+
+  const listeners = new AbortController();
+  const align = () => {
+    if (listeners.signal.aborted || location.hash !== "#sampler") return;
+    const inset = parseFloat(getComputedStyle(sampler).scrollMarginTop) || 0;
+    if (Math.abs(sampler.getBoundingClientRect().top - inset) > 2) {
+      sampler.scrollIntoView({block: "start", behavior: "instant"});
+    }
+  };
+  // Specimen media and heading fonts above the fragment can resize after the native jump.
+  const observer = new ResizeObserver(align);
+  for (let section = sampler.closest("section").previousElementSibling;
+       section; section = section.previousElementSibling) {
+    observer.observe(section);
+  }
+  const stop = () => {
+    observer.disconnect();
+    listeners.abort();
+  };
+  const options = {capture: true, passive: true, signal: listeners.signal};
+  for (const event of ["wheel", "touchstart", "pointerdown", "keydown", "hashchange"]) {
+    window.addEventListener(event, stop, options);
+  }
+  window.addEventListener("load", align, {once: true, signal: listeners.signal});
+  document.fonts.ready.then(align);
+  requestAnimationFrame(align);
+  setTimeout(stop, 5000);
+}
+
+keepSamplerLinkAligned();
+
 async function readMember(url, member, signal) {
   const end = member.offset + member.length - 1;
   const response = await fetch(url, {headers: {Range: "bytes=" + member.offset + "-" + end}, signal});
