@@ -37,8 +37,6 @@ function keepSamplerLinkAligned() {
   setTimeout(stop, 5000);
 }
 
-keepSamplerLinkAligned();
-
 async function readMember(url, member, signal) {
   const end = member.offset + member.length - 1;
   const response = await fetch(url, {headers: {Range: "bytes=" + member.offset + "-" + end}, signal});
@@ -965,15 +963,29 @@ function arrangeFamily(key, families, layout) {
   info.prepend(article);
   const infoGrid = document.createElement("div");
   infoGrid.className = "xfvn-source-info";
-  for (const [name, value] of layout.info) {
-    const card = document.createElement("div");
-    card.className = "p-card";
-    const label = document.createElement("h3");
-    label.textContent = name;
-    const text = document.createElement("p");
-    text.textContent = value;
-    card.append(label, text);
-    infoGrid.append(card);
+  const infoValues = new Map(layout.info);
+  for (const names of [["Designer", "Collaborators"], ["Categories"], ["Styles", "Version"], ["Available formats", "Language Support"]]) {
+    const column = document.createElement("div");
+    const cardFor = name => {
+      const section = document.createElement("section");
+      const label = document.createElement("h3");
+      label.textContent = name;
+      const text = document.createElement("p");
+      text.textContent = infoValues.get(name);
+      section.append(label, text);
+      return section;
+    };
+    if (names[0] === "Designer") {
+      for (const name of names.filter(name => infoValues.has(name))) {
+        const card = cardFor(name);
+        card.className = "p-card xfvn-credit-card";
+        column.append(card);
+      }
+    } else {
+      column.className = "p-card";
+      column.append(...names.filter(name => infoValues.has(name)).map(cardFor));
+    }
+    infoGrid.append(column);
   }
   info.append(infoGrid);
   $(".xfvn-family-info").hidden = true;
@@ -1076,6 +1088,9 @@ function arrangeFamily(key, families, layout) {
   const ordered = layout.order.map(type => nodes[type]).filter(Boolean);
   marker.after(...ordered);
   marker.remove();
+  if (["#styles", "#variable", "#glyphs", "#features", "#infos", "#checkout"].includes(location.hash)) {
+    requestAnimationFrame(() => $(location.hash)?.scrollIntoView({block:"start",behavior:"instant"}));
+  }
 }
 
 async function setupCommercialLicenses(key, family) {
@@ -1279,6 +1294,7 @@ try {
   if (family) {
     setupFamilyDetails(family.dataset.familyKey, families);
     arrangeFamily(family.dataset.familyKey, families, layouts[family.dataset.familyKey]);
+    keepSamplerLinkAligned();
   }
   observeSpecimens(families);
   if (family) setupFamily(family.dataset.familyKey, families[family.dataset.familyKey]);

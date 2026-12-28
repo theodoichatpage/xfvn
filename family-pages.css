@@ -273,8 +273,9 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 .xfvn-source-intro h2 {font-size:clamp(1.8rem,4vw,3.75rem);line-height:1;margin:0}
 .xfvn-source-info,.xfvn-source-features {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter,1.25rem);margin-top:1.25rem}
 .xfvn-source-info .p-card {padding:1.25rem;background:#ebebeb;overflow-wrap:anywhere}
-.xfvn-source-info .p-card:nth-child(1) {background:#ff3000}
-.xfvn-source-info .p-card:nth-child(2) {background:#000;color:#fff}
+.xfvn-source-info .xfvn-credit-card {background:#ff3000}
+.xfvn-source-info .xfvn-credit-card + .xfvn-credit-card {background:#000;color:#fff;margin-top:1rem}
+.xfvn-source-info > .p-card > section + section {margin-top:1.4rem}
 .xfvn-source-info h3 {font-size:.85rem;margin:0}
 .xfvn-source-features .xfvn-feature-card {grid-column:span var(--feature-span,2);border:0;background:#ebebeb;padding:1.3rem;cursor:pointer;min-width:0}
 .xfvn-source-features .xfvn-feature-example {display:block;font-size:clamp(1.5rem,5vw,5rem);overflow-wrap:anywhere}
@@ -283,6 +284,7 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 .xfvn-source-projects img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
 .xfvn-source-projects span {position:absolute;bottom:1rem;left:1rem;background:#fff;color:#000;border-radius:999px;padding:.4rem .8rem}
 @media(max-width:767px) {
+  main[data-family-overview] {overflow-x:clip}
   .xfvn-footer .xfvn-footer-columns,.xfvn-source-intro {grid-template-columns:1fr}
   [data-sampler-branches] .product-subfamilies__products {grid-template-columns:repeat(2,minmax(0,1fr))}
   .xfvn-source-info {grid-template-columns:repeat(2,minmax(0,1fr))}
