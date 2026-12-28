@@ -594,14 +594,17 @@ function setupFamily(key, family) {
       const label = document.createElement("label");
       const slider = document.createElement("input");
       Object.assign(slider, {type:"range", min, max, value:coordinates?.[tag] ?? value, step:"any", name:tag});
-      label.append(({wght: "Weight", wdth: "Width"})[tag] || tag, " ", slider);
+      const valueOutput = document.createElement("output");
+      valueOutput.textContent = String(Math.round(Number(slider.value) * 100) / 100);
+      label.append(({wght: "Weight", wdth: "Width", slnt:"Slant", ital:"Italic"})[tag] || tag, " ", slider, valueOutput);
       variable.append(label);
     }
     variable.oninput = () => {
-      const settings = fontSettings(Object.fromEntries([...variable.querySelectorAll("input")]
-        .map(input => [input.name, Number(input.value)])));
-      sample.style.fontVariationSettings = specimen.style.fontVariationSettings = settings;
+      const axes = [...variable.querySelectorAll("input")];
+      for (const input of axes) input.nextElementSibling.textContent = String(Math.round(Number(input.value) * 100) / 100);
+      const settings = fontSettings(Object.fromEntries(axes.map(input => [input.name, Number(input.value)])));
       if (variablePreview) variablePreview.style.fontVariationSettings = settings;
+      else sample.style.fontVariationSettings = specimen.style.fontVariationSettings = settings;
     };
   }
   if (family.glyphDefault) {
@@ -946,32 +949,37 @@ function arrangeFamily(key, families, layout) {
     }
     return;
   }
+  const included = new Set(layout.order);
   const title = families[key].sortName;
   const heading = $("#family-title");
   if (heading) heading.textContent = title;
   const intro = $(".page-header__description");
-  if (intro) intro.textContent = layout.intro;
+  if (intro && layout.intro) intro.textContent = layout.intro;
   let cover = $(".product-top-image");
-  if (!cover) {
-    cover = document.createElement("section");
-    cover.className = "product-top-image xfvn-source-cover";
+  if (layout.poster) {
+    if (!cover) {
+      cover = document.createElement("section");
+      cover.className = "product-top-image xfvn-source-cover";
+    }
+    const poster = new Image();
+    poster.src = layout.poster;
+    poster.alt = title + " specimen";
+    if (key === "valve" || key.startsWith("valve-")) {
+      poster.width = 1600;
+      poster.height = 1200;
+    }
+    cover.replaceChildren(poster);
+    cover.classList.add("xfvn-source-cover");
+    $(".page-header").after(cover);
   }
-  const poster = new Image();
-  poster.src = layout.poster;
-  poster.alt = title + " specimen";
-  poster.width = 1600;
-  poster.height = 1200;
-  cover.replaceChildren(poster);
-  cover.classList.add("xfvn-source-cover");
-  $(".page-header").after(cover);
-  main.querySelectorAll(":scope > .product-gallery-images").forEach(node => node.remove());
+  if (layout.galleries.length) main.querySelectorAll(":scope > .product-gallery-images").forEach(node => node.remove());
 
   const variable = $("#variable");
   if (layout.variable) {
     variable.classList.add("xfvn-source-variable");
     const specimen = document.createElement("p");
     specimen.id = "variable-preview";
-    specimen.textContent = overview ? title + " Collection" : title + " Family";
+    specimen.textContent = layout.variableText || (overview ? title + " Collection" : title + " Family");
     variable.querySelector("h2").textContent = title + " is variable";
     $("#variable-controls").before(specimen);
   } else {
@@ -991,11 +999,12 @@ function arrangeFamily(key, families, layout) {
     paragraphs.append(paragraph);
   }
   article.append(displayTitle, paragraphs);
-  info.prepend(article);
+  if (layout.title || layout.description.length) info.prepend(article);
   const infoGrid = document.createElement("div");
   infoGrid.className = "xfvn-source-info";
   const infoValues = new Map(layout.info);
-  for (const names of [["Designer", "Collaborators"], ["Categories"], ["Styles", "Version"], ["Available formats", "Language Support"]]) {
+  for (const names of [["Designer", "Designers", "Collaborators"], ["Categories"], ["Styles", "Version"], ["Available formats", "Language Support"]]) {
+    if (!names.some(name => infoValues.has(name))) continue;
     const column = document.createElement("div");
     const cardFor = name => {
       const section = document.createElement("section");
@@ -1018,11 +1027,19 @@ function arrangeFamily(key, families, layout) {
     }
     infoGrid.append(column);
   }
-  info.append(infoGrid);
-  $(".xfvn-family-info").hidden = true;
+  if (infoGrid.children.length) {
+    info.append(infoGrid);
+    const existingInfo = $(".xfvn-family-info");
+    if (families[key].glyphDefault) {
+      for (const card of existingInfo.children) {
+        card.hidden = !card.querySelector("#glyph-count, #glyph-total");
+      }
+    } else existingInfo.hidden = true;
+  }
 
   const features = $("#features");
   if (layout.features.length) {
+    features.querySelector(".xfvn-feature-cards")?.remove();
     features.querySelector("h2").textContent = title + "’s Features";
     const cards = document.createElement("div");
     cards.className = "xfvn-source-features";
@@ -1051,7 +1068,7 @@ function arrangeFamily(key, families, layout) {
     features.hidden = false;
     $("#feature-options").hidden = $("#feature-sample").hidden = true;
     const infoLink = $('.xfvn-header-primary a[href="#infos"]');
-    if (infoLink) {
+    if (infoLink && !$('.xfvn-header-primary a[href="#features"]')) {
       const link = infoLink.cloneNode();
       link.href = "#features";
       link.textContent = "Features";
@@ -1078,10 +1095,11 @@ function arrangeFamily(key, families, layout) {
   }
   if (cards.length) pairings.replaceChildren(...cards);
   const projects = $("#in-use .xfvn-project-grid");
-  projects.className = "xfvn-project-grid xfvn-source-projects";
-  projects.replaceChildren(...layout.projects.map(([slug, label, url]) => {
+  if (layout.projects.length) {
+    projects.className = "xfvn-project-grid xfvn-source-projects";
+    projects.replaceChildren(...layout.projects.map(([slug, label, url]) => {
     const item = document.createElement("a");
-    item.href = "/font-in-use#" + slug;
+    item.href = slug ? "/font-in-use#" + slug : "/font-in-use";
     item.className = "p-card";
     const image = new Image();
     image.src = url;
@@ -1091,7 +1109,17 @@ function arrangeFamily(key, families, layout) {
     caption.textContent = label;
     item.append(image, caption);
     return item;
-  }));
+    }));
+  }
+  for (const [type, selector, available] of [
+    ["product-inuse","#in-use", layout.projects.length],
+    ["product-pairings","#pairings",cards.length],
+  ]) {
+    if (!included.has(type) || !available) {
+      $(selector).hidden = true;
+      $(`.xfvn-header-primary a[href="${selector}"]`)?.remove();
+    }
+  }
   const nodes = {
     "page-header":$(".page-header"), "product-top-image":cover,
     "product-subfamilies":overview || siblings, "product-styles":$("#styles"),
@@ -1116,7 +1144,7 @@ function arrangeFamily(key, families, layout) {
   const first = nodes["page-header"];
   const marker = document.createComment("Product sections");
   first.before(marker);
-  const ordered = layout.order.map(type => nodes[type]).filter(Boolean);
+  const ordered = [...new Set(layout.order.map(type => nodes[type]).filter(Boolean))];
   marker.after(...ordered);
   marker.remove();
   if (["#styles", "#variable", "#glyphs", "#features", "#infos", "#checkout"].includes(location.hash)) {
@@ -1323,9 +1351,13 @@ try {
   setupFooter(families, layouts.catalog);
   setupHeader(families);
   if (family) {
+    const key = family.dataset.familyKey;
+    const slot = key.charCodeAt(0) % 8;
+    const sourceLayouts = layouts[key] ? {} : await fetch("/family-layouts-" + slot + ".json")
+      .then(result => result.ok ? result.json() : {}).catch(() => ({}));
     setupFamilyNavigation(family.dataset.familyKey, families, layouts.collections || {});
     setupFamilyDetails(family.dataset.familyKey, families);
-    arrangeFamily(family.dataset.familyKey, families, layouts[family.dataset.familyKey]);
+    arrangeFamily(key, families, layouts[key] || sourceLayouts[key]);
     keepSamplerLinkAligned();
   }
   observeSpecimens(families);
