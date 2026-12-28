@@ -55,6 +55,7 @@ async function readMember(url, member, signal) {
 }
 
 const webPreviews = new Map();
+let glyphSupplementFiles;
 
 const originalHeader = document.querySelector("[data-original-product-header]");
 if (originalHeader) {
@@ -109,9 +110,29 @@ async function loadFace(family, face, signal) {
         throw error;
       }));
     }
-    return webPreviews.get(face.src);
+    const main = webPreviews.get(face.src);
+    if (!face.glyphSupplement) return main;
+    glyphSupplementFiles ??= fetch("/glyph-preview-supplements.json").then(response => {
+      if (!response.ok) throw Error("Could not load additional glyphs");
+      return response.json();
+    }).catch(error => {
+      glyphSupplementFiles = undefined;
+      throw error;
+    });
+    const supplements = await glyphSupplementFiles;
+    const asset = face.glyphSupplement;
+    if (!supplements[asset]) throw Error("Missing glyph supplement");
+    const src = "data:font/woff2;base64," + supplements[asset];
+    const [font, fallback] = await Promise.all([main, loadFace(family, {id:asset, src}, signal)]);
+    document.fonts.add(fallback);
+    return font;
   }
   return new FontFace("XFVN-" + face.id, await readMember(family.url, face, signal)).load();
+}
+
+function specimenFontFamily(font, face) {
+  const main = '"' + font.family + '"';
+  return face.glyphSupplement ? main + ', "XFVN-' + face.glyphSupplement + '"' : main;
 }
 
 const fontSettings = (coordinates = {}) => Object.entries(coordinates)
@@ -183,7 +204,7 @@ function observeSpecimens(families) {
         || family.styles[family.trial[0].index];
       loadFace(family, face).then((font) => {
         document.fonts.add(font);
-        target.style.setProperty("--rendered-font-family", '"' + font.family + '"');
+        target.style.setProperty("--rendered-font-family", specimenFontFamily(font, face));
         if (face.coordinates) target.style.setProperty("--rendered-font-variation-settings", fontSettings(face.coordinates));
       }).catch(() => {}).finally(() => target.classList.add("p-custom-font--isLoaded"));
     }
@@ -413,18 +434,19 @@ function setupFamily(key, family) {
   glyphCode.append(codeLabel);
   let glyphRequest = 0;
   let selectedGlyph;
-  glyphStyle.addEventListener("change", async () => {
+  async function renderGlyphStyle() {
     const request = ++glyphRequest;
     const face = styles[Number(glyphStyle.value)];
     try {
       const font = await loadFace(family, face);
       if (request !== glyphRequest) return;
       document.fonts.add(font);
-      showGlyphs(family.profiles[face.profile], '"' + font.family + '"', face.coordinates);
+      showGlyphs(family.profiles[face.glyphProfile ?? face.profile], specimenFontFamily(font, face), face.coordinates);
     } catch {
       if (request === glyphRequest) codeLabel.textContent = "Could not load this style.";
     }
-  });
+  }
+  glyphStyle.addEventListener("change", renderGlyphStyle);
   const featureSample = $("#feature-sample");
   const tabLinks = [...document.querySelectorAll(".xfvn-header-primary a[href^='#']")];
   const sectionObserver = new IntersectionObserver(entries => {
@@ -453,7 +475,7 @@ function setupFamily(key, family) {
       loadFace(family, face).then(font => {
         document.fonts.add(font);
         const name = button.querySelector("span");
-        name.style.fontFamily = '"' + font.family + '"';
+        name.style.fontFamily = specimenFontFamily(font, face);
         name.style.fontVariationSettings = fontSettings(face.coordinates);
       }).catch(() => {});
     }
@@ -466,11 +488,13 @@ function setupFamily(key, family) {
       Array.from({length: end - start + 1}, (_, i) => start + i));
     const visibleChars = chars.filter(code => !/[\p{Cc}\p{Cf}]/u.test(String.fromCodePoint(code)));
     const groups = new Map(["Uppercase", "Lowercase", "Digits", "Punctuation & Symbols",
-      "Latin Extended-A", "Latin Extended", "Other characters"].map(name => [name, []]));
+      "Latin Extended-A", "Latin Extended", "Arabic", "Cyrillic", "Other characters"].map(name => [name, []]));
     for (const code of visibleChars) {
       const char = String.fromCodePoint(code);
       const group = /[A-Z]/.test(char) ? "Uppercase" : /[a-z]/.test(char) ? "Lowercase"
-        : /[0-9]/.test(char) ? "Digits" : /[\p{P}\p{S}\p{Z}]/u.test(char) ? "Punctuation & Symbols"
+        : /[0-9]/.test(char) ? "Digits" : /\p{Script=Arabic}/u.test(char) ? "Arabic"
+        : /\p{Script=Cyrillic}/u.test(char) ? "Cyrillic"
+        : /[\p{P}\p{S}\p{Z}]/u.test(char) ? "Punctuation & Symbols"
         : code >= 0x100 && code <= 0x17f ? "Latin Extended-A"
         : /\p{Script=Latin}/u.test(char) ? "Latin Extended" : "Other characters";
       groups.get(group).push(code);
@@ -486,6 +510,8 @@ function setupFamily(key, family) {
       glyphPreview.setAttribute("aria-label", glyph.textContent + ", " + codeLabel.textContent);
     };
     $("#glyph-count").textContent = chars.length.toLocaleString();
+    const glyphTotal = $("#glyph-total");
+    if (glyphTotal) glyphTotal.textContent = profile.glyphCount.toLocaleString();
     glyphButtons.replaceChildren();
     codeLabel.textContent = "";
     if (selectedCode !== undefined) showGlyph(selectedCode);
@@ -580,6 +606,10 @@ function setupFamily(key, family) {
       if (variablePreview) variablePreview.style.fontVariationSettings = settings;
     };
   }
+  if (family.glyphDefault) {
+    glyphStyle.value = String(styles.findIndex(face => face.name === family.glyphDefault));
+    void renderGlyphStyle();
+  }
   async function render() {
     controller?.abort();
     const request = new AbortController();
@@ -592,10 +622,11 @@ function setupFamily(key, family) {
       document.fonts.add(font);
       if (active && !family.previewStyles) document.fonts.delete(active);
       active = font;
-      const cssFamily = '"' + font.family + '", Georgia, serif';
+      const familyList = specimenFontFamily(font, face);
+      const cssFamily = familyList + ", Georgia, serif";
       sample.style.fontFamily = cssFamily;
       specimen.style.fontFamily = cssFamily;
-      specimen.style.setProperty("--rendered-font-family", '"' + font.family + '"');
+      specimen.style.setProperty("--rendered-font-family", familyList);
       if (!originalHeader) $("#family-title").style.fontFamily = cssFamily;
       showProfile(family.profiles[face.profile], cssFamily, face.coordinates);
       for (const button of document.querySelectorAll("[data-style-index]")) {
@@ -667,7 +698,7 @@ function setupFamily(key, family) {
         const font = await loadFace(family, face, current.signal);
         if (current.signal.aborted) return;
         document.fonts.add(font);
-        text.style.fontFamily = '"' + font.family + '"';
+        text.style.fontFamily = specimenFontFamily(font, face);
         text.style.fontVariationSettings = fontSettings(face.coordinates);
       } catch {
         if (!current.signal.aborted) text.style.fontFamily = "";
