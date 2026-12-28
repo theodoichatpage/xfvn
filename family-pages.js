@@ -756,19 +756,22 @@ function setupFamily(key, family) {
   void render();
 }
 
-function setupFooter(families) {
+function setupFooter(families, catalog) {
   const footer = document.createElement("footer");
   footer.className = "xfvn-footer u-wrapper";
   footer.innerHTML = `<div class="p-card xfvn-footer-panel">
-    <a class="xfvn-footer-brand" href="/"><img src="/icon-192.png" width="45" height="45" alt=""> XFVN</a>
+    <a class="xfvn-footer-brand" href="/"><img src="/icon-192.png" width="45" height="45" alt=""> Xưởng Font</a>
     <div class="xfvn-footer-columns">
       <nav aria-label="All fonts"><h2>All Fonts</h2><ul class="xfvn-footer-fonts"></ul></nav>
-      <div><h2>Contact us</h2><a href="mailto:${contactEmail}">${contactEmail}</a>
-      <a href="${facebookUrl}">Facebook · Xưởng Font</a>
-      <h2>Explore XFVN</h2><a href="/">All fonts</a><a href="/font-in-use">Font in use</a></div>
-    </div></div><a class="xfvn-footer-top" href="#MainContent">↑ Back to top</a>`;
+      <div><h2>Support</h2><a href="mailto:${contactEmail}">${contactEmail}</a>
+      <h2>Follow us</h2><a href="${facebookUrl}">Facebook · Xưởng Font</a></div>
+      <div><h2>Explore XFVN</h2><a href="/">All fonts</a><a href="/font-in-use">Font in use</a></div>
+    </div><p class="xfvn-footer-copyright">© ${new Date().getFullYear()} Xưởng Font. All rights reserved.</p></div>
+    <div class="xfvn-footer-bottom"><a class="xfvn-footer-top" href="#MainContent">↑ Back to top</a><a href="/">Xưởng Font</a></div>`;
   const list = footer.querySelector(".xfvn-footer-fonts");
-  for (const [key, family] of Object.entries(families).sort(([, a], [, b]) => a.recent - b.recent)) {
+  for (const key of catalog || Object.keys(families)) {
+    const family = families[key];
+    if (!family) continue;
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.href = "/fonts/" + key;
@@ -869,6 +872,210 @@ function setupFamilyDetails(key, families) {
     cards.append(card);
   }
   $("#pairings").before(section);
+}
+
+function arrangeFamily(key, families, layout) {
+  const main = $("main");
+  const overview = $("[data-sampler-branches]");
+  const siblings = $("#sub-families");
+  if (overview) {
+    main.dataset.familyOverview = "true";
+    for (const id of ["styles", "glyphs", "features"]) {
+      document.getElementById(id).hidden = true;
+      $(`.xfvn-header-primary a[href="#${id}"]`)?.remove();
+    }
+    const cover = $(".product-top-image") || $(".page-header");
+    cover.after(overview);
+    $("#pairings").after($("#in-use"));
+    overview.querySelector("h2").textContent = "Explore the sub-families";
+    siblings?.remove();
+    overview.querySelector("ul").style.setProperty("--xfvn-subfamily-columns",
+      Math.min(3, overview.querySelectorAll("li").length));
+    // Overview cards open the family page. The Sampler navigation still opens the branch list.
+    for (const link of overview.querySelectorAll("a[href$='#sampler']")) {
+      const sampler = document.createElement("a");
+      sampler.className = "xfvn-branch-sampler";
+      sampler.href = link.href;
+      sampler.textContent = "Sampler";
+      sampler.setAttribute("aria-label", "Open Sampler for " + link.querySelector("h2").textContent);
+      link.closest("li").append(sampler);
+      link.href = link.pathname;
+      const action = link.querySelector(".card-product__check");
+      if (action) action.textContent = "Check it out";
+    }
+  } else if (siblings) {
+    $("#checkout").after(siblings);
+  }
+  if (!layout) {
+    const variable = $("#variable");
+    if (!$("#variable-preview") && families[key].profiles.some(profile => profile.axes.length)) {
+      variable.classList.add("xfvn-source-variable");
+      const specimen = document.createElement("p");
+      specimen.id = "variable-preview";
+      specimen.textContent = families[key].sortName + (overview ? " Collection" : "");
+      $("#variable-controls").before(specimen);
+    }
+    return;
+  }
+  const title = families[key].sortName;
+  const heading = $("#family-title");
+  if (heading) heading.textContent = title;
+  const intro = $(".page-header__description");
+  if (intro) intro.textContent = layout.intro;
+  let cover = $(".product-top-image");
+  if (!cover) {
+    cover = document.createElement("section");
+    cover.className = "product-top-image xfvn-source-cover";
+  }
+  const poster = new Image();
+  poster.src = layout.poster;
+  poster.alt = title + " specimen";
+  poster.width = 1600;
+  poster.height = 1200;
+  cover.replaceChildren(poster);
+  cover.classList.add("xfvn-source-cover");
+  $(".page-header").after(cover);
+  main.querySelectorAll(":scope > .product-gallery-images").forEach(node => node.remove());
+
+  const variable = $("#variable");
+  if (layout.variable) {
+    variable.classList.add("xfvn-source-variable");
+    const specimen = document.createElement("p");
+    specimen.id = "variable-preview";
+    specimen.textContent = overview ? title + " Collection" : title + " Family";
+    variable.querySelector("h2").textContent = title + " is variable";
+    $("#variable-controls").before(specimen);
+  } else {
+    variable.hidden = true;
+    $('.xfvn-header-primary a[href="#variable"]')?.remove();
+  }
+
+  const info = $("#infos");
+  const article = document.createElement("div");
+  article.className = "p-card xfvn-source-intro";
+  const displayTitle = document.createElement("h2");
+  displayTitle.textContent = layout.title;
+  const paragraphs = document.createElement("div");
+  for (const text of layout.description) {
+    const paragraph = document.createElement("p");
+    paragraph.textContent = text;
+    paragraphs.append(paragraph);
+  }
+  article.append(displayTitle, paragraphs);
+  info.prepend(article);
+  const infoGrid = document.createElement("div");
+  infoGrid.className = "xfvn-source-info";
+  for (const [name, value] of layout.info) {
+    const card = document.createElement("div");
+    card.className = "p-card";
+    const label = document.createElement("h3");
+    label.textContent = name;
+    const text = document.createElement("p");
+    text.textContent = value;
+    card.append(label, text);
+    infoGrid.append(card);
+  }
+  info.append(infoGrid);
+  $(".xfvn-family-info").hidden = true;
+
+  const features = $("#features");
+  if (layout.features.length) {
+    features.querySelector("h2").textContent = title + "’s Features";
+    const cards = document.createElement("div");
+    cards.className = "xfvn-source-features";
+    for (const [label, sample, tag, span, alternate] of layout.features) {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "p-card xfvn-feature-card";
+      card.style.setProperty("--feature-span", span);
+      card.setAttribute("aria-pressed", "false");
+      const badge = document.createElement("span");
+      badge.className = "badge badge--red";
+      badge.textContent = label;
+      const example = document.createElement("span");
+      example.className = "xfvn-feature-example";
+      example.textContent = sample;
+      card.append(badge, example);
+      card.addEventListener("click", () => {
+        const enabled = card.getAttribute("aria-pressed") !== "true";
+        card.setAttribute("aria-pressed", String(enabled));
+        example.textContent = enabled ? alternate : sample;
+        if (tag) example.style.fontFeatureSettings = '"' + tag + '" ' + Number(enabled);
+      });
+      cards.append(card);
+    }
+    features.append(cards);
+    features.hidden = false;
+    $("#feature-options").hidden = $("#feature-sample").hidden = true;
+    const infoLink = $('.xfvn-header-primary a[href="#infos"]');
+    if (infoLink) {
+      const link = infoLink.cloneNode();
+      link.href = "#features";
+      link.textContent = "Features";
+      infoLink.before(link);
+    }
+  }
+  const pairings = $("#pairings ul");
+  const cards = [];
+  for (const slug of layout.pairings) {
+    const family = families[slug];
+    if (!family) continue;
+    const item = document.createElement("li");
+    const link = document.createElement("a");
+    link.href = "/fonts/" + slug;
+    link.className = "p-card xfvn-subfamily-card";
+    const heading = document.createElement("h3");
+    heading.textContent = family.sortName;
+    const preview = document.createElement("span");
+    preview.dataset.cardFont = slug;
+    preview.textContent = "Aa";
+    link.append(heading, preview);
+    item.append(link);
+    cards.push(item);
+  }
+  if (cards.length) pairings.replaceChildren(...cards);
+  const projects = $("#in-use .xfvn-project-grid");
+  projects.className = "xfvn-project-grid xfvn-source-projects";
+  projects.replaceChildren(...layout.projects.map(([slug, label, url]) => {
+    const item = document.createElement("a");
+    item.href = "/font-in-use#" + slug;
+    item.className = "p-card";
+    const image = new Image();
+    image.src = url;
+    image.alt = "";
+    image.loading = "lazy";
+    const caption = document.createElement("span");
+    caption.textContent = label;
+    item.append(image, caption);
+    return item;
+  }));
+  const nodes = {
+    "page-header":$(".page-header"), "product-top-image":cover,
+    "product-subfamilies":overview || siblings, "product-styles":$("#styles"),
+    "product-sampler":$("#sampler").closest("section"), "product-variable-tester":variable,
+    "product-glyphs":$("#glyphs"), "product-features":features, "product-infos":info,
+    "product-buy":$("#checkout"), "product-pairings":$("#pairings"), "product-inuse":$("#in-use"),
+  };
+  layout.galleries.forEach((images, index) => {
+    const section = document.createElement("section");
+    section.className = "section-margin u-wrapper xfvn-source-gallery";
+    for (const [url, width, height] of images) {
+      const image = new Image();
+      image.src = url;
+      image.alt = "";
+      if (width) image.width = Number(width);
+      if (height) image.height = Number(height);
+      image.loading = "lazy";
+      section.append(image);
+    }
+    nodes["gallery-" + index] = section;
+  });
+  const first = nodes["page-header"];
+  const marker = document.createComment("Product sections");
+  first.before(marker);
+  const ordered = layout.order.map(type => nodes[type]).filter(Boolean);
+  marker.after(...ordered);
+  marker.remove();
 }
 
 async function setupCommercialLicenses(key, family) {
@@ -1066,9 +1273,13 @@ try {
   if (!response.ok) throw Error("HTTP " + response.status);
   const families = await response.json();
   const family = $("[data-family-key]");
-  setupFooter(families);
+  const layouts = await fetch("/product-layouts.json").then(result => result.ok ? result.json() : {}).catch(() => ({}));
+  setupFooter(families, layouts.catalog);
   setupHeader(families);
-  if (family) setupFamilyDetails(family.dataset.familyKey, families);
+  if (family) {
+    setupFamilyDetails(family.dataset.familyKey, families);
+    arrangeFamily(family.dataset.familyKey, families, layouts[family.dataset.familyKey]);
+  }
   observeSpecimens(families);
   if (family) setupFamily(family.dataset.familyKey, families[family.dataset.familyKey]);
   else if ($("#library-products")) renderHome(families);
