@@ -123,7 +123,7 @@ async function loadFace(family, face, signal) {
     const asset = face.glyphSupplement;
     if (!supplements[asset]) throw Error("Missing glyph supplement");
     const src = "data:font/woff2;base64," + supplements[asset];
-    const [font, fallback] = await Promise.all([main, loadFace(family, {id:asset, src}, signal)]);
+    const [font, fallback] = await Promise.all([main, loadFace(family, {id:"extra-glyphs-" + asset, src}, signal)]);
     document.fonts.add(fallback);
     return font;
   }
@@ -132,7 +132,7 @@ async function loadFace(family, face, signal) {
 
 function specimenFontFamily(font, face) {
   const main = '"' + font.family + '"';
-  return face.glyphSupplement ? main + ', "XFVN-' + face.glyphSupplement + '"' : main;
+  return face.glyphSupplement ? main + ', "XFVN-extra-glyphs-' + face.glyphSupplement + '"' : main;
 }
 
 const fontSettings = (coordinates = {}) => Object.entries(coordinates)
