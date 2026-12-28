@@ -1312,11 +1312,10 @@ function setupHeader(families) {
   if (familyHeader) {
     const header = $(".xfvn-library-header");
     const brand = header.querySelector(".xfvn-header-brand");
-    const wordmark = document.createElement("a");
+    const wordmark = document.createElement("span");
     wordmark.className = "xfvn-header-wordmark";
-    wordmark.href = "/";
     wordmark.textContent = "Xưởng Font";
-    brand.append(wordmark);
+    brand.querySelector("a")?.append(wordmark);
     const catalog = document.createElement("nav");
     catalog.className = "xfvn-header-primary xfvn-header-catalog";
     catalog.setAttribute("aria-label", "Navigation");

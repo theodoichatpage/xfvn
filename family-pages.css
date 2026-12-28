@@ -282,10 +282,11 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 }
 .xfvn-header-catalog,.xfvn-header-brand .xfvn-header-wordmark {display:none}
 .xfvn-header-at-top {min-height:57px;background:hsl(var(--color-background));backdrop-filter:none}
-.xfvn-header-at-top .xfvn-header-brand > :not(.xfvn-header-wordmark),
+.xfvn-header-at-top .xfvn-header-family,
 .xfvn-header-at-top .xfvn-header-primary:not(.xfvn-header-catalog),
 .xfvn-header-at-top .xfvn-header-actions {display:none}
 .xfvn-header-at-top .xfvn-header-brand .xfvn-header-wordmark {display:inline-block;color:inherit;font-weight:700;text-decoration:none}
+.xfvn-header-at-top .xfvn-header-brand > a:first-child {display:inline-flex;align-items:center;gap:.4rem}
 @media (min-width: 768px) {
   .xfvn-header-at-top .xfvn-header-catalog {display:flex;grid-column:2;grid-row:1}
   [data-view=family] .xfvn-library-header.xfvn-header-at-top .header__inner {
