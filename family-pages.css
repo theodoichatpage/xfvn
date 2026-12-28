@@ -368,8 +368,18 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
 .xfvn-source-info .xfvn-credit-card + .xfvn-credit-card {background:#000;color:#fff;margin-top:1rem}
 .xfvn-source-info > .p-card > section + section {margin-top:1.4rem}
 .xfvn-source-info h3 {font-size:.85rem;margin:0}
-.xfvn-source-features .xfvn-feature-card {grid-column:span var(--feature-span,2);border:0;background:#ebebeb;padding:1.3rem;cursor:pointer;min-width:0}
-.xfvn-source-features .xfvn-feature-example {display:block;font-size:clamp(1.5rem,5vw,5rem);overflow-wrap:anywhere}
+.xfvn-source-features .product-features__feature {min-width:0;overflow:hidden}
+@media (min-width:768px) and (max-width:1023px) {
+  .xfvn-source-features {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .xfvn-source-features .product-features__feature {grid-column-end:span min(2,var(--feature-col-span,1))}
+}
+[data-view=family] main > :is(.xfvn-family-section,.xfvn-source-gallery,.product-sampler) {
+  margin-block-start:var(--spacing-sections-desktop,calc(var(--gutter,1.5rem) * 4));
+}
+@media (prefers-reduced-motion:reduce) {
+  .xfvn-source-features .product-features__onoff {animation:none!important}
+  .xfvn-source-features .product-features__onoff--off {display:none}
+}
 .xfvn-source-projects {display:flex;overflow-x:auto;scroll-snap-type:x mandatory}
 .xfvn-source-projects a {position:relative;overflow:hidden;flex:0 0 min(78%,58rem);scroll-snap-align:center}
 .xfvn-source-projects img {display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
@@ -379,6 +389,9 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
   .xfvn-footer .xfvn-footer-columns,.xfvn-source-intro {grid-template-columns:1fr}
   [data-sampler-branches] .product-subfamilies__products {grid-template-columns:repeat(2,minmax(0,1fr))}
   .xfvn-source-info {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .xfvn-source-features {grid-template-columns:repeat(2,minmax(0,1fr))}
-  .xfvn-source-features .xfvn-feature-card {grid-column:span 1}
+  .xfvn-source-features {grid-template-columns:minmax(0,1fr)}
+  .xfvn-source-features .product-features__feature {grid-column:auto}
+  [data-view=family] main > :is(.xfvn-family-section,.xfvn-source-gallery,.product-sampler) {
+    margin-block-start:var(--spacing-sections-mobile,calc(var(--gutter,1rem) * 5));
+  }
 }

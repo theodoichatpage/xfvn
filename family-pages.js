@@ -1096,27 +1096,43 @@ function arrangeFamily(key, families, layout) {
   if (layout.features.length) {
     features.querySelector(".xfvn-feature-cards")?.remove();
     features.querySelector("h2").textContent = title + "’s Features";
+    features.querySelector("h2").classList.add("product-features__header");
     const cards = document.createElement("div");
-    cards.className = "xfvn-source-features";
+    cards.className = "xfvn-source-features product-features__container";
+    const valveComparisons = new Set(["ss05", "ss06", "ss07"]);
     for (const [label, sample, tag, span, alternate] of layout.features) {
-      const card = document.createElement("button");
-      card.type = "button";
-      card.className = "p-card xfvn-feature-card";
-      card.style.setProperty("--feature-span", span);
-      card.setAttribute("aria-pressed", "false");
+      const compare = sample !== alternate || (key.startsWith("valve-") && valveComparisons.has(tag));
+      const card = document.createElement("div");
+      card.className = "p-card product-features__feature";
+      card.style.setProperty("--feature-col-span", span);
+      const badgeWrapper = document.createElement("div");
+      badgeWrapper.className = "product-features__feature-badge";
       const badge = document.createElement("span");
-      badge.className = "badge badge--red";
+      badge.className = "badge badge--small badge--red";
       badge.textContent = label;
-      const example = document.createElement("span");
-      example.className = "xfvn-feature-example";
-      example.textContent = sample;
-      card.append(badge, example);
-      card.addEventListener("click", () => {
-        const enabled = card.getAttribute("aria-pressed") !== "true";
-        card.setAttribute("aria-pressed", String(enabled));
-        example.textContent = enabled ? alternate : sample;
-        if (tag) example.style.fontFeatureSettings = '"' + tag + '" ' + Number(enabled);
-      });
+      badgeWrapper.append(badge);
+      const content = document.createElement("div");
+      content.className = "u-font product-features__feature-content";
+      const off = document.createElement("div");
+      const on = document.createElement("div");
+      const mode = compare ? "product-features__feature-comp" : "product-features__onoff";
+      off.className = mode + " " + mode + "--off";
+      on.className = mode + " " + mode + "--on";
+      off.textContent = sample;
+      on.textContent = alternate;
+      if (tag) on.style.fontFeatureSettings = '"' + tag + '" on';
+      content.append(off);
+      if (compare) {
+        const arrow = document.createElement("div");
+        arrow.className = "product-features__feature-comp-arrow";
+        arrow.textContent = "→";
+        arrow.setAttribute("aria-hidden", "true");
+        content.append(arrow);
+      } else {
+        off.setAttribute("aria-hidden", "true");
+      }
+      content.append(on);
+      card.append(badgeWrapper, content);
       cards.append(card);
     }
     features.append(cards);
