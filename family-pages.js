@@ -346,13 +346,13 @@ function renderHome(families) {
   showPage();
 }
 
-function setupParallax(banner) {
+function setupParallax(banner, target = banner) {
   if (banner && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     let queued = false;
     function frame() {
       const box = banner.parentElement.getBoundingClientRect();
       const position = (innerHeight - box.top) / (innerHeight + box.height);
-      banner.style.setProperty("--parallax-progress", Math.max(0, Math.min(1, position)));
+      target.style.setProperty("--parallax-progress", Math.max(0, Math.min(1, position)));
       queued = false;
     }
     function update() {
@@ -366,7 +366,53 @@ function setupParallax(banner) {
   }
 }
 
-setupParallax($("[data-banner-parallax], [data-product-parallax]"));
+setupParallax($("[data-banner-parallax]"));
+
+function setupProductCover(cover, source) {
+  const still = cover.querySelector("img, video");
+  if (!still) return;
+  const poster = still.getAttribute("poster") || still.getAttribute("src");
+  if (!poster || (!source && !poster.includes("/preview_images/"))) return;
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const image = document.createElement("img");
+  image.src = poster;
+  image.alt = still.alt || "";
+  cover.replaceChildren(image);
+  cover.classList.add("xfvn-motion-cover");
+  setupParallax(image, cover);
+  if (!source) return;
+
+  const video = document.createElement("video");
+  video.poster = poster;
+  video.defaultMuted = true;
+  video.muted = true;
+  video.loop = true;
+  video.playsInline = true;
+  video.preload = "metadata";
+  video.setAttribute("aria-hidden", "true");
+  cover.append(video);
+  const sync = () => {
+    if (reducedMotion.matches || !inView) {
+      video.pause();
+      if (reducedMotion.matches) cover.classList.remove("is-playing");
+      return;
+    }
+    if (!video.hasAttribute("src")) video.src = source;
+    video.play().catch(() => {});
+  };
+  let inView = false;
+  video.addEventListener("playing", () => {
+    if (!reducedMotion.matches) cover.classList.add("is-playing");
+  });
+  video.addEventListener("error", () => cover.classList.remove("is-playing"));
+  const observer = new IntersectionObserver(([entry]) => {
+    inView = entry.isIntersecting;
+    sync();
+  });
+  observer.observe(cover);
+  reducedMotion.addEventListener("change", sync);
+}
 
 function buildGlyphDiagram(container, metrics) {
   const namespace = "http://www.w3.org/2000/svg";
@@ -1358,6 +1404,12 @@ try {
     setupFamilyNavigation(family.dataset.familyKey, families, layouts.collections || {});
     setupFamilyDetails(family.dataset.familyKey, families);
     arrangeFamily(key, families, layouts[key] || sourceLayouts[key]);
+    const cover = $(".product-top-image");
+    if (cover?.querySelector('video, img[src*="/preview_images/"]')) {
+      const motion = await fetch("/cover-motion.json")
+        .then(result => result.ok ? result.json() : {}).catch(() => ({}));
+      setupProductCover(cover, motion[key]);
+    }
     keepSamplerLinkAligned();
   }
   observeSpecimens(families);
