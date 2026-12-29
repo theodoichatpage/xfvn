@@ -277,7 +277,6 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
   .xfvn-footer-columns > nav {grid-column:auto}
   .product-top-image.xfvn-motion-cover {
     border-radius:var(--border-radius,1rem);
-    margin-block-end:clamp(4rem,23vw,6rem);
   }
 }
 .xfvn-header-catalog,.xfvn-header-brand .xfvn-header-wordmark {display:none}
@@ -377,8 +376,22 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
   .xfvn-source-features {grid-template-columns:repeat(2,minmax(0,1fr))}
   .xfvn-source-features .product-features__feature {grid-column-end:span min(2,var(--feature-col-span,1))}
 }
-[data-view=family] main > :is(.xfvn-family-section,.xfvn-source-gallery,.product-sampler) {
-  margin-block-start:var(--spacing-sections-desktop,calc(var(--gutter,1.5rem) * 4));
+[data-view=family] main {
+  --xfvn-specimen-gap:var(--spacing-sections-mobile);
+}
+[data-view=family] main > :is(.xfvn-family-section,.xfvn-source-gallery,.product-gallery-images,.product-sampler) {
+  margin-block-start:var(--xfvn-specimen-gap);
+}
+[data-view=family] main > :is(.xfvn-source-gallery,.product-gallery-images) + :is(.xfvn-source-gallery,.product-gallery-images) {
+  margin-block-start:max(var(--gutter),var(--space-l));
+}
+@media (min-width:750px) {
+  [data-view=family] main {
+    --xfvn-specimen-gap:var(--spacing-sections-desktop);
+  }
+  [data-view=family] main > .product-top-image + section {
+    --xfvn-specimen-gap:calc(var(--gutter) * 3);
+  }
 }
 @media (prefers-reduced-motion:reduce) {
   .xfvn-source-features .product-features__onoff {animation:none!important}
@@ -395,7 +408,4 @@ body:has([data-original-product-header]) > .xfvn-library-header {position:fixed;
   .xfvn-source-info {grid-template-columns:repeat(2,minmax(0,1fr))}
   .xfvn-source-features {grid-template-columns:minmax(0,1fr)}
   .xfvn-source-features .product-features__feature {grid-column:auto}
-  [data-view=family] main > :is(.xfvn-family-section,.xfvn-source-gallery,.product-sampler) {
-    margin-block-start:var(--spacing-sections-mobile,calc(var(--gutter,1rem) * 5));
-  }
 }
