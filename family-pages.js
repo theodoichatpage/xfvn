@@ -961,7 +961,7 @@ function setupFamilyDetails(key, families) {
   $("#pairings").before(section);
 }
 
-function arrangeFamily(key, families, layout) {
+function arrangeFamily(key, families, layout, sourceFeatures = {}) {
   const main = $("main");
   const overview = $("[data-sampler-branches]");
   const siblings = $("#sub-families");
@@ -1103,10 +1103,12 @@ function arrangeFamily(key, families, layout) {
     cards.className = "xfvn-source-features product-features__container";
     const valveComparisons = new Set(["ss05", "ss06", "ss07"]);
     for (const [label, sample, tag, span, alternate] of layout.features) {
-      const compare = sample !== alternate || (key.startsWith("valve-") && valveComparisons.has(tag));
+      const [sourceMode, sourceSpan] = sourceFeatures[label] || [];
+      const compare = sourceMode ? sourceMode === "compare" :
+        sample !== alternate || (key.startsWith("valve-") && valveComparisons.has(tag));
       const card = document.createElement("div");
       card.className = "p-card product-features__feature";
-      card.style.setProperty("--feature-col-span", span);
+      card.style.setProperty("--feature-col-span", sourceSpan ?? span);
       const badgeWrapper = document.createElement("div");
       badgeWrapper.className = "product-features__feature-badge";
       const badge = document.createElement("span");
@@ -1460,7 +1462,10 @@ try {
       .then(result => result.ok ? result.json() : {}).catch(() => ({}));
     setupFamilyNavigation(family.dataset.familyKey, families, layouts.collections || {});
     setupFamilyDetails(family.dataset.familyKey, families);
-    arrangeFamily(key, families, layouts[key] || sourceLayouts[key]);
+    const layout = layouts[key] || sourceLayouts[key];
+    const featureModes = layout?.features.length ? await fetch("/feature-modes.json")
+      .then(result => result.ok ? result.json() : {}).catch(() => ({})) : {};
+    arrangeFamily(key, families, layout, featureModes[key]);
     const cover = $(".product-top-image");
     if (cover?.querySelector('video, img[src*="/preview_images/"]')) {
       const motion = await fetch("/cover-motion.json")
